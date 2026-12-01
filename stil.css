@@ -1,25 +1,47 @@
-
-:root{--grund:#F7F5F0;--flaeche:#FFFFFF;--text:#1F2A2E;--leise:#55626A;--akzent:#2F6B5E;--linie:#E2DED5}
-@media (prefers-color-scheme: dark){:root{--grund:#161B1D;--flaeche:#1F2629;--text:#EEF1F0;--leise:#B3BEC2;--akzent:#7FC4B2;--linie:#2F383C}}
+/* Lupen-Apps: ruhig, hell, starker Kontrast (alle Textfarben mindestens 7:1, WCAG AAA). */
+:root{--grund:#F7F5F0;--flaeche:#FFFFFF;--text:#1F2A2E;--leise:#3F4B52;--akzent:#22544A;--akzent-text:#FFFFFF;--linie:#CFC9BC;--fokus:#B34700}
+@media (prefers-color-scheme: dark){:root{--grund:#161B1D;--flaeche:#1F2629;--text:#EEF1F0;--leise:#C2CCD0;--akzent:#8FD0BF;--akzent-text:#10201C;--linie:#4A565B;--fokus:#FFB066}}
+@media (prefers-contrast: more){:root{--grund:#FFFFFF;--flaeche:#FFFFFF;--text:#000000;--leise:#1A1A1A;--akzent:#0F3B33;--linie:#000000}}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark){:root{--grund:#000000;--flaeche:#000000;--text:#FFFFFF;--leise:#F0F0F0;--akzent:#A8F0DC;--akzent-text:#000000;--linie:#FFFFFF}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--grund);color:var(--text);font:400 1.1875rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:44rem;margin:0 auto;padding:2rem 1rem 4rem}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--grund);color:var(--text);font:400 1.1875rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+main{max-width:44rem;margin:0 auto;padding:2rem 1rem 1rem}
+footer{max-width:44rem;margin:0 auto;padding:0 1rem 4rem}
 header.kopf{display:flex;align-items:center;gap:.9rem;margin-bottom:1.5rem}
 header.kopf img{width:64px;height:64px;border-radius:15px;flex:none}
-h1{font-size:2rem;line-height:1.2;margin:0}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .5rem}
+header.kopf h1{margin:0}
 h2{font-size:1.35rem;line-height:1.3;margin:2.2rem 0 .5rem}
+h2.abschnitt{margin-top:2rem}
 h3{font-size:1.15rem;margin:1.4rem 0 .3rem}
 p,li{margin:.5rem 0}
 ul{padding-left:1.3rem}
-a{color:var(--akzent);text-underline-offset:3px}
+a{color:var(--akzent);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px;border-radius:4px}
 .leise{color:var(--leise)}
+.unter{margin:.2rem 0 0}
 .karte{background:var(--flaeche);border:1px solid var(--linie);border-radius:18px;padding:1.1rem 1.3rem;margin:1rem 0}
 .kurz{background:var(--flaeche);border-left:5px solid var(--akzent);border-radius:12px;padding:.9rem 1.2rem;margin:1.2rem 0}
-nav.fuss{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--linie);display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font-size:1rem}
-.apps{display:grid;gap:1rem}
+.apps{display:grid;gap:1rem;list-style:none;padding:0;margin:1rem 0}
 .apps .karte{margin:0}
 .app{display:flex;gap:1rem;align-items:flex-start}
 .app img{width:72px;height:72px;border-radius:17px;flex:none}
 .app h2{margin:.1rem 0 .3rem}
-.links a{display:inline-block;margin-right:1.2rem;padding:.35rem 0;min-height:44px}
+.app h2 a{text-decoration:none}
+.app h2 a:hover{text-decoration:underline}
+.links{display:flex;flex-wrap:wrap;gap:0 1.4rem}
+.links a,nav.fuss a,.liste-links a{display:inline-flex;align-items:center;min-height:48px}
+.liste-links{list-style:none;padding:0}
+.liste-links li{margin:0}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.2rem 0 1.6rem}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.6rem 1.4rem;border-radius:14px;font-weight:600;text-decoration:none;background:var(--akzent);color:var(--akzent-text);border:2px solid var(--akzent)}
+a.knopf:hover{text-decoration:underline}
+.knopf.aus{background:transparent;color:var(--leise);border:2px dashed var(--linie);font-weight:400}
+.skip{position:absolute;left:1rem;top:-10rem;background:var(--flaeche);color:var(--akzent);padding:.8rem 1.2rem;border-radius:10px;z-index:9}
+.skip:focus{top:1rem}
+nav.fuss{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--linie);display:flex;flex-wrap:wrap;gap:0 1.4rem;font-size:1rem}
+@media (max-width:30rem){h1{font-size:1.7rem}.app{flex-direction:column}.knopf{width:100%}}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media (forced-colors: active){.knopf{border:2px solid ButtonText}}
