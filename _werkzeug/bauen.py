@@ -11,7 +11,9 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
 DOMAIN = "https://lupenapps.com"
-MAIL = "michcar.tom@gmail.com"
+MAIL = "hallo@lupenapps.com"
+SUPPORT = "support@lupenapps.com"
+ALT_MAIL = "michcar.tom@gmail.com"
 STAND_DE = "1. Dezember 2026"
 STAND_EN = "1 December 2026"
 ADMOB_PUBLISHER = "pub-6153033341491688"
@@ -217,7 +219,7 @@ def app_seiten():
 <ul class="liste-links">
 <li><a href="{a['hilfe']}">Hilfe und häufige Fragen</a></li>
 <li><a href="{a['datenschutz']}">Datenschutzerklärung</a></li>
-<li><a href="mailto:{MAIL}?subject={a['name']}">E-Mail an uns</a></li>
+<li><a href="mailto:{SUPPORT}?subject={a['name']}">E-Mail an uns</a></li>
 </ul>"""
         else:
             inhalt = f"""{kopf('symbol.png', a['name'], a['kurz'])}
@@ -229,7 +231,7 @@ def app_seiten():
 <ul class="liste-links">
 <li><a href="{a['hilfe']}">Help and common questions</a></li>
 <li><a href="{a['datenschutz']}">Privacy policy</a></li>
-<li><a href="mailto:{MAIL}?subject={a['name'].replace(' ', '%20')}">Email us</a></li>
+<li><a href="mailto:{SUPPORT}?subject={a['name'].replace(' ', '%20')}">Email us</a></li>
 </ul>"""
         seite(f"{a['ordner']}/index.html", a["name"], inhalt, a["sprache"], a["kurz"])
 
@@ -295,22 +297,22 @@ def hilfe_seiten():
         n, o = a["name"], a["ordner"]
         if a["sprache"] == "de":
             inhalt = f"""{kopf('symbol.png', f'Hilfe zu {n}', a['kurz'])}
-<div class="karte"><strong>Sie brauchen Hilfe oder haben eine Idee?</strong><br>Schreiben Sie an <a href="mailto:{MAIL}?subject={n}">{MAIL}</a>. Wir antworten meist innerhalb weniger Tage.</div>
+<div class="karte"><strong>Sie brauchen Hilfe oder haben eine Idee?</strong><br>Schreiben Sie an <a href="mailto:{SUPPORT}?subject={n}">{SUPPORT}</a>. Wir antworten meist innerhalb weniger Tage.</div>
 <h2>Häufige Fragen</h2>
 {HILFE_SPEZIAL[o]}
 {KAUF_FRAGEN_DE}
-{BARRIERE_DE.format(n=n, m=MAIL)}
+{BARRIERE_DE.format(n=n, m=SUPPORT)}
 <p class="leise">Stand: Dezember 2026</p>"""
             seite(f"{o}/hilfe.html", f"Hilfe – {n}", inhalt, "de")
         else:
             kauf = "Remove ads" if o == "wordloupe" else "Play without adverts"
             wahl = "Privacy and ads" if o == "wordloupe" else "Privacy and adverts"
             inhalt = f"""{kopf('symbol.png', f'{n} help', a['kurz'])}
-<div class="karte"><strong>Need help or have an idea?</strong><br>Write to <a href="mailto:{MAIL}?subject={n.replace(' ', '%20')}">{MAIL}</a>. We usually reply within a few days.</div>
+<div class="karte"><strong>Need help or have an idea?</strong><br>Write to <a href="mailto:{SUPPORT}?subject={n.replace(' ', '%20')}">{SUPPORT}</a>. We usually reply within a few days.</div>
 <h2>Common questions</h2>
 {HILFE_SPEZIAL[o]}
 {KAUF_FRAGEN_EN.format(kauf=kauf, wahl=wahl)}
-{BARRIERE_EN.format(n=n, n_url=n.replace(' ', '%20'), m=MAIL)}
+{BARRIERE_EN.format(n=n, n_url=n.replace(' ', '%20'), m=SUPPORT)}
 <p class="leise">Last updated: December 2026</p>"""
             seite(f"{o}/help.html", f"Help – {n}", inhalt, "en")
 
@@ -333,6 +335,7 @@ def datenschutz_de():
         alt = p.read_text(encoding="utf-8")
         main = re.search(r"<main[^>]*>(.*?)(?:<nav class=\"fuss\"|</main>)", alt, re.S).group(1)
         main = re.sub(r"<h2>9\. Diese Webseite</h2>\s*<p>.*?</p>", WEBSEITE_DE.format(nr=9), main, flags=re.S)
+        main = main.replace(ALT_MAIL, MAIL)
         main = main.replace('<p class="leise" style="margin:.2rem 0 0">', '<p class="leise unter">')
         main = main.replace('<img src="symbol.png" alt="">', '<img src="symbol.png" alt="" width="64" height="64">')
         app = next(a for a in APPS if a["ordner"] == o)
