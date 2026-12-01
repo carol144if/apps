@@ -77,6 +77,7 @@ TEXTE = {
 }
 
 
+# email_off: Cloudflare soll E-Mail-Adressen nicht verschleiern (das bräuchte JavaScript, die CSP verbietet Skripte).
 def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None):
     """Schreibt eine HTML-Seite. pfad relativ zur Wurzel, z. B. 'wortlupe/index.html'.
 
@@ -114,11 +115,13 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None):
 {alt}<link rel="icon" href="{hoch}favicon.png" type="image/png">
 <link rel="stylesheet" href="{hoch}stil.css">
 </head><body>
+<!--email_off-->
 <a class="skip" href="#inhalt">{t["skip"]}</a>
 <main id="inhalt">
 {inhalt.strip()}
 </main>
 <footer><nav class="fuss" aria-label="{'Fußzeile' if sprache == 'de' else 'Footer'}">{fuss_html}</nav></footer>
+<!--/email_off-->
 </body></html>
 """
     ziel = WURZEL / pfad
