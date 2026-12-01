@@ -1,0 +1,514 @@
+#!/usr/bin/env python3
+"""Baut die Dach-Webseite lupenapps.com (statisch, ohne Abhängigkeiten).
+
+Aufruf im Hauptordner des Repos:  python3 _werkzeug/bauen.py
+Alle Seiten verwenden relative Links, damit sie unter https://lupenapps.com/
+und unter https://carol144if.github.io/apps/ gleich funktionieren.
+
+Neue Store-Links: unten in APPS bei "play" bzw. "appstore" eintragen und neu bauen.
+"""
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent
+DOMAIN = "https://lupenapps.com"
+MAIL = "michcar.tom@gmail.com"
+STAND_DE = "1. Dezember 2026"
+STAND_EN = "1 December 2026"
+ADMOB_PUBLISHER = "pub-6153033341491688"
+
+ANSCHRIFT_DE = (f'Caroline Tomanik<br>Alfons Petzold-Straße 48<br>2130 Mistelbach<br>Österreich'
+                f'<br><br>E-Mail: <a href="mailto:{MAIL}">{MAIL}</a>')
+ANSCHRIFT_EN = (f'Caroline Tomanik<br>Alfons Petzold-Straße 48<br>2130 Mistelbach<br>Austria'
+                f'<br><br>Email: <a href="mailto:{MAIL}">{MAIL}</a>')
+
+# ---------------------------------------------------------------------------
+# Apps. play/appstore: vollständiger Link oder None (dann "bald erhältlich").
+# ---------------------------------------------------------------------------
+APPS = [
+    dict(ordner="wortlupe", name="Wortlupe", sprache="de",
+         kurz="Täglich ein ruhiges Wortsuchrätsel in großer Schrift.",
+         kurz_en="A calm daily word search in large print (in German).",
+         play="https://play.google.com/store/apps/details?id=at.wortlupe.app",
+         appstore=None,
+         hilfe="hilfe.html", datenschutz="datenschutz.html",
+         punkte=["Jeden Tag ein neues Rätsel, gleich für alle",
+                 "Wörter für Deutschland, Österreich und die Schweiz",
+                 "Drei Schriftgrößen bis Riesig, dazu ein dunkler Modus",
+                 "Kein Konto, keine Anmeldung"]),
+    dict(ordner="zahlenlupe", name="Zahlenlupe", sprache="de",
+         kurz="Täglich ein ruhiges Sudoku in großer Schrift.",
+         kurz_en="A calm daily sudoku in large print (in German).",
+         play=None, appstore=None,
+         hilfe="hilfe.html", datenschutz="datenschutz.html",
+         punkte=["Jeden Tag ein neues Sudoku, in drei Schwierigkeiten",
+                 "Große, klare Ziffern und große Tasten",
+                 "Drei Schriftgrößen bis Riesig, dazu ein dunkler Modus",
+                 "Kein Konto, keine Anmeldung"]),
+    dict(ordner="wordloupe", name="Word Loupe", sprache="en",
+         kurz="A calm daily word search in large print.",
+         kurz_de="Täglich ein ruhiges Wortsuchrätsel in großer Schrift (auf Englisch).",
+         play=None, appstore=None,
+         hilfe="help.html", datenschutz="privacy.html",
+         punkte=["A new puzzle every day, the same for everyone",
+                 "International English: no US or UK-only spellings",
+                 "Big text up to Huge, plus a dark mode",
+                 "No account, no sign-in"]),
+    dict(ordner="codeloupe", name="Code Loupe", sprache="en",
+         kurz="A daily codeword puzzle in large print.",
+         kurz_de="Täglich ein Codewort-Rätsel in großer Schrift (auf Englisch).",
+         play=None, appstore=None,
+         hilfe="help.html", datenschutz="privacy.html",
+         punkte=["A new codeword puzzle every day, the same for everyone",
+                 "Every puzzle has exactly one solution",
+                 "Big letters and big keys, plus a dark mode",
+                 "No account, no sign-in"]),
+]
+
+# ---------------------------------------------------------------------------
+# Grundgerüst
+# ---------------------------------------------------------------------------
+TEXTE = {
+    "de": dict(skip="Zum Inhalt springen", alle="Alle Apps", impressum="Impressum",
+               barriere="Barrierefreiheit", sprache_link=("English", "en/index.html")),
+    "en": dict(skip="Skip to content", alle="All apps", impressum="Legal notice",
+               barriere="Accessibility", sprache_link=("Deutsch", "../index.html")),
+}
+
+
+def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None):
+    """Schreibt eine HTML-Seite. pfad relativ zur Wurzel, z. B. 'wortlupe/index.html'.
+
+    andere: (sprache, pfad) der Seite in der anderen Sprache für hreflang.
+    """
+    tiefe = pfad.count("/")
+    hoch = "../" * tiefe
+    t = TEXTE[sprache]
+    if sprache == "de":
+        fuss = [(t["alle"], f"{hoch}index.html"), (t["impressum"], f"{hoch}impressum.html"),
+                (t["barriere"], f"{hoch}barrierefreiheit.html"), ("English", f"{hoch}en/index.html")]
+    else:
+        fuss = [(t["alle"], f"{hoch}en/index.html"), (t["impressum"], f"{hoch}en/legal.html"),
+                (t["barriere"], f"{hoch}en/accessibility.html"), ("Deutsch", f"{hoch}index.html")]
+    fuss_html = "".join(
+        f'<a href="{h}"' + (' lang="en" hreflang="en"' if n == "English" else
+                            ' lang="de" hreflang="de"' if n == "Deutsch" else "") + f">{n}</a>"
+        for n, h in fuss)
+    kanon = DOMAIN + "/" + (pfad[:-10] if pfad.endswith("index.html") else pfad)
+    alt = ""
+    if andere:
+        a_spr, a_pfad = andere
+        a_url = DOMAIN + "/" + (a_pfad[:-10] if a_pfad.endswith("index.html") else a_pfad)
+        alt = (f'<link rel="alternate" hreflang="{sprache}" href="{kanon}">\n'
+               f'<link rel="alternate" hreflang="{a_spr}" href="{a_url}">\n')
+    meta_b = f'<meta name="description" content="{beschreibung}">\n' if beschreibung else ""
+    html = f"""<!doctype html>
+<html lang="{sprache}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161B1D" media="(prefers-color-scheme: dark)">
+<title>{titel}</title>
+{meta_b}<link rel="canonical" href="{kanon}">
+{alt}<link rel="icon" href="{hoch}favicon.png" type="image/png">
+<link rel="stylesheet" href="{hoch}stil.css">
+</head><body>
+<a class="skip" href="#inhalt">{t["skip"]}</a>
+<main id="inhalt">
+{inhalt.strip()}
+</main>
+<footer><nav class="fuss" aria-label="{'Fußzeile' if sprache == 'de' else 'Footer'}">{fuss_html}</nav></footer>
+</body></html>
+"""
+    ziel = WURZEL / pfad
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    ziel.write_text(html, encoding="utf-8")
+
+
+def kopf(bild, titel, unter):
+    return (f'<header class="kopf"><img src="{bild}" alt="" width="64" height="64">'
+            f'<div><h1>{titel}</h1><p class="leise unter">{unter}</p></div></header>')
+
+
+def store_knoepfe(app, sprache):
+    de = sprache == "de"
+    teile = []
+    for schluessel, name_de, name_en in (("play", "Bei Google Play laden", "Get it on Google Play"),
+                                         ("appstore", "Im App Store laden", "Download on the App Store")):
+        link = app[schluessel]
+        if link:
+            teile.append(f'<a class="knopf" href="{link}">{name_de if de else name_en}</a>')
+        else:
+            geraet = "Android" if schluessel == "play" else "iPhone"
+            teile.append(f'<span class="knopf aus">{geraet}: '
+                         f'{"bald erhältlich" if de else "coming soon"}</span>')
+    return '<div class="knoepfe">' + "".join(teile) + "</div>"
+
+
+def app_karte(app, sprache, hoch=""):
+    """Karte für die Startseite."""
+    de = sprache == "de"
+    o = app["ordner"]
+    if de:
+        text = app["kurz"] if app["sprache"] == "de" else app["kurz_de"]
+    else:
+        text = app["kurz"] if app["sprache"] == "en" else app["kurz_en"]
+    fremd = app["sprache"] != sprache
+    lang_attr = f' lang="{app["sprache"]}"' if fremd else ""
+    hilfe = "Hilfe" if app["sprache"] == "de" else "Help"
+    ds = "Datenschutz" if app["sprache"] == "de" else "Privacy"
+    mehr = ("Mehr über " if de else "More about ") + app["name"]
+    return f"""<li class="karte app">
+<img src="{hoch}{o}/symbol.png" alt="" width="72" height="72">
+<div><h2><a href="{hoch}{o}/index.html">{app['name']}</a></h2>
+<p>{text}</p>
+<p class="links"><a href="{hoch}{o}/index.html" aria-label="{mehr}">{'Mehr' if de else 'More'}</a><a href="{hoch}{o}/{app['hilfe']}"{lang_attr}>{hilfe}</a><a href="{hoch}{o}/{app['datenschutz']}"{lang_attr}>{ds}</a></p></div>
+</li>"""
+
+
+# ---------------------------------------------------------------------------
+# Startseiten
+# ---------------------------------------------------------------------------
+def startseiten():
+    de_apps = [a for a in APPS if a["sprache"] == "de"]
+    en_apps = [a for a in APPS if a["sprache"] == "en"]
+    seite("index.html", "Lupen-Apps: Rätsel in großer Schrift", f"""
+<header class="kopf"><img src="favicon.png" alt="" width="64" height="64"><div><h1>Lupen-Apps</h1>
+<p class="leise unter">Ruhige Rätsel in großer Schrift, für Android und iPhone.</p></div></header>
+<p>Jeden Tag ein neues Rätsel, klar und gut lesbar. Ohne Konto, ohne Zeitdruck, mit großen Tasten.
+Die Apps sind kostenlos und werden durch Werbung finanziert. Wer möchte, kauft einmalig die Version ohne Werbung.</p>
+<h2 class="abschnitt">Auf Deutsch</h2>
+<ul class="apps">{''.join(app_karte(a, 'de') for a in de_apps)}</ul>
+<h2 class="abschnitt">Auf Englisch</h2>
+<ul class="apps">{''.join(app_karte(a, 'de') for a in en_apps)}</ul>
+<div class="karte"><strong>Fragen oder Ideen?</strong><br>Schreiben Sie an
+<a href="mailto:{MAIL}">{MAIL}</a>. Wir antworten meist innerhalb weniger Tage.</div>
+""", "de", "Wortlupe, Zahlenlupe, Word Loupe und Code Loupe: tägliche Rätsel in großer Schrift für Android und iPhone.",
+          andere=("en", "en/index.html"))
+
+    seite("en/index.html", "Loupe Apps: puzzles in large print", f"""
+<header class="kopf"><img src="../favicon.png" alt="" width="64" height="64"><div><h1>Loupe Apps</h1>
+<p class="leise unter">Calm puzzles in large print, for Android and iPhone.</p></div></header>
+<p>A new puzzle every day, clear and easy to read. No account, no time pressure, big keys.
+The apps are free and paid for by ads. If you like, you can buy a one-time ad-free version.</p>
+<h2 class="abschnitt">In English</h2>
+<ul class="apps">{''.join(app_karte(a, 'en', '../') for a in en_apps)}</ul>
+<h2 class="abschnitt">In German</h2>
+<ul class="apps">{''.join(app_karte(a, 'en', '../') for a in de_apps)}</ul>
+<div class="karte"><strong>Questions or ideas?</strong><br>Write to
+<a href="mailto:{MAIL}">{MAIL}</a>. We usually reply within a few days.</div>
+""", "en", "Word Loupe, Code Loupe, Wortlupe and Zahlenlupe: daily puzzles in large print for Android and iPhone.",
+          andere=("de", "index.html"))
+
+
+# ---------------------------------------------------------------------------
+# App-Seiten (Übersicht mit Store-Links)
+# ---------------------------------------------------------------------------
+def app_seiten():
+    for a in APPS:
+        de = a["sprache"] == "de"
+        punkte = "".join(f"<li>{p}</li>" for p in a["punkte"])
+        if de:
+            inhalt = f"""{kopf('symbol.png', a['name'], a['kurz'])}
+{store_knoepfe(a, 'de')}
+<h2>Das bietet {a['name']}</h2>
+<ul>{punkte}</ul>
+<p>{a['name']} ist kostenlos und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung, es ist kein Abo.</p>
+<h2>Hilfe und Datenschutz</h2>
+<ul class="liste-links">
+<li><a href="{a['hilfe']}">Hilfe und häufige Fragen</a></li>
+<li><a href="{a['datenschutz']}">Datenschutzerklärung</a></li>
+<li><a href="mailto:{MAIL}?subject={a['name']}">E-Mail an uns</a></li>
+</ul>"""
+        else:
+            inhalt = f"""{kopf('symbol.png', a['name'], a['kurz'])}
+{store_knoepfe(a, 'en')}
+<h2>What {a['name']} offers</h2>
+<ul>{punkte}</ul>
+<p>{a['name']} is free and paid for by ads. With a one-time purchase you can play without ads. It is not a subscription.</p>
+<h2>Help and privacy</h2>
+<ul class="liste-links">
+<li><a href="{a['hilfe']}">Help and common questions</a></li>
+<li><a href="{a['datenschutz']}">Privacy policy</a></li>
+<li><a href="mailto:{MAIL}?subject={a['name'].replace(' ', '%20')}">Email us</a></li>
+</ul>"""
+        seite(f"{a['ordner']}/index.html", a["name"], inhalt, a["sprache"], a["kurz"])
+
+
+# ---------------------------------------------------------------------------
+# Hilfe (DE: Wortlupe/Zahlenlupe, EN: Word Loupe/Code Loupe)
+# ---------------------------------------------------------------------------
+BARRIERE_DE = """<h2>Barrierefreiheit</h2>
+<p>{n} ist für gute Lesbarkeit und einfache Bedienung gebaut. Wir richten uns nach den Regeln WCAG 2.2 (Stufe AA, bei Farben meist die strengere Stufe AAA) und prüfen jede neue Version automatisch.</p>
+<ul>
+<li>Große Schrift in drei Stufen. Zusätzlich folgt die App der Schriftgröße Ihres Handys bis 200 %.</li>
+<li>Fette Schrift, dunkler Modus und „Bewegungen reduzieren“ aus den Handy-Einstellungen werden übernommen.</li>
+<li>Alle Tasten sind groß und für die Vorlese-Funktionen TalkBack und VoiceOver beschriftet.</li>
+<li>Starke Farbkontraste. Nichts wird nur über Farbe angezeigt.</li>
+<li>Alles geht mit einfachem Antippen.</li>
+</ul>
+<p>Bekannte Einschränkung: Auf sehr kleinen Handys sind die Felder im Spielgitter etwas kleiner als die übrigen Tasten, weil das ganze Rätsel auf den Bildschirm passen muss.</p>
+<p>Funktioniert etwas für Sie nicht gut? Schreiben Sie an <a href="mailto:{m}?subject={n}%20Barrierefreiheit">{m}</a>. Wir antworten innerhalb weniger Tage und suchen gemeinsam eine Lösung.</p>"""
+
+BARRIERE_EN = """<h2>Accessibility</h2>
+<p>{n} is built to be easy to read and easy to use. We follow the WCAG 2.2 guidelines (level AA, for colours mostly the stricter level AAA) and check every new version automatically.</p>
+<ul>
+<li>Large text in three sizes. The app also follows your phone’s text size up to 200%.</li>
+<li>Bold text, dark mode and “Reduce motion” from your phone’s settings are respected.</li>
+<li>All buttons are large and labelled for the screen readers TalkBack and VoiceOver.</li>
+<li>Strong colour contrast. Nothing is shown by colour alone.</li>
+<li>Everything works with a simple tap.</li>
+</ul>
+<p>Known limitation: on very small phones the squares in the puzzle grid are a little smaller than the other buttons, because the whole puzzle has to fit on the screen.</p>
+<p>Does something not work well for you? Write to <a href="mailto:{m}?subject={n_url}%20accessibility">{m}</a>. We reply within a few days and look for a solution together.</p>"""
+
+KAUF_FRAGEN_DE = """<h3>Wie bekomme ich die App ohne Werbung?</h3><p>Tippen Sie in den Einstellungen auf „Ohne Werbung spielen“. Sie zahlen einmal, es ist kein Abo.</p>
+<h3>Ich habe ein neues Handy. Ist mein Kauf weg?</h3><p>Nein. Melden Sie sich mit demselben Google- oder Apple-Konto an, öffnen Sie „Ohne Werbung spielen“ und tippen Sie auf „Kauf wiederherstellen“.</p>
+<h3>Wie schalte ich die Statistik aus?</h3><p>In den Einstellungen bei „Anonyme Statistik“. Dann wird nichts mehr gesendet.</p>
+<h3>Wie ändere ich meine Wahl zur Werbung?</h3><p>In den Einstellungen unter „Datenschutz und Werbung“.</p>
+<h3>Wo steht, welche Daten die App verwendet?</h3><p>In der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>"""
+
+KAUF_FRAGEN_EN = """<h3>How do I get the app without ads?</h3><p>In Settings, tap “{kauf}”. You pay once. It is not a subscription.</p>
+<h3>I have a new phone. Is my purchase lost?</h3><p>No. Sign in with the same Google or Apple account, open “{kauf}” and tap “Restore purchase”.</p>
+<h3>How do I turn off the statistics?</h3><p>In Settings under “Anonymous statistics”. Then nothing more is sent.</p>
+<h3>How do I change my choice about ads?</h3><p>In Settings under “{wahl}”.</p>
+<h3>Where can I read which data the app uses?</h3><p>In the <a href="privacy.html">privacy policy</a>.</p>"""
+
+HILFE_SPEZIAL = {
+    "wortlupe": """<h3>Wann gibt es ein neues Rätsel?</h3><p>Jeden Tag um Mitternacht kommt ein neues Tagesrätsel.</p>
+<h3>Wie mache ich die Schrift größer?</h3><p>Tippen Sie auf Einstellungen und wählen Sie bei „Schriftgröße“ zwischen Groß, Sehr groß und Riesig.</p>
+<h3>Kann ich das Land ändern?</h3><p>Ja, unter Einstellungen › „Land“. Die neuen Rätsel gelten ab dann für das gewählte Land.</p>""",
+    "zahlenlupe": """<h3>Wann gibt es ein neues Rätsel?</h3><p>Jeden Tag um Mitternacht kommt ein neues Tagesrätsel.</p>
+<h3>Wie mache ich die Schrift größer?</h3><p>Tippen Sie auf Einstellungen und wählen Sie bei „Schriftgröße“ zwischen Groß, Sehr groß und Riesig.</p>
+<h3>Kann ich die Schwierigkeit ändern?</h3><p>Ja, unter Einstellungen › „Tagesrätsel“. Die Änderung gilt ab dem nächsten Tag.</p>""",
+    "wordloupe": """<h3>When is there a new puzzle?</h3><p>A new daily puzzle arrives every day at midnight, your local time. There is also a second puzzle each day.</p>
+<h3>How do I make the text bigger?</h3><p>Tap Settings and choose a size under “Text size”, up to Huge.</p>
+<h3>How do I mark a word?</h3><p>Tap the first letter and then the last letter of the word.</p>""",
+    "codeloupe": """<h3>How does a codeword puzzle work?</h3><p>Every letter of the alphabet is hidden behind a number. The same number always stands for the same letter. A few letters are given at the start. Find the others and the words in the grid appear one by one.</p>
+<h3>When is there a new puzzle?</h3><p>A new daily puzzle arrives every day at midnight, your local time.</p>
+<h3>How do I make the text bigger?</h3><p>Tap Settings and choose a size under “Text size”.</p>
+<h3>I am stuck. Is there help?</h3><p>Yes. Tap “Help” in the puzzle to see one letter.</p>""",
+}
+
+
+def hilfe_seiten():
+    for a in APPS:
+        n, o = a["name"], a["ordner"]
+        if a["sprache"] == "de":
+            inhalt = f"""{kopf('symbol.png', f'Hilfe zu {n}', a['kurz'])}
+<div class="karte"><strong>Sie brauchen Hilfe oder haben eine Idee?</strong><br>Schreiben Sie an <a href="mailto:{MAIL}?subject={n}">{MAIL}</a>. Wir antworten meist innerhalb weniger Tage.</div>
+<h2>Häufige Fragen</h2>
+{HILFE_SPEZIAL[o]}
+{KAUF_FRAGEN_DE}
+{BARRIERE_DE.format(n=n, m=MAIL)}
+<p class="leise">Stand: Dezember 2026</p>"""
+            seite(f"{o}/hilfe.html", f"Hilfe – {n}", inhalt, "de")
+        else:
+            kauf = "Remove ads" if o == "wordloupe" else "Play without adverts"
+            wahl = "Privacy and ads" if o == "wordloupe" else "Privacy and adverts"
+            inhalt = f"""{kopf('symbol.png', f'{n} help', a['kurz'])}
+<div class="karte"><strong>Need help or have an idea?</strong><br>Write to <a href="mailto:{MAIL}?subject={n.replace(' ', '%20')}">{MAIL}</a>. We usually reply within a few days.</div>
+<h2>Common questions</h2>
+{HILFE_SPEZIAL[o]}
+{KAUF_FRAGEN_EN.format(kauf=kauf, wahl=wahl)}
+{BARRIERE_EN.format(n=n, n_url=n.replace(' ', '%20'), m=MAIL)}
+<p class="leise">Last updated: December 2026</p>"""
+            seite(f"{o}/help.html", f"Help – {n}", inhalt, "en")
+
+
+# ---------------------------------------------------------------------------
+# Datenschutz
+# ---------------------------------------------------------------------------
+WEBSEITE_DE = """<h2>{nr}. Diese Webseite</h2>
+<p>Diese Webseite ist unter lupenapps.com über Cloudflare Pages erreichbar (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA) und unter der älteren Adresse carol144if.github.io/apps über GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeiten diese Anbieter technisch nötige Daten wie Ihre IP-Adresse, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Beide Anbieter sind nach dem EU-US Data Privacy Framework zertifiziert. Die Seite setzt keine Cookies, lädt nichts von fremden Servern und zählt keine Besuche. Mehr unter <a href="https://www.cloudflare.com/de-de/privacypolicy/">Cloudflares Datenschutzerklärung</a> und <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHubs Datenschutzerklärung</a>.</p>"""
+
+WEBSEITE_EN = """<h2>{nr}. This website</h2>
+<p>This website is served at lupenapps.com by Cloudflare Pages (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA) and at the older address carol144if.github.io/apps by GitHub Pages (GitHub Inc., USA). When you visit, these providers process technically necessary data such as your IP address to deliver the page and protect it from attacks (Art. 6(1)(f) GDPR). Both providers are certified under the EU-US Data Privacy Framework. The site sets no cookies, loads nothing from other servers and does not count visits. More in <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>"""
+
+
+def datenschutz_de():
+    """Übernimmt die bestehenden deutschen Erklärungen und ersetzt nur Abschnitt 9 (Webseite)."""
+    import re
+    for o in ("wortlupe", "zahlenlupe"):
+        p = WURZEL / o / "datenschutz.html"
+        alt = p.read_text(encoding="utf-8")
+        main = re.search(r"<main[^>]*>(.*?)(?:<nav class=\"fuss\"|</main>)", alt, re.S).group(1)
+        main = re.sub(r"<h2>9\. Diese Webseite</h2>\s*<p>.*?</p>", WEBSEITE_DE.format(nr=9), main, flags=re.S)
+        main = main.replace('<p class="leise" style="margin:.2rem 0 0">', '<p class="leise unter">')
+        main = main.replace('<img src="symbol.png" alt="">', '<img src="symbol.png" alt="" width="64" height="64">')
+        app = next(a for a in APPS if a["ordner"] == o)
+        seite(f"{o}/datenschutz.html", f"Datenschutz – {app['name']}", main, "de")
+
+
+def datenschutz_en():
+    for a in (x for x in APPS if x["sprache"] == "en"):
+        n, o = a["name"], a["ordner"]
+        word = o == "wordloupe"
+        gespeichert = ("Words found, your streak, the album, text size, country and dark mode"
+                       if word else "Your puzzles, your streak, the text size and your other settings")
+        gezaehlt = ("app opened, puzzle started, solved or stopped, hints, sharing, changed settings (text size, country, dark mode) and errors (only the type of error, no content). Also counted are the theme, the time taken, the app version and the operating system (Android or iOS)."
+                    if word else
+                    "app opened, puzzle started, solved or stopped, help used, changed settings (text size, dark mode) and errors (only the type of error, no content). Also counted are the time taken, the app version and the operating system (Android or iOS).")
+        crash_land = "chosen country and text size" if word else "chosen text size"
+        kauf = "Remove ads" if word else "Play without adverts"
+        wahl = "Privacy and ads" if word else "Privacy and adverts"
+        inhalt = f"""{kopf('symbol.png', 'Privacy policy', f'The “{n}” app for Android and iPhone')}
+<div class="kurz"><strong>In short:</strong> {n} needs no account and never asks for your name. Your progress stays on your phone. Anonymous statistics are only sent if you say yes. The app shows ads from Google. If you buy “{kauf}”, you pay through Google Play or the App Store, not to us.</div>
+
+<h2>1. Who is responsible?</h2>
+<div class="karte">{ANSCHRIFT_EN}</div>
+<p>There is no data protection officer because none is required. If you have questions, just write to the email address above.</p>
+
+<h2>2. Your progress stays on your phone</h2>
+<p>{gespeichert} are stored only on your device. We have no access to them. If you delete the app, your progress is deleted too.</p>
+
+<h2>3. Anonymous statistics (only if you say yes)</h2>
+<p>When you first start the app, it asks whether it may count anonymously. Without your yes, nothing is sent.</p>
+<h3>What is counted</h3>
+<p>{gezaehlt[0].upper() + gezaehlt[1:]}</p>
+<h3>What is not counted</h3>
+<p>Name, email, phone number, advertising ID, location, screen recordings and anything you type. The app creates a random number so that we can count players without knowing who you are. No personal profile is created, and the IP address is not used for location and is not stored.</p>
+<h3>Who processes the statistics</h3>
+<p>The statistics are processed by PostHog (PostHog Inc., USA) on servers in the EU (Frankfurt) under a data processing agreement. Any access from the USA, for example for maintenance, is covered by the EU Standard Contractual Clauses. More at <a href="https://posthog.com/privacy">posthog.com/privacy</a>.</p>
+<h3>Legal basis, retention and withdrawal</h3>
+<p>The legal basis is your consent (Art. 6(1)(a) GDPR and UK GDPR). The data is deleted as soon as it is no longer needed for the statistics, at the latest after 2 years. You can withdraw your consent at any time in the app under Settings › “Anonymous statistics”. Then nothing more is sent and the random number on your phone is deleted.</p>
+
+<h2>4. Crash reports</h2>
+<p>If the app crashes or an error occurs, it sends a technical report to Google Firebase Crashlytics (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland). This helps us find and fix errors.</p>
+<ul>
+<li><strong>What is sent:</strong> the error message, the part of the program affected, phone model, version of Android or iOS and of the app, {crash_land}, and a random installation ID.</li>
+<li><strong>What is not sent:</strong> name, email, phone number, advertising ID, location and your progress.</li>
+<li><strong>Legal basis:</strong> our legitimate interest in an app that works properly (Art. 6(1)(f) GDPR and UK GDPR). You can object at any time by email.</li>
+<li><strong>Retention:</strong> Google deletes the reports after 90 days.</li>
+<li><strong>USA:</strong> Google may also process data in the USA. Google is certified under the EU-US Data Privacy Framework and the UK Extension.</li>
+</ul>
+<p>More: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></p>
+
+<h2>5. Ads from Google AdMob</h2>
+<p>{n} is free and paid for by ads. The ads come from Google AdMob; the provider in Europe is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.</p>
+<p>To show ads, Google processes data from your device, for example IP address, device type, operating system, language setting and, if you agree, your device’s advertising ID. This is also used to measure whether an ad was shown or tapped and to detect fraud.</p>
+<ul>
+<li><strong>Your choice:</strong> When you first start the app, Google asks in its own window whether personalised ads may be shown. On iPhone, the system also asks whether the app may track you across apps. If you say no, you only see general ads that are not tailored to you.</li>
+<li><strong>Change:</strong> You can change your choice at any time in the app under Settings › “{wahl}”.</li>
+<li><strong>Legal basis:</strong> for personalised ads and for storing and reading identifiers on your device, your consent (Art. 6(1)(a) GDPR, § 165(3) Austrian Telecommunications Act 2021, UK PECR). For general ads, our legitimate interest in offering the app for free (Art. 6(1)(f) GDPR).</li>
+<li><strong>USA:</strong> Google may also process data in the USA. Google is certified under the EU-US Data Privacy Framework and the UK Extension.</li>
+</ul>
+<p>More: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> and <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>.</p>
+
+<h2>6. Purchase “{kauf}”</h2>
+<p>If you buy “{kauf}”, payment is handled entirely by Google Play or the Apple App Store. We receive no payment details and no name, only the confirmation that the purchase is valid. The app stores this confirmation on your device. The privacy policies of Google or Apple apply to the payment. The legal basis is the performance of the purchase contract (Art. 6(1)(b) GDPR).</p>
+
+<h2>7. If you write to us</h2>
+<p>If you send us an email, we use your address and your message only to reply to you (Art. 6(1)(f) GDPR). {'The email the app prepares already contains the app version and phone system so that we can help you better; you can delete this before sending. ' if word else ''}We delete the email once the matter is settled, at the latest after 2 years.</p>
+
+{WEBSEITE_EN.format(nr=8)}
+
+<h2>9. Children</h2>
+<p>{n} is intended for adults. We do not knowingly collect data from children.</p>
+
+<h2>10. Your rights</h2>
+<p>You have the right to access, correction, deletion, restriction of processing, data portability and objection. You can withdraw consent at any time. As we do not know who you are, please tell us on which day you switched on the statistics when you contact us about them.</p>
+<p>You can also complain to a data protection authority: in Austria the Datenschutzbehörde (<a href="https://www.dsb.gv.at">dsb.gv.at</a>), in the UK the Information Commissioner’s Office (<a href="https://ico.org.uk">ico.org.uk</a>), in Australia the OAIC (<a href="https://www.oaic.gov.au">oaic.gov.au</a>).</p>
+
+<h2>11. Changes</h2>
+<p>If the app changes, we update this policy. The version on this page always applies.</p>
+<p class="leise">Last updated: {STAND_EN}</p>"""
+        seite(f"{o}/privacy.html", f"Privacy policy – {n}", inhalt, "en")
+
+
+# ---------------------------------------------------------------------------
+# Impressum, Barrierefreiheit, 404, app-ads.txt
+# ---------------------------------------------------------------------------
+def rechtliches():
+    namen = ", ".join(a["name"] for a in APPS[:-1]) + " und " + APPS[-1]["name"]
+    seite("impressum.html", "Impressum – Lupen-Apps", f"""
+<h1>Impressum</h1>
+<p>Angaben nach § 5 E-Commerce-Gesetz und Offenlegung nach § 25 Mediengesetz</p>
+<div class="karte"><strong>Caroline Tomanik</strong><br>{ANSCHRIFT_DE.split('<br>', 1)[1]}</div>
+<p>Tätigkeit: Entwicklung und Veröffentlichung der Spiele-Apps {namen}.</p>
+<p>Grundlegende Richtung: Information zu den Apps, Hilfe und Datenschutz.</p>
+""", "de", andere=("en", "en/legal.html"))
+
+    names_en = ", ".join(a["name"] for a in APPS[:-1]) + " and " + APPS[-1]["name"]
+    seite("en/legal.html", "Legal notice – Loupe Apps", f"""
+<h1>Legal notice</h1>
+<p>Information under § 5 of the Austrian E-Commerce Act and § 25 of the Austrian Media Act</p>
+<div class="karte"><strong>Caroline Tomanik</strong><br>{ANSCHRIFT_EN.split('<br>', 1)[1]}</div>
+<p>Activity: development and publication of the puzzle apps {names_en}.</p>
+<p>Purpose of this website: information about the apps, help and privacy.</p>
+""", "en", andere=("de", "impressum.html"))
+
+    seite("barrierefreiheit.html", "Barrierefreiheit – Lupen-Apps", f"""
+<h1>Barrierefreiheit</h1>
+<p>Unsere Apps und diese Webseite sollen für alle gut lesbar und einfach zu bedienen sein, besonders für Menschen mit nachlassender Sehkraft.</p>
+<h2>Diese Webseite</h2>
+<p>Wir richten uns nach den Regeln WCAG 2.2, Stufe AA. Bei den Farben erreichen wir die strengere Stufe AAA (Kontrast mindestens 7 zu 1).</p>
+<ul>
+<li>Große Grundschrift. Sie können die Seite im Browser bis 400 % vergrößern, ohne seitlich scrollen zu müssen.</li>
+<li>Heller und dunkler Modus nach Ihrer Geräte-Einstellung, dazu mehr Kontrast, wenn Sie „Kontrast erhöhen“ eingeschaltet haben.</li>
+<li>Alle Links sind groß genug zum Antippen und mit der Tastatur erreichbar. Der Fokus ist deutlich sichtbar.</li>
+<li>Klare Überschriften, damit Vorlese-Programme die Seite gut gliedern können. Bilder ohne Inhalt werden nicht vorgelesen.</li>
+<li>Keine Animationen, keine Zeitlimits, keine Cookies.</li>
+</ul>
+<h2>Die Apps</h2>
+<p>Was die einzelnen Apps bieten, steht jeweils in der Hilfe: <a href="wortlupe/hilfe.html">Wortlupe</a>, <a href="zahlenlupe/hilfe.html">Zahlenlupe</a>, <a href="wordloupe/help.html" lang="en">Word Loupe</a>, <a href="codeloupe/help.html" lang="en">Code Loupe</a>.</p>
+<h2>Etwas funktioniert nicht gut?</h2>
+<p>Schreiben Sie an <a href="mailto:{MAIL}?subject=Barrierefreiheit">{MAIL}</a>. Wir antworten innerhalb weniger Tage und suchen gemeinsam eine Lösung.</p>
+<p class="leise">Stand: Dezember 2026</p>
+""", "de", andere=("en", "en/accessibility.html"))
+
+    seite("en/accessibility.html", "Accessibility – Loupe Apps", f"""
+<h1>Accessibility</h1>
+<p>Our apps and this website should be easy to read and easy to use for everyone, especially for people whose eyesight is not what it used to be.</p>
+<h2>This website</h2>
+<p>We follow the WCAG 2.2 guidelines, level AA. For colours we meet the stricter level AAA (contrast of at least 7 to 1).</p>
+<ul>
+<li>Large base text. You can zoom the page in your browser up to 400% without scrolling sideways.</li>
+<li>Light and dark mode following your device setting, with more contrast if you have turned on “Increase contrast”.</li>
+<li>All links are large enough to tap and can be reached with the keyboard. The focus is clearly visible.</li>
+<li>Clear headings so that screen readers can structure the page. Decorative images are not read out.</li>
+<li>No animations, no time limits, no cookies.</li>
+</ul>
+<h2>The apps</h2>
+<p>What each app offers is described in its help page: <a href="../wordloupe/help.html">Word Loupe</a>, <a href="../codeloupe/help.html">Code Loupe</a>, <a href="../wortlupe/hilfe.html" lang="de">Wortlupe</a>, <a href="../zahlenlupe/hilfe.html" lang="de">Zahlenlupe</a>.</p>
+<h2>Something does not work well?</h2>
+<p>Write to <a href="mailto:{MAIL}?subject=Accessibility">{MAIL}</a>. We reply within a few days and look for a solution together.</p>
+<p class="leise">Last updated: December 2026</p>
+""", "en", andere=("de", "barrierefreiheit.html"))
+
+    # 404: absolute Links, weil die Seite unter jeder Adresse erscheinen kann (nur Cloudflare nutzt sie).
+    (WURZEL / "404.html").write_text(f"""<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Seite nicht gefunden</title>
+<link rel="stylesheet" href="/stil.css">
+</head><body><main id="inhalt">
+<h1>Seite nicht gefunden</h1>
+<p>Diese Seite gibt es leider nicht (mehr).</p>
+<p><a class="knopf" href="/">Zu allen Apps</a></p>
+<h2 lang="en">Page not found</h2>
+<p lang="en">Sorry, this page does not exist. <a href="/en/">Go to all apps</a></p>
+</main></body></html>
+""", encoding="utf-8")
+
+    (WURZEL / "app-ads.txt").write_text(
+        f"google.com, {ADMOB_PUBLISHER}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    (WURZEL / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+
+    seiten = sorted(p.relative_to(WURZEL).as_posix() for p in WURZEL.rglob("*.html")
+                    if p.name != "404.html" and not p.relative_to(WURZEL).as_posix().startswith(("_", ".")))
+    urls = "".join(f"<url><loc>{DOMAIN}/{s[:-10] if s.endswith('index.html') else s}</loc></url>\n" for s in seiten)
+    (WURZEL / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',
+        encoding="utf-8")
+
+
+if __name__ == "__main__":
+    datenschutz_de()  # zuerst: liest die bestehenden Dateien
+    startseiten()
+    app_seiten()
+    hilfe_seiten()
+    datenschutz_en()
+    rechtliches()
+    print("fertig")
