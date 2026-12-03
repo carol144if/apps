@@ -16,6 +16,7 @@ SUPPORT = "support@lupenapps.com"
 ALT_MAIL = "michcar.tom@gmail.com"
 STAND_DE = "1. Dezember 2026"
 STAND_EN = "1 December 2026"
+STAND_TECHNIK = "3. Dezember 2026"
 ADMOB_PUBLISHER = "pub-6153033341491688"
 
 ANSCHRIFT_DE = (f'Caroline Tomanik<br>Alfons Petzold-Straße 48<br>2130 Mistelbach<br>Österreich'
@@ -64,6 +65,15 @@ APPS = [
                  "Every puzzle has exactly one solution",
                  "Big letters and big keys, plus a dark mode",
                  "No account, no sign-in"]),
+    dict(ordner="techniklupe", name="Techniklupe", sprache="de", art="hilfe",
+         kurz="Handy, Fernseher und WLAN Schritt für Schritt erklärt, in großer Schrift.",
+         kurz_en="Phone, TV and Wi-Fi explained step by step, in large print (in German).",
+         play=None, appstore=None,
+         hilfe="hilfe.html", datenschutz="datenschutz.html",
+         punkte=["Jeder Schritt einzeln, mit Zeichnung und „Schritt 2 von 5“",
+                 "Vorlesen auf Knopfdruck",
+                 "Klappt es nicht, mit einem Tipp eine vertraute Person anrufen",
+                 "Funktioniert ohne Internet, kein Konto, keine Anmeldung"]),
 ]
 
 # ---------------------------------------------------------------------------
@@ -176,25 +186,26 @@ def app_karte(app, sprache, hoch=""):
 def startseiten():
     de_apps = [a for a in APPS if a["sprache"] == "de"]
     en_apps = [a for a in APPS if a["sprache"] == "en"]
-    seite("index.html", "Lupen-Apps: Rätsel in großer Schrift", f"""
+    seite("index.html", "Lupen-Apps: Rätsel und Hilfe in großer Schrift", f"""
 <header class="kopf"><img src="favicon.png" alt="" width="64" height="64"><div><h1>Lupen-Apps</h1>
-<p class="leise unter">Ruhige Rätsel in großer Schrift, für Android und iPhone.</p></div></header>
+<p class="leise unter">Ruhige Apps in großer Schrift, für Android und iPhone.</p></div></header>
 <p>Jeden Tag ein neues Rätsel, klar und gut lesbar. Ohne Konto, ohne Zeitdruck, mit großen Tasten.
-Die Apps sind kostenlos und werden durch Werbung finanziert. Wer möchte, kauft einmalig die Version ohne Werbung.</p>
+Die Rätsel-Apps sind kostenlos und werden durch Werbung finanziert. Wer möchte, kauft einmalig die Version ohne Werbung.
+Neu dazu kommt die Techniklupe: Hilfe für Handy, Fernseher und WLAN, Schritt für Schritt.</p>
 <h2 class="abschnitt">Auf Deutsch</h2>
 <ul class="apps">{''.join(app_karte(a, 'de') for a in de_apps)}</ul>
 <h2 class="abschnitt">Auf Englisch</h2>
 <ul class="apps">{''.join(app_karte(a, 'de') for a in en_apps)}</ul>
 <div class="karte"><strong>Fragen oder Ideen?</strong><br>Schreiben Sie an
 <a href="mailto:{MAIL}">{MAIL}</a>. Wir antworten meist innerhalb weniger Tage.</div>
-""", "de", "Wortlupe, Zahlenlupe, Word Loupe und Code Loupe: tägliche Rätsel in großer Schrift für Android und iPhone.",
+""", "de", "Wortlupe, Zahlenlupe, Word Loupe, Code Loupe und Techniklupe: tägliche Rätsel und Technik-Hilfe in großer Schrift für Android und iPhone.",
           andere=("en", "en/index.html"))
 
     seite("en/index.html", "Loupe Apps: puzzles in large print", f"""
 <header class="kopf"><img src="../favicon.png" alt="" width="64" height="64"><div><h1>Loupe Apps</h1>
-<p class="leise unter">Calm puzzles in large print, for Android and iPhone.</p></div></header>
+<p class="leise unter">Calm apps in large print, for Android and iPhone.</p></div></header>
 <p>A new puzzle every day, clear and easy to read. No account, no time pressure, big keys.
-The apps are free and paid for by ads. If you like, you can buy a one-time ad-free version.</p>
+The puzzle apps are free and paid for by ads. If you like, you can buy a one-time ad-free version.</p>
 <h2 class="abschnitt">In English</h2>
 <ul class="apps">{''.join(app_karte(a, 'en', '../') for a in en_apps)}</ul>
 <h2 class="abschnitt">In German</h2>
@@ -208,6 +219,10 @@ The apps are free and paid for by ads. If you like, you can buy a one-time ad-fr
 # ---------------------------------------------------------------------------
 # App-Seiten (Übersicht mit Store-Links)
 # ---------------------------------------------------------------------------
+FINANZ_SPIEL_DE = " ist kostenlos und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung, es ist kein Abo."
+FINANZ_HILFE_DE = "Die Techniklupe ist kostenlos und zeigt keine Werbung."
+
+
 def app_seiten():
     for a in APPS:
         de = a["sprache"] == "de"
@@ -217,7 +232,7 @@ def app_seiten():
 {store_knoepfe(a, 'de')}
 <h2>Das bietet {a['name']}</h2>
 <ul>{punkte}</ul>
-<p>{a['name']} ist kostenlos und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung, es ist kein Abo.</p>
+<p>{FINANZ_HILFE_DE if a.get('art') == 'hilfe' else a['name'] + FINANZ_SPIEL_DE}</p>
 <h2>Hilfe und Datenschutz</h2>
 <ul class="liste-links">
 <li><a href="{a['hilfe']}">Hilfe und häufige Fragen</a></li>
@@ -278,6 +293,17 @@ KAUF_FRAGEN_EN = """<h3>How do I get the app without ads?</h3><p>In Settings, ta
 <h3>How do I change my choice about ads?</h3><p>In Settings under “{wahl}”.</p>
 <h3>Where can I read which data the app uses?</h3><p>In the <a href="privacy.html">privacy policy</a>.</p>"""
 
+BARRIERE_HILFE_DE = """<h2>Barrierefreiheit</h2>
+<p>Die {n} ist für gute Lesbarkeit und einfache Bedienung gebaut. Wir richten uns nach den Regeln WCAG 2.2 (Stufe AA, bei Farben die strengere Stufe AAA) und prüfen jede neue Version automatisch.</p>
+<ul>
+<li>Große Schrift. Die App folgt der Schriftgröße Ihres Handys bis 200 %. Bei sehr großer Schrift zeigt sie eine kürzere Fassung jedes Schritts.</li>
+<li>Heller und dunkler Modus sowie „Kontrast erhöhen“ und „Bewegungen reduzieren“ aus den Handy-Einstellungen werden übernommen.</li>
+<li>Alle Knöpfe sind mindestens 56 Punkte groß und für TalkBack und VoiceOver beschriftet.</li>
+<li>Jeder Schritt kann vorgelesen werden.</li>
+<li>Nichts wird nur über Farbe angezeigt. Alles geht mit einfachem Antippen, ohne Wischen.</li>
+</ul>
+<p>Funktioniert etwas für Sie nicht gut? Schreiben Sie an <a href="mailto:{m}?subject={n}%20Barrierefreiheit">{m}</a>. Wir antworten innerhalb weniger Tage und suchen gemeinsam eine Lösung.</p>"""
+
 HILFE_SPEZIAL = {
     "wortlupe": """<h3>Wann gibt es ein neues Rätsel?</h3><p>Jeden Tag um Mitternacht kommt ein neues Tagesrätsel.</p>
 <h3>Wie mache ich die Schrift größer?</h3><p>Tippen Sie auf Einstellungen und wählen Sie bei „Schriftgröße“ zwischen Groß, Sehr groß und Riesig.</p>
@@ -292,6 +318,12 @@ HILFE_SPEZIAL = {
 <h3>When is there a new puzzle?</h3><p>A new daily puzzle arrives every day at midnight, your local time.</p>
 <h3>How do I make the text bigger?</h3><p>Tap Settings and choose a size under “Text size”.</p>
 <h3>I am stuck. Is there help?</h3><p>Yes. Tap “Help” in the puzzle to see one letter.</p>""",
+    "techniklupe": """<h3>Wie finde ich die richtige Anleitung?</h3><p>Tippen Sie auf der Startseite auf das Gerät, zum Beispiel „Lautsprecher“, und dann auf Ihr Problem. Die Anleitung führt Sie Schritt für Schritt.</p>
+<h3>Kann die App mir die Schritte vorlesen?</h3><p>Ja. Tippen Sie bei einem Schritt auf „Vorlesen“. In den Einstellungen können Sie „Schritte immer vorlesen“ einschalten.</p>
+<h3>Wie kann ich mit einem Tipp jemanden anrufen?</h3><p>Tragen Sie in den Einstellungen Name und Telefonnummer einer vertrauten Person ein. Klappt eine Anleitung nicht, tippen Sie auf „Anrufen“. Die Telefon-App öffnet sich mit der Nummer, Sie entscheiden selbst, ob Sie anrufen.</p>
+<h3>Wie mache ich die Schrift größer?</h3><p>Die Techniklupe übernimmt die Schriftgröße Ihres Handys. Stellen Sie sie in den Handy-Einstellungen unter „Anzeige“ oder „Bedienungshilfen“ größer, bis doppelt so groß.</p>
+<h3>Brauche ich Internet?</h3><p>Nein. Alle Anleitungen sind in der App gespeichert.</p>
+<h3>Wo steht, welche Daten die App verwendet?</h3><p>In der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>""",
 }
 
 
@@ -303,8 +335,8 @@ def hilfe_seiten():
 <div class="karte"><strong>Sie brauchen Hilfe oder haben eine Idee?</strong><br>Schreiben Sie an <a href="mailto:{SUPPORT}?subject={n}">{SUPPORT}</a>. Wir antworten meist innerhalb weniger Tage.</div>
 <h2>Häufige Fragen</h2>
 {HILFE_SPEZIAL[o]}
-{KAUF_FRAGEN_DE}
-{BARRIERE_DE.format(n=n, m=SUPPORT)}
+{'' if a.get('art') == 'hilfe' else KAUF_FRAGEN_DE}
+{(BARRIERE_HILFE_DE if a.get('art') == 'hilfe' else BARRIERE_DE).format(n=n, m=SUPPORT)}
 <p class="leise">Stand: Dezember 2026</p>"""
             seite(f"{o}/hilfe.html", f"Hilfe – {n}", inhalt, "de")
         else:
@@ -343,6 +375,57 @@ def datenschutz_de():
         main = main.replace('<img src="symbol.png" alt="">', '<img src="symbol.png" alt="" width="64" height="64">')
         app = next(a for a in APPS if a["ordner"] == o)
         seite(f"{o}/datenschutz.html", f"Datenschutz – {app['name']}", main, "de")
+
+
+def datenschutz_techniklupe():
+    n = "Techniklupe"
+    inhalt = f"""{kopf('symbol.png', 'Datenschutz&shy;erklärung', f'App „{n}“ für Android und iPhone')}
+<div class="kurz"><strong>Kurz gesagt:</strong> Die {n} braucht kein Konto und kein Internet für die Anleitungen. Was Sie eintragen, bleibt auf Ihrem Handy. Es gibt keine Werbung und keine Statistik. Nur wenn die App abstürzt, schickt sie einen technischen Fehlerbericht, ohne Namen und ohne Telefonnummern.</div>
+
+<h2>1. Wer ist verantwortlich?</h2>
+<div class="karte">{ANSCHRIFT_DE}</div>
+<p>Es gibt keine Datenschutzbeauftragte, weil dafür keine Pflicht besteht. Schreiben Sie bei Fragen einfach an die E-Mail-Adresse oben.</p>
+
+<h2>2. Ihre Eingaben bleiben auf Ihrem Handy</h2>
+<p>Name und Telefonnummer der Person, die Sie anrufen möchten, sowie Ihre Einstellungen (Vorlesen, Vibration) werden nur auf Ihrem Gerät gespeichert. Wir haben keinen Zugriff darauf, und sie werden nicht übertragen. Wenn Sie die App löschen, sind auch diese Angaben gelöscht.</p>
+
+<h2>3. Anrufen, Vorlesen und Links</h2>
+<ul>
+<li><strong>Anrufen:</strong> Tippen Sie auf „Anrufen“, öffnet die App die Telefon-App Ihres Handys mit der gespeicherten Nummer. Ob Sie anrufen, entscheiden Sie dort. Wir bekommen davon nichts mit.</li>
+<li><strong>Vorlesen:</strong> Die App nutzt die Sprachausgabe Ihres Handys (zum Beispiel von Google oder Apple). Für diese gelten die Einstellungen und Datenschutzregeln des Handy-Herstellers.</li>
+<li><strong>Links:</strong> Die Knöpfe „Hilfe im Internet“ und „Datenschutz“ öffnen diese Webseite in Ihrem Browser.</li>
+</ul>
+
+<h2>4. Absturzberichte</h2>
+<p>Stürzt die App ab oder tritt ein Fehler auf, sendet sie einen technischen Bericht an Google Firebase Crashlytics (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). So finden und beheben wir Fehler.</p>
+<ul>
+<li><strong>Was gesendet wird:</strong> Fehlermeldung, betroffene Programmstelle, Handymodell, Version von Android bzw. iOS und der App sowie eine zufällige Installations-Kennung.</li>
+<li><strong>Was nicht gesendet wird:</strong> Ihr Name, die gespeicherten Namen und Telefonnummern, E-Mail, Werbe-ID und Standort.</li>
+<li><strong>Rechtsgrundlage:</strong> Unser berechtigtes Interesse an einer fehlerfreien App (Art. 6 Abs. 1 lit. f DSGVO). Sie können dem jederzeit per E-Mail widersprechen.</li>
+<li><strong>Dauer:</strong> Google löscht die Berichte nach 90 Tagen.</li>
+<li><strong>USA:</strong> Google kann Daten auch in den USA verarbeiten. Google ist nach dem EU-US Data Privacy Framework zertifiziert.</li>
+</ul>
+<p>Mehr dazu: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></p>
+
+<h2>5. Keine Werbung, keine Statistik</h2>
+<p>Die {n} zeigt keine Werbung, verwendet keine Werbe-ID und zählt nicht mit, wie Sie die App benutzen.</p>
+
+<h2>6. Wenn Sie uns schreiben</h2>
+<p>Schreiben Sie uns eine E-Mail, verwenden wir Ihre Adresse und Ihre Nachricht nur, um Ihnen zu antworten (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen die E-Mail, wenn die Sache erledigt ist, spätestens nach 2 Jahren.</p>
+
+{WEBSEITE_DE.format(nr=7)}
+
+<h2>8. Kinder</h2>
+<p>Die {n} richtet sich an Erwachsene. Wir sammeln wissentlich keine Daten von Kindern.</p>
+
+<h2>9. Ihre Rechte</h2>
+<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Da wir nicht wissen, wer Sie sind, nennen Sie bei Anfragen zu Absturzberichten bitte Ihr Handymodell und ungefähr den Tag des Absturzes.</p>
+<p>Sie können sich auch bei der Aufsichtsbehörde beschweren. In Österreich ist das die Österreichische Datenschutzbehörde, Barichgasse 40–42, 1030 Wien, <a href="https://www.dsb.gv.at">dsb.gv.at</a>.</p>
+
+<h2>10. Änderungen</h2>
+<p>Wenn sich die App ändert, zum Beispiel wenn Spickzettel von der Familie dazukommen, passen wir diese Erklärung an. Es gilt immer die Fassung auf dieser Seite.</p>
+<p class="leise">Stand: {STAND_TECHNIK}</p>"""
+    seite("techniklupe/datenschutz.html", f"Datenschutz – {n}", inhalt, "de")
 
 
 def datenschutz_en():
@@ -430,7 +513,7 @@ def rechtliches():
 <h1>Impressum</h1>
 <p>Angaben nach § 5 E-Commerce-Gesetz und Offenlegung nach § 25 Mediengesetz</p>
 <div class="karte"><strong>Caroline Tomanik</strong><br>{ANSCHRIFT_DE.split('<br>', 1)[1]}</div>
-<p>Tätigkeit: Entwicklung und Veröffentlichung der Spiele-Apps {namen}.</p>
+<p>Tätigkeit: Entwicklung und Veröffentlichung der Apps {namen}.</p>
 <p>Grundlegende Richtung: Information zu den Apps, Hilfe und Datenschutz.</p>
 """, "de", andere=("en", "en/legal.html"))
 
@@ -439,7 +522,7 @@ def rechtliches():
 <h1>Legal notice</h1>
 <p>Information under § 5 of the Austrian E-Commerce Act and § 25 of the Austrian Media Act</p>
 <div class="karte"><strong>Caroline Tomanik</strong><br>{ANSCHRIFT_EN.split('<br>', 1)[1]}</div>
-<p>Activity: development and publication of the puzzle apps {names_en}.</p>
+<p>Activity: development and publication of the apps {names_en}.</p>
 <p>Purpose of this website: information about the apps, help and privacy.</p>
 """, "en", andere=("de", "impressum.html"))
 
@@ -456,7 +539,7 @@ def rechtliches():
 <li>Keine Animationen, keine Zeitlimits, keine Cookies.</li>
 </ul>
 <h2>Die Apps</h2>
-<p>Was die einzelnen Apps bieten, steht jeweils in der Hilfe: <a href="wortlupe/hilfe.html">Wortlupe</a>, <a href="zahlenlupe/hilfe.html">Zahlenlupe</a>, <a href="wordloupe/help.html" lang="en">Word Loupe</a>, <a href="codeloupe/help.html" lang="en">Code Loupe</a>.</p>
+<p>Was die einzelnen Apps bieten, steht jeweils in der Hilfe: <a href="wortlupe/hilfe.html">Wortlupe</a>, <a href="zahlenlupe/hilfe.html">Zahlenlupe</a>, <a href="wordloupe/help.html" lang="en">Word Loupe</a>, <a href="codeloupe/help.html" lang="en">Code Loupe</a>, <a href="techniklupe/hilfe.html">Techniklupe</a>.</p>
 <h2>Etwas funktioniert nicht gut?</h2>
 <p>Schreiben Sie an <a href="mailto:{MAIL}?subject=Barrierefreiheit">{MAIL}</a>. Wir antworten innerhalb weniger Tage und suchen gemeinsam eine Lösung.</p>
 <p class="leise">Stand: Dezember 2026</p>
@@ -475,7 +558,7 @@ def rechtliches():
 <li>No animations, no time limits, no cookies.</li>
 </ul>
 <h2>The apps</h2>
-<p>What each app offers is described in its help page: <a href="../wordloupe/help.html">Word Loupe</a>, <a href="../codeloupe/help.html">Code Loupe</a>, <a href="../wortlupe/hilfe.html" lang="de">Wortlupe</a>, <a href="../zahlenlupe/hilfe.html" lang="de">Zahlenlupe</a>.</p>
+<p>What each app offers is described in its help page: <a href="../wordloupe/help.html">Word Loupe</a>, <a href="../codeloupe/help.html">Code Loupe</a>, <a href="../wortlupe/hilfe.html" lang="de">Wortlupe</a>, <a href="../zahlenlupe/hilfe.html" lang="de">Zahlenlupe</a>, <a href="../techniklupe/hilfe.html" lang="de">Techniklupe</a>.</p>
 <h2>Something does not work well?</h2>
 <p>Write to <a href="mailto:{MAIL}?subject=Accessibility">{MAIL}</a>. We reply within a few days and look for a solution together.</p>
 <p class="leise">Last updated: December 2026</p>
@@ -516,5 +599,6 @@ if __name__ == "__main__":
     app_seiten()
     hilfe_seiten()
     datenschutz_en()
+    datenschutz_techniklupe()
     rechtliches()
     print("fertig")
