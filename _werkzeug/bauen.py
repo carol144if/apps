@@ -13,6 +13,8 @@ WURZEL = Path(__file__).resolve().parent.parent
 DOMAIN = "https://lupenapps.com"
 MAIL = "hallo@lupenapps.com"
 SUPPORT = "support@lupenapps.com"
+TELEFON = "+43 681 81816131"
+TELEFON_LINK = "+4368181816131"
 ALT_MAIL = "michcar.tom@gmail.com"
 STAND_DE = "1. Dezember 2026"
 STAND_EN = "1 December 2026"
@@ -20,9 +22,11 @@ STAND_TECHNIK = "3. Dezember 2026"
 ADMOB_PUBLISHER = "pub-6153033341491688"
 
 ANSCHRIFT_DE = (f'Caroline Tomanik<br>Alfons Petzold-Straße 48<br>2130 Mistelbach<br>Österreich'
-                f'<br><br>E-Mail: <a href="mailto:{MAIL}">{MAIL}</a>')
+                f'<br><br>E-Mail: <a href="mailto:{MAIL}">{MAIL}</a>'
+                f'<br>Telefon: <a href="tel:{TELEFON_LINK}">{TELEFON}</a>')
 ANSCHRIFT_EN = (f'Caroline Tomanik<br>Alfons Petzold-Straße 48<br>2130 Mistelbach<br>Austria'
-                f'<br><br>Email: <a href="mailto:{MAIL}">{MAIL}</a>')
+                f'<br><br>Email: <a href="mailto:{MAIL}">{MAIL}</a>'
+                f'<br>Phone: <a href="tel:{TELEFON_LINK}">{TELEFON}</a>')
 
 # ---------------------------------------------------------------------------
 # Apps. play/appstore: vollständiger Link oder None (dann "bald erhältlich").
