@@ -37,6 +37,8 @@ APPS = [
          kurz_en="A calm daily word search in large print (in German).",
          play="https://play.google.com/store/apps/details?id=at.wortlupe.app",
          appstore=None,
+         # Bis zum Store-Start statt der Knöpfe das Datum zeigen. Am 1.1.2027 löschen und neu bauen.
+         ab="1. Jänner 2027", ab_en="1 January 2027",
          hilfe="hilfe.html", datenschutz="datenschutz.html",
          punkte=["Jeden Tag ein neues Rätsel, gleich für alle",
                  "Wörter für Deutschland, Österreich und die Schweiz",
@@ -150,6 +152,11 @@ def kopf(bild, titel, unter):
 
 def store_knoepfe(app, sprache):
     de = sprache == "de"
+    if app.get("ab"):
+        datum = app["ab"] if de else app["ab_en"]
+        return ('<div class="knoepfe">'
+                f'<span class="knopf aus">Android: {"ab" if de else "from"} {datum}</span>'
+                f'<span class="knopf aus">iPhone: {"ab" if de else "from"} {datum}</span></div>')
     teile = []
     for schluessel, name_de, name_en in (("play", "Bei Google Play laden", "Get it on Google Play"),
                                          ("appstore", "Im App Store laden", "Download on the App Store")):
@@ -187,12 +194,18 @@ def app_karte(app, sprache, hoch=""):
 # ---------------------------------------------------------------------------
 # Startseiten
 # ---------------------------------------------------------------------------
+START_HINWEIS_DE = """<div class="kurz"><strong>Ab 1. Jänner 2027 gratis im Store:</strong> Dann gibt es Wortlupe
+kostenlos bei Google Play für Android-Handys und im App Store für das iPhone. Suchen Sie dort einfach nach „Wortlupe“.<br><br>
+Sie kommen aus dem Rätselbuch „Wortlupe“? Schön, dass Sie da sind. In der App wartet jeden Tag ein neues Rätsel in derselben großen Schrift.</div>"""
+
+
 def startseiten():
     de_apps = [a for a in APPS if a["sprache"] == "de"]
     en_apps = [a for a in APPS if a["sprache"] == "en"]
     seite("index.html", "Lupen-Apps: Rätsel und Hilfe in großer Schrift", f"""
 <header class="kopf"><img src="favicon.png" alt="" width="64" height="64"><div><h1>Lupen-Apps</h1>
 <p class="leise unter">Ruhige Apps in großer Schrift, für Android und iPhone.</p></div></header>
+{START_HINWEIS_DE}
 <p>Jeden Tag ein neues Rätsel, klar und gut lesbar. Ohne Konto, ohne Zeitdruck, mit großen Tasten.
 Die Rätsel-Apps sind kostenlos und werden durch Werbung finanziert. Wer möchte, kauft einmalig die Version ohne Werbung.
 Neu dazu kommt die Techniklupe: Hilfe für Handy, Fernseher und WLAN, Schritt für Schritt.</p>
@@ -234,6 +247,7 @@ def app_seiten():
         if de:
             inhalt = f"""{kopf('symbol.png', a['name'], a['kurz'])}
 {store_knoepfe(a, 'de')}
+{START_HINWEIS_DE if a.get('ab') else ''}
 <h2>Das bietet {a['name']}</h2>
 <ul>{punkte}</ul>
 <p>{FINANZ_HILFE_DE if a.get('art') == 'hilfe' else a['name'] + FINANZ_SPIEL_DE}</p>
