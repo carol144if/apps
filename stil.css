@@ -143,3 +143,10 @@ nav.fuss{display:flex;flex-wrap:wrap;gap:0 1.4rem;font-size:1rem}
 /* Store-Abzeichen: Originalgrafik, nur in der Höhe angepasst (mind. 40 px laut Google/Apple) */
 .abzeichen-store{display:inline-flex;align-items:center;min-height:48px;border-radius:10px}
 .abzeichen-store img{height:48px;width:auto;display:block}
+/* Tablet-Abschnitt auf der Startseite */
+.tablet-bereich{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2rem 3rem;align-items:center;margin:3.5rem 0 0;
+  padding:2.5rem clamp(1.25rem,4vw,3rem);border-radius:36px;background:var(--zart);border:1px solid var(--linie)}
+.tablet-bereich p{font-size:1.2rem;color:var(--leise)}
+.tablet{display:block;width:100%;height:auto;border:12px solid var(--rahmen);border-radius:28px;background:var(--rahmen);box-shadow:var(--schatten-gross)}
+@media (max-width:56rem){.tablet-bereich{grid-template-columns:1fr}}
+@media (max-width:30rem){.tablet{border-width:7px;border-radius:18px}}
