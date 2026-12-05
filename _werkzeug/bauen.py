@@ -261,8 +261,8 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
               f'<img src="{hoch}favicon.png" alt="" width="40" height="40">{marke}</a>'
               f'<nav aria-label="{"Hauptmenü" if sprache == "de" else "Main menu"}"><ul>'
               + "".join(oben_link(*o) for o in oben) + '</ul></nav></div></header>')
-    fuss_text = ("Ruhige Apps in großer Schrift, gemacht in Österreich." if sprache == "de"
-                 else "Calm apps in large print, made in Austria.")
+    fuss_text = ("Rätsel-Apps in großer Schrift, gemacht in Österreich." if sprache == "de"
+                 else "Puzzle apps in large print, made in Austria.")
     kanon = url_von(pfad)
     alt = ""
     if andere:
