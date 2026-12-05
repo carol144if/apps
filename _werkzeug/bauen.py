@@ -164,6 +164,39 @@ SEO = {
                  "Yes. Code Loupe is free and paid for by ads. With a one-time purchase you can play without ads. It is not a subscription.")]),
 }
 
+# Bildschirmfotos im Handy-Rahmen (bilder/<ordner>-hell.webp und -dunkel.webp, 540×1170).
+# Neue App: Bildschirmfotos dort ablegen und hier den Alternativtext eintragen.
+BILDER = {
+    "wortlupe": "Wortlupe am Handy: Wortsuchrätsel zum Thema Weihnachtszeit mit großen Buchstaben, zwei Wörter schon gefunden",
+    "zahlenlupe": "Zahlenlupe am Handy: Sudoku mit großen Zahlen, ein Feld ist ausgewählt, darunter große Zifferntasten",
+    "wordloupe": "Word Loupe on a phone: a Christmas Dinner word search in large letters, two words already found",
+}
+
+# Einfache Strich-Symbole (inline, damit nichts von fremden Servern geladen wird)
+SYMBOLE = {
+    "schrift": '<path d="M4 20 10 4h1l6 16M6.5 14h8"/><path d="M17 20v-6.5a2.5 2.5 0 0 1 5 0V20M17 16.5h5"/>',
+    "kalender": '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+    "ruhe": '<path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21Z"/>',
+    "offline": '<path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2"/>',
+    "handy": '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+}
+
+
+def symbol(name, klasse="symbol"):
+    svg = (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+           f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{SYMBOLE[name]}</svg>')
+    return f'<span class="{klasse}">{svg}</span>' if klasse else svg
+
+
+def handy(ordner, hoch="", dekorativ=False):
+    """Bildschirmfoto im Handy-Rahmen, im dunklen Modus das dunkle Foto."""
+    alt = "" if dekorativ else BILDER[ordner]
+    dunkel = (f'<source srcset="{hoch}bilder/{ordner}-dunkel.webp" media="(prefers-color-scheme: dark)">'
+              if (WURZEL / "bilder" / f"{ordner}-dunkel.webp").exists() else "")
+    return (f'<picture class="handy">{dunkel}'
+            f'<img src="{hoch}bilder/{ordner}-hell.webp" alt="{alt}" width="540" height="1170"></picture>')
+
+
 SICHTBAR = [a for a in APPS if not a.get("versteckt")]
 VERSTECKT = [a["ordner"] for a in APPS if a.get("versteckt")]
 
@@ -194,7 +227,7 @@ TEXTE = {
 
 
 # email_off: Cloudflare soll E-Mail-Adressen nicht verschleiern (das bräuchte JavaScript, die CSP verbietet Skripte).
-def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=None, daten=None):
+def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=None, daten=None, breit=False):
     versteckt = pfad.split("/")[0] in VERSTECKT
     """Schreibt eine HTML-Seite. pfad relativ zur Wurzel, z. B. 'wortlupe/index.html'.
 
@@ -213,6 +246,23 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
         f'<a href="{h}"' + (' lang="en" hreflang="en"' if n == "English" else
                             ' lang="de" hreflang="de"' if n == "Deutsch" else "") + f">{n}</a>"
         for n, h in fuss)
+    # Kopfleiste: Marke links, die Apps der Seitensprache und der Sprachwechsel rechts
+    start = f"{hoch}index.html" if sprache == "de" else f"{hoch}en/index.html"
+    marke = "Lupen-Apps" if sprache == "de" else "Loupe Apps"
+    oben = [(a["name"], f"{hoch}{a['ordner']}/index.html", a["sprache"]) for a in SICHTBAR if a["sprache"] == sprache]
+    oben.append(fuss[-1] + ("en" if sprache == "de" else "de",))
+    ordner_hier = pfad.split("/")[0]
+    def oben_link(n, h, spr):
+        attr = f' lang="{spr}" hreflang="{spr}"' if spr != sprache else ""
+        if h.endswith(f"{ordner_hier}/index.html") and spr == sprache:
+            attr += ' aria-current="page"'
+        return f'<li><a href="{h}"{attr}>{n}</a></li>'
+    leiste = (f'<header class="leiste"><div class="huelle"><a class="marke" href="{start}">'
+              f'<img src="{hoch}favicon.png" alt="" width="40" height="40">{marke}</a>'
+              f'<nav aria-label="{"Hauptmenü" if sprache == "de" else "Main menu"}"><ul>'
+              + "".join(oben_link(*o) for o in oben) + '</ul></nav></div></header>')
+    fuss_text = ("Ruhige Apps in großer Schrift, gemacht in Österreich." if sprache == "de"
+                 else "Calm apps in large print, made in Austria.")
     kanon = url_von(pfad)
     alt = ""
     if andere:
@@ -248,10 +298,12 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
 </head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">{t["skip"]}</a>
-<main id="inhalt">
+{leiste}
+<main id="inhalt"{' class="breit"' if breit else ''}>
 {inhalt.strip()}
 </main>
-<footer><nav class="fuss" aria-label="{'Fußzeile' if sprache == 'de' else 'Footer'}">{fuss_html}</nav></footer>
+<footer class="fuss-bereich"><div class="huelle"><p>© 2026 {marke} · {fuss_text}</p>
+<nav class="fuss" aria-label="{'Fußzeile' if sprache == 'de' else 'Footer'}">{fuss_html}</nav></div></footer>
 <!--/email_off-->
 </body></html>
 """
@@ -300,7 +352,7 @@ def app_karte(app, sprache, hoch=""):
     mehr = ("Mehr über " if de else "More about ") + app["name"]
     return f"""<li class="karte app">
 <img src="{hoch}{o}/symbol.png" alt="" width="72" height="72">
-<div><h2><a href="{hoch}{o}/index.html">{app['name']}</a></h2>
+<div><h3><a href="{hoch}{o}/index.html">{app['name']}</a></h3>
 <p>{text}</p>
 <p class="links"><a href="{hoch}{o}/index.html" aria-label="{mehr}">{'Mehr' if de else 'More'}</a><a href="{hoch}{o}/{app['hilfe']}"{lang_attr}>{hilfe}</a><a href="{hoch}{o}/{app['datenschutz']}"{lang_attr}>{ds}</a></p></div>
 </li>"""
@@ -325,40 +377,67 @@ def startseiten():
              contactPoint={"@type": "ContactPoint", "contactType": "customer support",
                            "email": SUPPORT, "availableLanguage": ["German", "English"]}),
     ]
+    def vorteile(liste):
+        return '<ul class="vorteile">' + "".join(
+            f"<li>{symbol(sym)}<strong>{titel}</strong><span class='text'>{text}</span></li>" for sym, titel, text in liste) + "</ul>"
+
+    handys_de = "".join(handy(a["ordner"]) for a in de_apps if a["ordner"] in BILDER)
     seite("index.html", "Rätsel-Apps in großer Schrift: Wortsuche & Sudoku | Lupen-Apps", f"""
-<header class="kopf"><img src="favicon.png" alt="" width="64" height="64"><div><h1>Lupen-Apps</h1>
-<p class="leise unter">Ruhige Apps in großer Schrift, für Android und iPhone.</p></div></header>
-{START_HINWEIS_DE}
-<p>Wortsuche und Sudoku in großer Schrift, für Android-Handys und das iPhone: Jeden Tag ein neues Rätsel,
-klar und gut lesbar. Ohne Konto, ohne Zeitdruck, mit großen Tasten. Gemacht für alle, die gern rätseln,
-besonders für Seniorinnen und Senioren.
-Die Rätsel-Apps sind kostenlos und werden durch Werbung finanziert. Wer möchte, kauft einmalig die Version ohne Werbung.
-{"Neu dazu kommt die Techniklupe: Hilfe für Handy, Fernseher und WLAN, Schritt für Schritt." if technik_sichtbar else ""}</p>
-<h2 class="abschnitt">Auf Deutsch</h2>
+<section class="held" aria-labelledby="titel">
+<div>
+<p class="abzeichen">Ab 1. Jänner 2027 gratis im Store</p>
+<h1 id="titel">Rätsel-Apps in großer Schrift. <span class="leise">Ruhig, klar, jeden Tag neu.</span></h1>
+<p class="einstieg">Wortsuche und Sudoku für Android-Handys und das iPhone: jeden Tag ein neues Rätsel,
+gut lesbar und ohne Zeitdruck. Gemacht für alle, die gern rätseln, besonders für Seniorinnen und Senioren.</p>
+<div class="knoepfe">{''.join(f'<a class="knopf{"" if i == 0 else " zweit"}" href="{a["ordner"]}/index.html">{a["name"]} ansehen</a>' for i, a in enumerate(de_apps))}</div>
+</div>
+<div class="handys">{handys_de}</div>
+</section>
+{vorteile([("schrift", "Große Schrift", "Drei Stufen bis Riesig, dazu ein dunkler Modus."),
+           ("kalender", "Jeden Tag ein neues Rätsel", "Um Mitternacht wartet das nächste, gleich für alle."),
+           ("ruhe", "Ruhig und einfach", "Kein Konto, keine Anmeldung, große Tasten, kein Zeitdruck."),
+           ("offline", "Auch ohne Internet", "Mit dem einmaligen Kauf „Ohne Werbung“ spielen Sie ganz offline.")])}
+<h2 class="zwischen">Unsere Apps auf Deutsch</h2>
 <ul class="apps">{''.join(app_karte(a, 'de') for a in de_apps)}</ul>
-<h2 class="abschnitt">Auf Englisch</h2>
+<h2 class="zwischen">Auf Englisch</h2>
 <ul class="apps">{''.join(app_karte(a, 'de') for a in en_apps)}</ul>
-<div class="karte"><strong>Fragen oder Ideen?</strong><br>Schreiben Sie an
-<a href="mailto:{MAIL}">{MAIL}</a>. Wir antworten meist innerhalb weniger Tage.</div>
+<div class="zweispaltig">
+<div class="karte"><h2 class="unter">Aus dem Rätselbuch?</h2><p>Schön, dass Sie da sind. In der App Wortlupe wartet jeden Tag ein neues Rätsel
+in derselben großen Schrift. Ab 1. Jänner 2027 finden Sie sie bei Google Play und im App Store, suchen Sie einfach nach „Wortlupe“.</p></div>
+<div class="karte"><h2 class="unter">Fragen oder Ideen?</h2><p>Schreiben Sie an <a href="mailto:{MAIL}">{MAIL}</a>.
+Wir antworten meist innerhalb weniger Tage.</p>
+<p class="leise">Die Rätsel-Apps sind kostenlos und werden durch Werbung finanziert. Wer möchte, kauft einmalig die Version ohne Werbung.
+{"Neu dazu kommt die Techniklupe: Hilfe für Handy, Fernseher und WLAN, Schritt für Schritt." if technik_sichtbar else ""}</p></div>
+</div>
 """, "de", "Rätsel-Apps in großer Schrift für Android und iPhone: Wortlupe (Wortsuche) und Zahlenlupe (Sudoku), "
           "jeden Tag ein neues Rätsel. Gratis, gut lesbar, für Senioren.",
-          andere=("en", "en/index.html"), daten=start_daten)
+          andere=("en", "en/index.html"), daten=start_daten, breit=True)
 
+    handys_en = "".join(handy(a["ordner"], "../") for a in en_apps if a["ordner"] in BILDER)
     seite("en/index.html", "Large Print Puzzle Apps: Word Search & Codeword | Loupe Apps", f"""
-<header class="kopf"><img src="../favicon.png" alt="" width="64" height="64"><div><h1>Loupe Apps</h1>
-<p class="leise unter">Calm apps in large print, for Android and iPhone.</p></div></header>
-<p>Large print word search puzzles for Android phones and iPhone, made for seniors and everyone who loves puzzles.
-A new puzzle every day, clear and easy to read. No account, no time pressure, big keys.
-The puzzle apps are free and paid for by ads. If you like, you can buy a one-time ad-free version.</p>
-<h2 class="abschnitt">In English</h2>
+<section class="held" aria-labelledby="titel">
+<div>
+<p class="abzeichen">Free puzzles in large print</p>
+<h1 id="titel">Puzzle apps in large print. <span class="leise">Calm, clear, new every day.</span></h1>
+<p class="einstieg">Large print word search puzzles for Android phones and iPhone, made for seniors and everyone who loves puzzles.
+A new puzzle every day, easy to read and without time pressure.</p>
+<div class="knoepfe">{''.join(f'<a class="knopf{"" if i == 0 else " zweit"}" href="../{a["ordner"]}/index.html">About {a["name"]}</a>' for i, a in enumerate(en_apps))}</div>
+</div>
+<div class="handys">{handys_en}</div>
+</section>
+{vorteile([("schrift", "Large print", "Three text sizes up to Huge, plus a dark mode."),
+           ("kalender", "A new puzzle every day", "The next one arrives at midnight, the same for everyone."),
+           ("ruhe", "Calm and simple", "No account, no sign-in, big keys, no time pressure."),
+           ("handy", "Android and iPhone", "Free and paid for by ads, or buy a one-time ad-free version.")])}
+<h2 class="zwischen">In English</h2>
 <ul class="apps">{''.join(app_karte(a, 'en', '../') for a in en_apps)}</ul>
-<h2 class="abschnitt">In German</h2>
+<h2 class="zwischen">In German</h2>
 <ul class="apps">{''.join(app_karte(a, 'en', '../') for a in de_apps)}</ul>
-<div class="karte"><strong>Questions or ideas?</strong><br>Write to
-<a href="mailto:{MAIL}">{MAIL}</a>. We usually reply within a few days.</div>
+<div class="karte"><h2 class="unter">Questions or ideas?</h2><p>Write to
+<a href="mailto:{MAIL}">{MAIL}</a>. We usually reply within a few days.</p></div>
 """, "en", "Large print puzzle apps for Android and iPhone: Word Loupe (word search), plus Wortlupe and Zahlenlupe in German, "
           "a new puzzle every day. Free, easy to read, for seniors.",
-          andere=("de", "index.html"), daten=start_daten)
+          andere=("de", "index.html"), daten=start_daten, breit=True)
 
 
 # ---------------------------------------------------------------------------
@@ -428,8 +507,16 @@ def app_seiten():
 <li><a href="{a['datenschutz']}">Privacy policy</a></li>
 <li><a href="mailto:{SUPPORT}?subject={a['name'].replace(' ', '%20')}">Email us</a></li>
 </ul>"""
+        breit = a["ordner"] in BILDER
+        if breit:
+            kopfteil, rest = inhalt.split("\n", 1)
+            knoepfe = store_knoepfe(a, a["sprache"])
+            rest = rest.replace(knoepfe, "", 1)
+            inhalt = (f'<div class="app-seite"><div class="app-kopf">{kopfteil}\n{knoepfe}</div>'
+                      f'<div class="app-bild">{handy(a["ordner"], "../")}</div>'
+                      f'<div class="app-text">{rest}</div></div>')
         seite(f"{a['ordner']}/index.html", seo["titel"], inhalt, a["sprache"], seo["beschreibung"],
-              bild=f"{a['ordner']}/symbol.png", daten=app_daten(a))
+              bild=f"{a['ordner']}/symbol.png", daten=app_daten(a), breit=breit)
 
 
 # ---------------------------------------------------------------------------

@@ -13,6 +13,8 @@ Die deutschen Datenschutzerklärungen (Wortlupe, Zahlenlupe) werden direkt in de
 das Skript ersetzt dort nur den Abschnitt „Diese Webseite“.
 
 ## Wichtige Dateien
+- `stil.css` Aussehen aller Seiten (Farben oben in `:root`). Schrift Hanken Grotesk liegt selbst gehostet in `schrift/` (wie in den Apps, keine fremden Server).
+- `bilder/<app>-hell.webp` und `-dunkel.webp` Bildschirmfotos im Handy-Rahmen (540×1170). Alternativtext in `BILDER` in `_werkzeug/bauen.py`.
 - `app-ads.txt` für AdMob (muss unter lupenapps.com/app-ads.txt erreichbar sein, Website in Play Console und App Store eintragen).
 - `_headers` Sicherheits-Header für Cloudflare Pages. Für ein späteres Online-Rätsel mit AdSense muss die
   Content-Security-Policy erweitert werden.
