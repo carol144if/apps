@@ -24,10 +24,10 @@ body{margin:0;background:var(--grund);color:var(--text);
 img{max-width:100%;height:auto}
 
 /* Rahmen */
-.huelle{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+.huelle{max-width:80rem;margin:0 auto;padding:0 1.25rem}
 main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 2rem}
 main.breit{padding-top:1.5rem}
-main.breit{max-width:70rem}
+main.breit{max-width:80rem}
 
 /* Kopfleiste */
 .leiste{border-bottom:1px solid var(--linie);background:var(--grund)}
@@ -139,3 +139,4 @@ nav.fuss{display:flex;flex-wrap:wrap;gap:0 1.4rem;font-size:1rem}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media (forced-colors: active){.knopf{border:2px solid ButtonText}.abzeichen::before{background:CanvasText}}
 @media print{.leiste nav,.handys,.app-bild{display:none}.held{background:none}}
+@media (min-width:90rem){.handy{width:17.5rem}.held{padding:4.5rem 4.5rem}.einstieg{font-size:1.4rem}}
