@@ -1,0 +1,2 @@
+Hanken Grotesk – Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+Lizenz: SIL Open Font License 1.1 (https://openfontlicense.org). Die Dateien hier sind auf Latin-1 verkleinerte WOFF2-Fassungen.
