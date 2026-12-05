@@ -62,7 +62,10 @@ APPS = [
                  "International English: no US or UK-only spellings",
                  "Big text up to Huge, plus a dark mode",
                  "No account, no sign-in"]),
-    dict(ordner="codeloupe", name="Code Loupe", sprache="en",
+    # versteckt=True: App erscheint nirgends auf der Webseite (keine Karte, kein Link, nicht in der Sitemap,
+    # "noindex" für Google). Ihre Seiten bleiben unter der direkten Adresse erreichbar (Datenschutz-Link im Store).
+    # Zum Zeigen einfach versteckt=True löschen und neu bauen.
+    dict(ordner="codeloupe", name="Code Loupe", sprache="en", versteckt=True,
          kurz="A daily codeword puzzle in large print.",
          kurz_de="Täglich ein Codewort-Rätsel in großer Schrift (auf Englisch).",
          play=None, appstore=None,
@@ -71,7 +74,7 @@ APPS = [
                  "Every puzzle has exactly one solution",
                  "Big letters and big keys, plus a dark mode",
                  "No account, no sign-in"]),
-    dict(ordner="techniklupe", name="Techniklupe", sprache="de", art="hilfe",
+    dict(ordner="techniklupe", name="Techniklupe", sprache="de", art="hilfe", versteckt=True,
          kurz="Handy, Fernseher und WLAN Schritt für Schritt erklärt, in großer Schrift.",
          kurz_en="Phone, TV and Wi-Fi explained step by step, in large print (in German).",
          play=None, appstore=None,
@@ -161,6 +164,9 @@ SEO = {
                  "Yes. Code Loupe is free and paid for by ads. With a one-time purchase you can play without ads. It is not a subscription.")]),
 }
 
+SICHTBAR = [a for a in APPS if not a.get("versteckt")]
+VERSTECKT = [a["ordner"] for a in APPS if a.get("versteckt")]
+
 HERAUSGEBER = {"@type": "Organization", "name": "Lupen-Apps", "url": DOMAIN + "/",
                "logo": DOMAIN + "/favicon.png", "email": MAIL, "telephone": TELEFON_LINK}
 
@@ -189,6 +195,7 @@ TEXTE = {
 
 # email_off: Cloudflare soll E-Mail-Adressen nicht verschleiern (das bräuchte JavaScript, die CSP verbietet Skripte).
 def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=None, daten=None):
+    versteckt = pfad.split("/")[0] in VERSTECKT
     """Schreibt eine HTML-Seite. pfad relativ zur Wurzel, z. B. 'wortlupe/index.html'.
 
     andere: (sprache, pfad) der Seite in der anderen Sprache für hreflang.
@@ -214,6 +221,8 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
         alt = (f'<link rel="alternate" hreflang="{sprache}" href="{kanon}">\n'
                f'<link rel="alternate" hreflang="{a_spr}" href="{a_url}">\n')
     meta_b = f'<meta name="description" content="{beschreibung}">\n' if beschreibung else ""
+    if versteckt:
+        meta_b += '<meta name="robots" content="noindex">\n'
     # Vorschau beim Teilen (WhatsApp, Facebook) und für Suchmaschinen
     bild_url = DOMAIN + "/" + (bild or "favicon.png")
     og = (f'<meta property="og:type" content="website">\n'
@@ -306,8 +315,9 @@ Sie kommen aus dem Rätselbuch „Wortlupe“? Schön, dass Sie da sind. In der 
 
 
 def startseiten():
-    de_apps = [a for a in APPS if a["sprache"] == "de"]
-    en_apps = [a for a in APPS if a["sprache"] == "en"]
+    de_apps = [a for a in SICHTBAR if a["sprache"] == "de"]
+    en_apps = [a for a in SICHTBAR if a["sprache"] == "en"]
+    technik_sichtbar = "techniklupe" not in VERSTECKT
     start_daten = [
         {"@context": "https://schema.org", "@type": "WebSite", "name": "Lupen-Apps",
          "alternateName": "Loupe Apps", "url": DOMAIN + "/", "inLanguage": ["de", "en"]},
@@ -323,7 +333,7 @@ def startseiten():
 klar und gut lesbar. Ohne Konto, ohne Zeitdruck, mit großen Tasten. Gemacht für alle, die gern rätseln,
 besonders für Seniorinnen und Senioren.
 Die Rätsel-Apps sind kostenlos und werden durch Werbung finanziert. Wer möchte, kauft einmalig die Version ohne Werbung.
-Neu dazu kommt die Techniklupe: Hilfe für Handy, Fernseher und WLAN, Schritt für Schritt.</p>
+{"Neu dazu kommt die Techniklupe: Hilfe für Handy, Fernseher und WLAN, Schritt für Schritt." if technik_sichtbar else ""}</p>
 <h2 class="abschnitt">Auf Deutsch</h2>
 <ul class="apps">{''.join(app_karte(a, 'de') for a in de_apps)}</ul>
 <h2 class="abschnitt">Auf Englisch</h2>
@@ -337,7 +347,7 @@ Neu dazu kommt die Techniklupe: Hilfe für Handy, Fernseher und WLAN, Schritt f�
     seite("en/index.html", "Large Print Puzzle Apps: Word Search & Codeword | Loupe Apps", f"""
 <header class="kopf"><img src="../favicon.png" alt="" width="64" height="64"><div><h1>Loupe Apps</h1>
 <p class="leise unter">Calm apps in large print, for Android and iPhone.</p></div></header>
-<p>Large print word search and codeword puzzles for Android phones and iPhone, made for seniors and everyone who loves puzzles.
+<p>Large print word search puzzles for Android phones and iPhone, made for seniors and everyone who loves puzzles.
 A new puzzle every day, clear and easy to read. No account, no time pressure, big keys.
 The puzzle apps are free and paid for by ads. If you like, you can buy a one-time ad-free version.</p>
 <h2 class="abschnitt">In English</h2>
@@ -346,7 +356,7 @@ The puzzle apps are free and paid for by ads. If you like, you can buy a one-tim
 <ul class="apps">{''.join(app_karte(a, 'en', '../') for a in de_apps)}</ul>
 <div class="karte"><strong>Questions or ideas?</strong><br>Write to
 <a href="mailto:{MAIL}">{MAIL}</a>. We usually reply within a few days.</div>
-""", "en", "Large print puzzle apps for Android and iPhone: Word Loupe (word search) and Code Loupe (codeword), "
+""", "en", "Large print puzzle apps for Android and iPhone: Word Loupe (word search), plus Wortlupe and Zahlenlupe in German, "
           "a new puzzle every day. Free, easy to read, for seniors.",
           andere=("de", "index.html"), daten=start_daten)
 
@@ -684,7 +694,12 @@ def datenschutz_en():
 # Impressum, Barrierefreiheit, 404, app-ads.txt
 # ---------------------------------------------------------------------------
 def rechtliches():
-    namen = ", ".join(a["name"] for a in APPS[:-1]) + " und " + APPS[-1]["name"]
+    namen = ", ".join(a["name"] for a in SICHTBAR[:-1]) + " und " + SICHTBAR[-1]["name"]
+    def lnk(a, hoch, sprache):
+        attr = f' lang="{a["sprache"]}"' if a["sprache"] != sprache else ""
+        return f'<a href="{hoch}{a["ordner"]}/{a["hilfe"]}"{attr}>{a["name"]}</a>'
+    hilfe_links_de = ", ".join(lnk(a, "", "de") for a in SICHTBAR)
+    hilfe_links_en = ", ".join(lnk(a, "../", "en") for a in sorted(SICHTBAR, key=lambda a: a["sprache"] != "en"))
     seite("impressum.html", "Impressum – Lupen-Apps", f"""
 <h1>Impressum</h1>
 <p>Angaben nach § 5 E-Commerce-Gesetz und Offenlegung nach § 25 Mediengesetz</p>
@@ -693,7 +708,7 @@ def rechtliches():
 <p>Grundlegende Richtung: Information zu den Apps, Hilfe und Datenschutz.</p>
 """, "de", andere=("en", "en/legal.html"))
 
-    names_en = ", ".join(a["name"] for a in APPS[:-1]) + " and " + APPS[-1]["name"]
+    names_en = ", ".join(a["name"] for a in SICHTBAR[:-1]) + " and " + SICHTBAR[-1]["name"]
     seite("en/legal.html", "Legal notice – Loupe Apps", f"""
 <h1>Legal notice</h1>
 <p>Information under § 5 of the Austrian E-Commerce Act and § 25 of the Austrian Media Act</p>
@@ -715,7 +730,7 @@ def rechtliches():
 <li>Keine Animationen, keine Zeitlimits, keine Cookies.</li>
 </ul>
 <h2>Die Apps</h2>
-<p>Was die einzelnen Apps bieten, steht jeweils in der Hilfe: <a href="wortlupe/hilfe.html">Wortlupe</a>, <a href="zahlenlupe/hilfe.html">Zahlenlupe</a>, <a href="wordloupe/help.html" lang="en">Word Loupe</a>, <a href="codeloupe/help.html" lang="en">Code Loupe</a>, <a href="techniklupe/hilfe.html">Techniklupe</a>.</p>
+<p>Was die einzelnen Apps bieten, steht jeweils in der Hilfe: {hilfe_links_de}.</p>
 <h2>Etwas funktioniert nicht gut?</h2>
 <p>Schreiben Sie an <a href="mailto:{MAIL}?subject=Barrierefreiheit">{MAIL}</a>. Wir antworten innerhalb weniger Tage und suchen gemeinsam eine Lösung.</p>
 <p class="leise">Stand: Dezember 2026</p>
@@ -735,7 +750,7 @@ def rechtliches():
 <li>No animations, no time limits, no cookies.</li>
 </ul>
 <h2>The apps</h2>
-<p>What each app offers is described in its help page: <a href="../wordloupe/help.html">Word Loupe</a>, <a href="../codeloupe/help.html">Code Loupe</a>, <a href="../wortlupe/hilfe.html" lang="de">Wortlupe</a>, <a href="../zahlenlupe/hilfe.html" lang="de">Zahlenlupe</a>, <a href="../techniklupe/hilfe.html" lang="de">Techniklupe</a>.</p>
+<p>What each app offers is described in its help page: {hilfe_links_en}.</p>
 <h2>Something does not work well?</h2>
 <p>Write to <a href="mailto:{MAIL}?subject=Accessibility">{MAIL}</a>. We reply within a few days and look for a solution together.</p>
 <p class="leise">Last updated: December 2026</p>
@@ -768,6 +783,7 @@ def rechtliches():
     heute = datetime.date.today().isoformat()
     seiten = sorted(p.relative_to(WURZEL).as_posix() for p in WURZEL.rglob("*.html")
                     if p.name != "404.html" and not p.name.startswith("google")
+                    and p.relative_to(WURZEL).parts[0] not in VERSTECKT
                     and not p.relative_to(WURZEL).as_posix().startswith(("_", ".")))
 
     def wichtig(s):
