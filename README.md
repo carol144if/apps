@@ -24,3 +24,13 @@ Projekt mit diesem Repo verbinden, Branch `main`, Framework „None“, Build-Be
 ## Barrierefreiheit
 WCAG 2.2 AA, Textkontraste ≥ 7:1 (hell und dunkel), „Kontrast erhöhen“, sichtbarer Fokus, Sprunglink,
 Links ≥ 48 px hoch, keine Animationen, kein seitliches Scrollen bis 400 % Zoom. Vor jeder Änderung mit axe prüfen.
+
+## Google-Suche (SEO)
+- Titel, Beschreibung, Einleitung und häufige Fragen je App stehen in `_werkzeug/bauen.py` im Block `SEO`.
+  Titel höchstens ~60 Zeichen, Beschreibung ~150 Zeichen, wichtigstes Suchwort vorne.
+- Jede Seite bekommt Open-Graph-Angaben (Vorschau beim Teilen) und die App-Seiten strukturierte Daten
+  (schema.org `MobileApplication` + `BreadcrumbList`, Startseite `WebSite` + `Organization`).
+- `sitemap.xml` wird mit Datum neu erzeugt; die Google-Bestätigungsdatei `google*.html` bleibt liegen, steht aber nicht in der Sitemap.
+- Search Console: Property `https://lupenapps.com/`, Sitemap `sitemap.xml` einreichen. Nach jeder größeren Änderung
+  dort „URL prüfen“ › „Indexierung beantragen“ für Startseite und App-Seiten.
+- Am Store-Start (1.1.2027): Store-Links eintragen, dann landen sie automatisch auch als `sameAs` in den strukturierten Daten.
