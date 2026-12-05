@@ -103,7 +103,7 @@ SEO = {
                    "Große Buchstaben, starke Kontraste und einfache Bedienung machen die App angenehm für alle, "
                    "die gern rätseln, besonders für Seniorinnen und Senioren und Menschen ab 50.",
         fragen=[("Ist Wortlupe kostenlos?",
-                 "Ja. Wortlupe ist gratis und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung, es ist kein Abo."),
+                 "Ja. Wortlupe ist gratis und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung und ganz ohne Internet, es ist kein Abo."),
                 ("Kann ich Wortlupe ohne Internet spielen?",
                  "Mit dem Kauf „Ohne Werbung“ spielen Sie ganz ohne Internet. In der Gratis-Version braucht ein neues Rätsel kurz eine Internetverbindung."),
                 ("Wie groß ist die Schrift?",
@@ -120,7 +120,7 @@ SEO = {
                    "Große Ziffern, große Tasten, Notizen und Tipps mit Erklärung machen Sudoku angenehm, "
                    "besonders für Seniorinnen und Senioren und alle, die gern ohne Lesebrille rätseln.",
         fragen=[("Ist Zahlenlupe kostenlos?",
-                 "Ja. Zahlenlupe ist gratis und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung, es ist kein Abo."),
+                 "Ja. Zahlenlupe ist gratis und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung und ganz ohne Internet, es ist kein Abo."),
                 ("Kann ich Zahlenlupe ohne Internet spielen?",
                  "Mit dem Kauf „Ohne Werbung“ spielen Sie ganz ohne Internet. In der Gratis-Version braucht ein neues Rätsel kurz eine Internetverbindung."),
                 ("Welche Schwierigkeiten gibt es?",
@@ -149,7 +149,7 @@ SEO = {
                    "Big letters, strong contrast and simple taps make it comfortable for everyone who enjoys puzzles, "
                    "especially seniors and anyone who prefers not to reach for their reading glasses.",
         fragen=[("Is Word Loupe free?",
-                 "Yes. Word Loupe is free and paid for by ads. With a one-time purchase you can play without ads. It is not a subscription."),
+                 "Yes. Word Loupe is free and paid for by ads. With a one-time purchase you play without ads and completely offline. It is not a subscription."),
                 ("How big is the text?",
                  "Choose from three text sizes up to Huge. The app also follows your phone’s text size.")]),
     "codeloupe": dict(
@@ -161,7 +161,7 @@ SEO = {
                    "for Android phones and iPhone. Every day there is a new puzzle with exactly one solution. "
                    "Big letters, big keys and strong contrast make it comfortable for seniors and everyone who loves word puzzles.",
         fragen=[("Is Code Loupe free?",
-                 "Yes. Code Loupe is free and paid for by ads. With a one-time purchase you can play without ads. It is not a subscription.")]),
+                 "Yes. Code Loupe is free and paid for by ads. With a one-time purchase you play without ads and completely offline. It is not a subscription.")]),
 }
 
 # Bildschirmfotos im Handy-Rahmen (bilder/<ordner>-hell.webp und -dunkel.webp, 540×1170).
@@ -412,7 +412,7 @@ gut lesbar und ohne Zeitdruck. Gemacht für alle, die gern rätseln, besonders f
 in derselben großen Schrift. Ab 1. Jänner 2027 finden Sie sie bei Google Play und im App Store, suchen Sie einfach nach „Wortlupe“.</p></div>
 <div class="karte"><h2 class="unter">Fragen oder Ideen?</h2><p>Schreiben Sie an <a href="mailto:{MAIL}">{MAIL}</a>.
 Wir antworten meist innerhalb weniger Tage.</p>
-<p class="leise">Die Rätsel-Apps sind kostenlos und werden durch Werbung finanziert. Wer möchte, kauft einmalig die Version ohne Werbung.
+<p class="leise">Die Rätsel-Apps sind kostenlos und werden durch Werbung finanziert. Wer möchte, kauft einmalig die Version ohne Werbung und spielt dann auch ganz ohne Internet.
 {"Neu dazu kommt die Techniklupe: Hilfe für Handy, Fernseher und WLAN, Schritt für Schritt." if technik_sichtbar else ""}</p></div>
 </div>
 """, "de", "Rätsel-Apps in großer Schrift für Android und iPhone: Wortlupe (Wortsuche) und Zahlenlupe (Sudoku), "
@@ -434,7 +434,7 @@ A new puzzle every day, easy to read and without time pressure.</p>
 {vorteile([("schrift", "Large print", "Three text sizes up to Huge, plus a dark mode."),
            ("kalender", "A new puzzle every day", "The next one arrives at midnight, the same for everyone."),
            ("ruhe", "Calm and simple", "No account, no sign-in, big keys, no time pressure."),
-           ("handy", "Android and iPhone", "Free and paid for by ads, or buy a one-time ad-free version.")])}
+           ("handy", "Android and iPhone", "Free with ads. A one-time purchase removes the ads and lets you play offline.")])}
 <h2 class="zwischen">In English</h2>
 <ul class="apps">{''.join(app_karte(a, 'en', '../') for a in en_apps)}</ul>
 <h2 class="zwischen">In German</h2>
@@ -449,7 +449,7 @@ A new puzzle every day, easy to read and without time pressure.</p>
 # ---------------------------------------------------------------------------
 # App-Seiten (Übersicht mit Store-Links)
 # ---------------------------------------------------------------------------
-FINANZ_SPIEL_DE = " ist kostenlos und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung, es ist kein Abo."
+FINANZ_SPIEL_DE = " ist kostenlos und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung und ganz ohne Internet, es ist kein Abo."
 FINANZ_HILFE_DE = "Die Techniklupe ist kostenlos und zeigt keine Werbung."
 
 
@@ -552,13 +552,13 @@ BARRIERE_EN = """<h2>Accessibility</h2>
 <p>Known limitation: on very small phones the squares in the puzzle grid are a little smaller than the other buttons, because the whole puzzle has to fit on the screen.</p>
 <p>Does something not work well for you? Write to <a href="mailto:{m}?subject={n_url}%20accessibility">{m}</a>. We reply within a few days and look for a solution together.</p>"""
 
-KAUF_FRAGEN_DE = """<h3>Wie bekomme ich die App ohne Werbung?</h3><p>Tippen Sie in den Einstellungen auf „Ohne Werbung spielen“. Sie zahlen einmal, es ist kein Abo.</p>
+KAUF_FRAGEN_DE = """<h3>Wie bekomme ich die App ohne Werbung?</h3><p>Tippen Sie in den Einstellungen auf „Ohne Werbung spielen“. Sie zahlen einmal, es ist kein Abo. Danach spielen Sie ohne Werbung und auch ganz ohne Internet.</p>
 <h3>Ich habe ein neues Handy. Ist mein Kauf weg?</h3><p>Nein. Melden Sie sich mit demselben Google- oder Apple-Konto an, öffnen Sie „Ohne Werbung spielen“ und tippen Sie auf „Kauf wiederherstellen“.</p>
 <h3>Wie schalte ich die Statistik aus?</h3><p>In den Einstellungen bei „Anonyme Statistik“. Dann wird nichts mehr gesendet.</p>
 <h3>Wie ändere ich meine Wahl zur Werbung?</h3><p>In den Einstellungen unter „Datenschutz und Werbung“.</p>
 <h3>Wo steht, welche Daten die App verwendet?</h3><p>In der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>"""
 
-KAUF_FRAGEN_EN = """<h3>How do I get the app without ads?</h3><p>In Settings, tap “{kauf}”. You pay once. It is not a subscription.</p>
+KAUF_FRAGEN_EN = """<h3>How do I get the app without ads?</h3><p>In Settings, tap “{kauf}”. You pay once. It is not a subscription. After that you play without ads and also completely offline.</p>
 <h3>I have a new phone. Is my purchase lost?</h3><p>No. Sign in with the same Google or Apple account, open “{kauf}” and tap “Restore purchase”.</p>
 <h3>How do I turn off the statistics?</h3><p>In Settings under “Anonymous statistics”. Then nothing more is sent.</p>
 <h3>How do I change my choice about ads?</h3><p>In Settings under “{wahl}”.</p>
