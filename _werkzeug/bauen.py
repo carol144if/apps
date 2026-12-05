@@ -7,6 +7,7 @@ und unter https://carol144if.github.io/apps/ gleich funktionieren.
 
 Neue Store-Links: unten in APPS bei "play" bzw. "appstore" eintragen und neu bauen.
 """
+import os
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
@@ -323,9 +324,32 @@ def kopf(bild, titel, unter):
             f'<div><h1>{titel}</h1><p class="leise unter">{unter}</p></div></header>')
 
 
-def store_knoepfe(app, sprache):
+# Offizielle Store-Abzeichen (unverändert von Google/Apple). Sie erscheinen nur, wenn der Store-Link
+# eingetragen ist und kein "ab"-Datum mehr gesetzt ist: Google und Apple erlauben sie nur mit Link zur App.
+# Fehlt eine Datei, steht stattdessen ein Textknopf da.
+ABZEICHEN = {
+    ("play", "de"): ("google-play-de.png", "Jetzt bei Google Play", "de"),
+    ("play", "en"): ("google-play-en.png", "Get it on Google Play", "en"),
+    ("appstore", "de"): ("app-store-de.svg", "Laden im App Store", "de"),
+    ("appstore", "en"): ("app-store-en.svg", "Download on the App Store", "en"),
+}
+
+
+def abzeichen(schluessel, sprache, link, hoch):
+    datei, alt, spr = ABZEICHEN[(schluessel, sprache)]
+    if not (WURZEL / "bilder" / "store" / datei).exists() and sprache == "de":
+        datei, alt, spr = ABZEICHEN[(schluessel, "en")]   # z. B. nur englisches App-Store-Abzeichen vorhanden
+    if not (WURZEL / "bilder" / "store" / datei).exists():
+        return None
+    lang = f' lang="{spr}"' if spr != sprache else ""
+    return (f'<a class="abzeichen-store" href="{link}"{lang}>'
+            f'<img src="{hoch}bilder/store/{datei}" alt="{alt}" height="60"></a>')
+
+
+def store_knoepfe(app, sprache, hoch="../"):
     de = sprache == "de"
-    if app.get("ab"):
+    vorschau = os.environ.get("STORE_VORSCHAU")   # nur für Vorschaubilder: so sieht es ab dem Store-Start aus
+    if app.get("ab") and not vorschau:
         datum = app["ab"] if de else app["ab_en"]
         return ('<div class="knoepfe">'
                 f'<span class="knopf aus">Android: {"ab" if de else "from"} {datum}</span>'
@@ -333,9 +357,10 @@ def store_knoepfe(app, sprache):
     teile = []
     for schluessel, name_de, name_en in (("play", "Bei Google Play laden", "Get it on Google Play"),
                                          ("appstore", "Im App Store laden", "Download on the App Store")):
-        link = app[schluessel]
+        link = app[schluessel] or ("#" if vorschau else None)
         if link:
-            teile.append(f'<a class="knopf" href="{link}">{name_de if de else name_en}</a>')
+            teile.append(abzeichen(schluessel, sprache, link, hoch)
+                         or f'<a class="knopf" href="{link}">{name_de if de else name_en}</a>')
         else:
             geraet = "Android" if schluessel == "play" else "iPhone"
             teile.append(f'<span class="knopf aus">{geraet}: '
