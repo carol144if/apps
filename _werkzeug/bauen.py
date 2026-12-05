@@ -83,6 +83,100 @@ APPS = [
 ]
 
 # ---------------------------------------------------------------------------
+# Suchmaschinen (Google): Titel, Beschreibung, Einleitung und Fragen je App.
+# Titel höchstens ~60 Zeichen, Beschreibung ~150 Zeichen, wichtigstes Suchwort vorne.
+# Suchwörter DE: Wortsuche, Wortsuchrätsel, Buchstabensalat, Suchsel, Wortgitter,
+# Sudoku, große Schrift, große Zahlen, für Senioren, kostenlos, täglich, Android, iPhone.
+# ---------------------------------------------------------------------------
+SEO = {
+    "wortlupe": dict(
+        titel="Wortlupe: Wortsuche in großer Schrift – gratis App",
+        beschreibung="Wortsuchrätsel in großer Schrift: jeden Tag ein neues Suchsel (Buchstabensalat) "
+                     "für Android und iPhone. Gratis, ohne Konto, gut lesbar für Senioren.",
+        kategorie="GameApplication", genre="Wortsuche",
+        einleitung="Wortlupe ist eine Wortsuche-App in großer Schrift für Android-Handys und das iPhone. "
+                   "Jeden Tag wartet ein neues Wortsuchrätsel, auch Suchsel, Buchstabensalat oder Wortgitter genannt: "
+                   "Im Buchstabenfeld verstecken sich Wörter zu einem Thema, waagrecht, senkrecht und diagonal. "
+                   "Große Buchstaben, starke Kontraste und einfache Bedienung machen die App angenehm für alle, "
+                   "die gern rätseln, besonders für Seniorinnen und Senioren und Menschen ab 50.",
+        fragen=[("Ist Wortlupe kostenlos?",
+                 "Ja. Wortlupe ist gratis und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung, es ist kein Abo."),
+                ("Kann ich Wortlupe ohne Internet spielen?",
+                 "Mit dem Kauf „Ohne Werbung“ spielen Sie ganz ohne Internet. In der Gratis-Version braucht ein neues Rätsel kurz eine Internetverbindung."),
+                ("Wie groß ist die Schrift?",
+                 "Sie wählen zwischen Groß, Sehr groß und Riesig. Zusätzlich folgt die App der Schriftgröße Ihres Handys."),
+                ("Gibt es Wortlupe auch als Buch?",
+                 "Ja, das Rätselbuch „Wortlupe“ mit Wortsuchrätseln in großer Schrift gibt es als Taschenbuch bei Amazon.")]),
+    "zahlenlupe": dict(
+        titel="Zahlenlupe: Sudoku in großer Schrift – gratis App",
+        beschreibung="Sudoku mit großen Zahlen: jeden Tag ein neues Sudoku für Android und iPhone, "
+                     "von leicht bis knifflig. Gratis, ohne Konto, gut lesbar für Senioren.",
+        kategorie="GameApplication", genre="Sudoku",
+        einleitung="Zahlenlupe ist eine Sudoku-App mit großen Zahlen für Android-Handys und das iPhone. "
+                   "Jeden Tag gibt es ein neues Tagesrätsel in der Schwierigkeit Ihrer Wahl, von leichtem Sudoku bis knifflig. "
+                   "Große Ziffern, große Tasten, Notizen und Tipps mit Erklärung machen Sudoku angenehm, "
+                   "besonders für Seniorinnen und Senioren und alle, die gern ohne Lesebrille rätseln.",
+        fragen=[("Ist Zahlenlupe kostenlos?",
+                 "Ja. Zahlenlupe ist gratis und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung, es ist kein Abo."),
+                ("Kann ich Zahlenlupe ohne Internet spielen?",
+                 "Mit dem Kauf „Ohne Werbung“ spielen Sie ganz ohne Internet. In der Gratis-Version braucht ein neues Rätsel kurz eine Internetverbindung."),
+                ("Welche Schwierigkeiten gibt es?",
+                 "Sie wählen in den Einstellungen, wie schwer das tägliche Sudoku sein soll, von leicht bis knifflig."),
+                ("Hilft mir die App, wenn ich nicht weiterkomme?",
+                 "Ja. Ein Tipp zeigt Schritt für Schritt, welches Feld als Nächstes passt und warum.")]),
+    "techniklupe": dict(
+        titel="Techniklupe: Handy, Fernseher und WLAN einfach erklärt",
+        beschreibung="Technik-Hilfe in großer Schrift: Handy, Fernseher und WLAN Schritt für Schritt erklärt, "
+                     "mit Vorlesen. Für Senioren, ohne Internet, kostenlos und ohne Werbung.",
+        kategorie="ReferenceApplication", genre="Technik-Hilfe",
+        einleitung="Die Techniklupe erklärt Handy, Fernseher und WLAN Schritt für Schritt in großer Schrift. "
+                   "Jede Anleitung zeigt immer nur einen Schritt, mit Zeichnung und Vorlesen auf Knopfdruck. "
+                   "So richten Seniorinnen und Senioren ihr Smartphone, den Fernseher oder das WLAN in Ruhe selbst ein.",
+        fragen=[("Kostet die Techniklupe etwas?",
+                 "Nein. Die Techniklupe ist kostenlos und zeigt keine Werbung."),
+                ("Brauche ich Internet?",
+                 "Nein. Alle Anleitungen sind in der App gespeichert.")]),
+    "wordloupe": dict(
+        titel="Word Loupe: Large Print Word Search – Free App",
+        beschreibung="Large print word search for Android and iPhone: a new puzzle every day, big letters, "
+                     "high contrast. Free, no account, easy to read for seniors.",
+        kategorie="GameApplication", genre="Word search",
+        einleitung="Word Loupe is a large print word search app for Android phones and iPhone. "
+                   "Every day there is a new word search puzzle: find the hidden words across, down and diagonally. "
+                   "Big letters, strong contrast and simple taps make it comfortable for everyone who enjoys puzzles, "
+                   "especially seniors and anyone who prefers not to reach for their reading glasses.",
+        fragen=[("Is Word Loupe free?",
+                 "Yes. Word Loupe is free and paid for by ads. With a one-time purchase you can play without ads. It is not a subscription."),
+                ("How big is the text?",
+                 "Choose from three text sizes up to Huge. The app also follows your phone’s text size.")]),
+    "codeloupe": dict(
+        titel="Code Loupe: Large Print Codeword Puzzle – Free App",
+        beschreibung="Large print codeword puzzles for Android and iPhone: a new puzzle every day with exactly one solution. "
+                     "Free, no account, easy to read for seniors.",
+        kategorie="GameApplication", genre="Codeword",
+        einleitung="Code Loupe is a large print codeword puzzle app (also called codebreaker or cipher crossword) "
+                   "for Android phones and iPhone. Every day there is a new puzzle with exactly one solution. "
+                   "Big letters, big keys and strong contrast make it comfortable for seniors and everyone who loves word puzzles.",
+        fragen=[("Is Code Loupe free?",
+                 "Yes. Code Loupe is free and paid for by ads. With a one-time purchase you can play without ads. It is not a subscription.")]),
+}
+
+HERAUSGEBER = {"@type": "Organization", "name": "Lupen-Apps", "url": DOMAIN + "/",
+               "logo": DOMAIN + "/favicon.png", "email": MAIL, "telephone": TELEFON_LINK}
+
+
+def json_ld(daten):
+    """Strukturierte Daten für Google (schema.org). Wird nicht ausgeführt, daher mit der CSP verträglich."""
+    import json
+    roh = json.dumps(daten, ensure_ascii=False, separators=(",", ":"))
+    return '<script type="application/ld+json">' + roh.replace("</", "<\\/") + "</script>\n"
+
+
+def url_von(pfad):
+    return DOMAIN + "/" + (pfad[:-10] if pfad.endswith("index.html") else pfad)
+
+
+# ---------------------------------------------------------------------------
 # Grundgerüst
 # ---------------------------------------------------------------------------
 TEXTE = {
@@ -94,7 +188,7 @@ TEXTE = {
 
 
 # email_off: Cloudflare soll E-Mail-Adressen nicht verschleiern (das bräuchte JavaScript, die CSP verbietet Skripte).
-def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None):
+def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=None, daten=None):
     """Schreibt eine HTML-Seite. pfad relativ zur Wurzel, z. B. 'wortlupe/index.html'.
 
     andere: (sprache, pfad) der Seite in der anderen Sprache für hreflang.
@@ -112,7 +206,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None):
         f'<a href="{h}"' + (' lang="en" hreflang="en"' if n == "English" else
                             ' lang="de" hreflang="de"' if n == "Deutsch" else "") + f">{n}</a>"
         for n, h in fuss)
-    kanon = DOMAIN + "/" + (pfad[:-10] if pfad.endswith("index.html") else pfad)
+    kanon = url_von(pfad)
     alt = ""
     if andere:
         a_spr, a_pfad = andere
@@ -120,6 +214,17 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None):
         alt = (f'<link rel="alternate" hreflang="{sprache}" href="{kanon}">\n'
                f'<link rel="alternate" hreflang="{a_spr}" href="{a_url}">\n')
     meta_b = f'<meta name="description" content="{beschreibung}">\n' if beschreibung else ""
+    # Vorschau beim Teilen (WhatsApp, Facebook) und für Suchmaschinen
+    bild_url = DOMAIN + "/" + (bild or "favicon.png")
+    og = (f'<meta property="og:type" content="website">\n'
+          f'<meta property="og:site_name" content="{"Lupen-Apps" if sprache == "de" else "Loupe Apps"}">\n'
+          f'<meta property="og:locale" content="{"de_AT" if sprache == "de" else "en_GB"}">\n'
+          f'<meta property="og:title" content="{titel}">\n'
+          + (f'<meta property="og:description" content="{beschreibung}">\n' if beschreibung else "")
+          + f'<meta property="og:url" content="{kanon}">\n'
+          f'<meta property="og:image" content="{bild_url}">\n'
+          f'<meta name="twitter:card" content="summary">\n')
+    ld = "".join(json_ld(d) for d in (daten or []))
     html = f"""<!doctype html>
 <html lang="{sprache}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -128,7 +233,8 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None):
 <meta name="theme-color" content="#161B1D" media="(prefers-color-scheme: dark)">
 <title>{titel}</title>
 {meta_b}<link rel="canonical" href="{kanon}">
-{alt}<link rel="icon" href="{hoch}favicon.png" type="image/png">
+{alt}{og}{ld}<link rel="icon" href="{hoch}favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="{hoch}favicon.png">
 <link rel="stylesheet" href="{hoch}stil.css">
 </head><body>
 <!--email_off-->
@@ -202,11 +308,20 @@ Sie kommen aus dem Rätselbuch „Wortlupe“? Schön, dass Sie da sind. In der 
 def startseiten():
     de_apps = [a for a in APPS if a["sprache"] == "de"]
     en_apps = [a for a in APPS if a["sprache"] == "en"]
-    seite("index.html", "Lupen-Apps: Rätsel und Hilfe in großer Schrift", f"""
+    start_daten = [
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "Lupen-Apps",
+         "alternateName": "Loupe Apps", "url": DOMAIN + "/", "inLanguage": ["de", "en"]},
+        dict({"@context": "https://schema.org"}, **HERAUSGEBER,
+             contactPoint={"@type": "ContactPoint", "contactType": "customer support",
+                           "email": SUPPORT, "availableLanguage": ["German", "English"]}),
+    ]
+    seite("index.html", "Rätsel-Apps in großer Schrift: Wortsuche & Sudoku | Lupen-Apps", f"""
 <header class="kopf"><img src="favicon.png" alt="" width="64" height="64"><div><h1>Lupen-Apps</h1>
 <p class="leise unter">Ruhige Apps in großer Schrift, für Android und iPhone.</p></div></header>
 {START_HINWEIS_DE}
-<p>Jeden Tag ein neues Rätsel, klar und gut lesbar. Ohne Konto, ohne Zeitdruck, mit großen Tasten.
+<p>Wortsuche und Sudoku in großer Schrift, für Android-Handys und das iPhone: Jeden Tag ein neues Rätsel,
+klar und gut lesbar. Ohne Konto, ohne Zeitdruck, mit großen Tasten. Gemacht für alle, die gern rätseln,
+besonders für Seniorinnen und Senioren.
 Die Rätsel-Apps sind kostenlos und werden durch Werbung finanziert. Wer möchte, kauft einmalig die Version ohne Werbung.
 Neu dazu kommt die Techniklupe: Hilfe für Handy, Fernseher und WLAN, Schritt für Schritt.</p>
 <h2 class="abschnitt">Auf Deutsch</h2>
@@ -215,13 +330,15 @@ Neu dazu kommt die Techniklupe: Hilfe für Handy, Fernseher und WLAN, Schritt f�
 <ul class="apps">{''.join(app_karte(a, 'de') for a in en_apps)}</ul>
 <div class="karte"><strong>Fragen oder Ideen?</strong><br>Schreiben Sie an
 <a href="mailto:{MAIL}">{MAIL}</a>. Wir antworten meist innerhalb weniger Tage.</div>
-""", "de", "Wortlupe, Zahlenlupe, Word Loupe, Code Loupe und Techniklupe: tägliche Rätsel und Technik-Hilfe in großer Schrift für Android und iPhone.",
-          andere=("en", "en/index.html"))
+""", "de", "Rätsel-Apps in großer Schrift für Android und iPhone: Wortlupe (Wortsuche) und Zahlenlupe (Sudoku), "
+          "jeden Tag ein neues Rätsel. Gratis, gut lesbar, für Senioren.",
+          andere=("en", "en/index.html"), daten=start_daten)
 
-    seite("en/index.html", "Loupe Apps: puzzles in large print", f"""
+    seite("en/index.html", "Large Print Puzzle Apps: Word Search & Codeword | Loupe Apps", f"""
 <header class="kopf"><img src="../favicon.png" alt="" width="64" height="64"><div><h1>Loupe Apps</h1>
 <p class="leise unter">Calm apps in large print, for Android and iPhone.</p></div></header>
-<p>A new puzzle every day, clear and easy to read. No account, no time pressure, big keys.
+<p>Large print word search and codeword puzzles for Android phones and iPhone, made for seniors and everyone who loves puzzles.
+A new puzzle every day, clear and easy to read. No account, no time pressure, big keys.
 The puzzle apps are free and paid for by ads. If you like, you can buy a one-time ad-free version.</p>
 <h2 class="abschnitt">In English</h2>
 <ul class="apps">{''.join(app_karte(a, 'en', '../') for a in en_apps)}</ul>
@@ -229,8 +346,9 @@ The puzzle apps are free and paid for by ads. If you like, you can buy a one-tim
 <ul class="apps">{''.join(app_karte(a, 'en', '../') for a in de_apps)}</ul>
 <div class="karte"><strong>Questions or ideas?</strong><br>Write to
 <a href="mailto:{MAIL}">{MAIL}</a>. We usually reply within a few days.</div>
-""", "en", "Word Loupe, Code Loupe, Wortlupe and Zahlenlupe: daily puzzles in large print for Android and iPhone.",
-          andere=("de", "index.html"))
+""", "en", "Large print puzzle apps for Android and iPhone: Word Loupe (word search) and Code Loupe (codeword), "
+          "a new puzzle every day. Free, easy to read, for seniors.",
+          andere=("de", "index.html"), daten=start_daten)
 
 
 # ---------------------------------------------------------------------------
@@ -240,17 +358,46 @@ FINANZ_SPIEL_DE = " ist kostenlos und wird durch Werbung finanziert. Mit einem e
 FINANZ_HILFE_DE = "Die Techniklupe ist kostenlos und zeigt keine Werbung."
 
 
+def app_daten(a):
+    """schema.org: die App selbst + Brotkrumen (Startseite › App)."""
+    seo = SEO[a["ordner"]]
+    de = a["sprache"] == "de"
+    url = url_von(f"{a['ordner']}/index.html")
+    app = {"@context": "https://schema.org", "@type": "MobileApplication",
+           "name": a["name"], "url": url, "description": seo["beschreibung"],
+           "image": f"{DOMAIN}/{a['ordner']}/symbol.png", "operatingSystem": "Android, iOS",
+           "applicationCategory": seo["kategorie"], "genre": seo["genre"], "inLanguage": a["sprache"],
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+           "publisher": HERAUSGEBER, "author": HERAUSGEBER}
+    store = [l for l in (a.get("play"), a.get("appstore")) if l and not a.get("ab")]
+    if store:
+        app["sameAs"] = store
+    start = DOMAIN + "/" if de else DOMAIN + "/en/"
+    brot = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Lupen-Apps" if de else "Loupe Apps", "item": start},
+        {"@type": "ListItem", "position": 2, "name": a["name"], "item": url}]}
+    return [app, brot]
+
+
+def fragen_html(a):
+    return "".join(f"<h3>{f}</h3><p>{t}</p>\n" for f, t in SEO[a["ordner"]]["fragen"])
+
+
 def app_seiten():
     for a in APPS:
         de = a["sprache"] == "de"
+        seo = SEO[a["ordner"]]
         punkte = "".join(f"<li>{p}</li>" for p in a["punkte"])
         if de:
             inhalt = f"""{kopf('symbol.png', a['name'], a['kurz'])}
 {store_knoepfe(a, 'de')}
 {START_HINWEIS_DE if a.get('ab') else ''}
+<p>{seo['einleitung']}</p>
 <h2>Das bietet {a['name']}</h2>
 <ul>{punkte}</ul>
 <p>{FINANZ_HILFE_DE if a.get('art') == 'hilfe' else a['name'] + FINANZ_SPIEL_DE}</p>
+<h2>Häufige Fragen</h2>
+{fragen_html(a)}
 <h2>Hilfe und Datenschutz</h2>
 <ul class="liste-links">
 <li><a href="{a['hilfe']}">Hilfe und häufige Fragen</a></li>
@@ -260,16 +407,19 @@ def app_seiten():
         else:
             inhalt = f"""{kopf('symbol.png', a['name'], a['kurz'])}
 {store_knoepfe(a, 'en')}
+<p>{seo['einleitung']}</p>
 <h2>What {a['name']} offers</h2>
 <ul>{punkte}</ul>
-<p>{a['name']} is free and paid for by ads. With a one-time purchase you can play without ads. It is not a subscription.</p>
+<h2>Common questions</h2>
+{fragen_html(a)}
 <h2>Help and privacy</h2>
 <ul class="liste-links">
 <li><a href="{a['hilfe']}">Help and common questions</a></li>
 <li><a href="{a['datenschutz']}">Privacy policy</a></li>
 <li><a href="mailto:{SUPPORT}?subject={a['name'].replace(' ', '%20')}">Email us</a></li>
 </ul>"""
-        seite(f"{a['ordner']}/index.html", a["name"], inhalt, a["sprache"], a["kurz"])
+        seite(f"{a['ordner']}/index.html", seo["titel"], inhalt, a["sprache"], seo["beschreibung"],
+              bild=f"{a['ordner']}/symbol.png", daten=app_daten(a))
 
 
 # ---------------------------------------------------------------------------
@@ -356,7 +506,9 @@ def hilfe_seiten():
 {'' if a.get('art') == 'hilfe' else KAUF_FRAGEN_DE}
 {(BARRIERE_HILFE_DE if a.get('art') == 'hilfe' else BARRIERE_DE).format(n=n, m=SUPPORT)}
 <p class="leise">Stand: Dezember 2026</p>"""
-            seite(f"{o}/hilfe.html", f"Hilfe – {n}", inhalt, "de")
+            seite(f"{o}/hilfe.html", f"Hilfe und häufige Fragen – {n}", inhalt, "de",
+                  f"Hilfe zu {n}: Antworten auf häufige Fragen zu Schriftgröße, Rätseln, Kauf ohne Werbung und Barrierefreiheit.",
+                  bild=f"{o}/symbol.png")
         else:
             kauf = "Remove ads" if o == "wordloupe" else "Play without adverts"
             wahl = "Privacy and ads" if o == "wordloupe" else "Privacy and adverts"
@@ -367,7 +519,9 @@ def hilfe_seiten():
 {KAUF_FRAGEN_EN.format(kauf=kauf, wahl=wahl)}
 {BARRIERE_EN.format(n=n, n_url=n.replace(' ', '%20'), m=SUPPORT)}
 <p class="leise">Last updated: December 2026</p>"""
-            seite(f"{o}/help.html", f"Help – {n}", inhalt, "en")
+            seite(f"{o}/help.html", f"Help and common questions – {n}", inhalt, "en",
+                  f"{n} help: answers to common questions about text size, puzzles, the ad-free purchase and accessibility.",
+                  bild=f"{o}/symbol.png")
 
 
 # ---------------------------------------------------------------------------
@@ -392,7 +546,9 @@ def datenschutz_de():
         main = main.replace('<p class="leise" style="margin:.2rem 0 0">', '<p class="leise unter">')
         main = main.replace('<img src="symbol.png" alt="">', '<img src="symbol.png" alt="" width="64" height="64">')
         app = next(a for a in APPS if a["ordner"] == o)
-        seite(f"{o}/datenschutz.html", f"Datenschutz – {app['name']}", main, "de")
+        seite(f"{o}/datenschutz.html", f"Datenschutz – {app['name']}", main, "de",
+              f"Datenschutzerklärung der App {app['name']}: welche Daten die App verwendet und welche Wahl Sie haben.",
+              bild=f"{o}/symbol.png")
 
 
 def datenschutz_techniklupe():
@@ -443,7 +599,8 @@ def datenschutz_techniklupe():
 <h2>10. Änderungen</h2>
 <p>Wenn sich die App ändert, zum Beispiel wenn Spickzettel von der Familie dazukommen, passen wir diese Erklärung an. Es gilt immer die Fassung auf dieser Seite.</p>
 <p class="leise">Stand: {STAND_TECHNIK}</p>"""
-    seite("techniklupe/datenschutz.html", f"Datenschutz – {n}", inhalt, "de")
+    seite("techniklupe/datenschutz.html", f"Datenschutz – {n}", inhalt, "de",
+          f"Datenschutzerklärung der App {n}: welche Daten die App verwendet.", bild="techniklupe/symbol.png")
 
 
 def datenschutz_en():
@@ -519,7 +676,8 @@ def datenschutz_en():
 <h2>11. Changes</h2>
 <p>If the app changes, we update this policy. The version on this page always applies.</p>
 <p class="leise">Last updated: {STAND_EN}</p>"""
-        seite(f"{o}/privacy.html", f"Privacy policy – {n}", inhalt, "en")
+        seite(f"{o}/privacy.html", f"Privacy policy – {n}", inhalt, "en",
+              f"Privacy policy of the {n} app: which data the app uses and what choices you have.", bild=f"{o}/symbol.png")
 
 
 # ---------------------------------------------------------------------------
@@ -561,7 +719,8 @@ def rechtliches():
 <h2>Etwas funktioniert nicht gut?</h2>
 <p>Schreiben Sie an <a href="mailto:{MAIL}?subject=Barrierefreiheit">{MAIL}</a>. Wir antworten innerhalb weniger Tage und suchen gemeinsam eine Lösung.</p>
 <p class="leise">Stand: Dezember 2026</p>
-""", "de", andere=("en", "en/accessibility.html"))
+""", "de", "Barrierefreiheit der Lupen-Apps und dieser Webseite: große Schrift, starke Kontraste, Vorlese-Funktion, WCAG 2.2.",
+          andere=("en", "en/accessibility.html"))
 
     seite("en/accessibility.html", "Accessibility – Loupe Apps", f"""
 <h1>Accessibility</h1>
@@ -580,7 +739,8 @@ def rechtliches():
 <h2>Something does not work well?</h2>
 <p>Write to <a href="mailto:{MAIL}?subject=Accessibility">{MAIL}</a>. We reply within a few days and look for a solution together.</p>
 <p class="leise">Last updated: December 2026</p>
-""", "en", andere=("de", "barrierefreiheit.html"))
+""", "en", "Accessibility of the Loupe Apps and this website: large print, strong contrast, screen reader support, WCAG 2.2.",
+          andere=("de", "barrierefreiheit.html"))
 
     # 404: absolute Links, weil die Seite unter jeder Adresse erscheinen kann (nur Cloudflare nutzt sie).
     (WURZEL / "404.html").write_text(f"""<!doctype html>
@@ -603,9 +763,19 @@ def rechtliches():
         f"google.com, {ADMOB_PUBLISHER}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     (WURZEL / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
 
+    # Google-Bestätigungsdatei (google*.html) nicht in die Sitemap, sie muss aber liegen bleiben.
+    import datetime
+    heute = datetime.date.today().isoformat()
     seiten = sorted(p.relative_to(WURZEL).as_posix() for p in WURZEL.rglob("*.html")
-                    if p.name != "404.html" and not p.relative_to(WURZEL).as_posix().startswith(("_", ".")))
-    urls = "".join(f"<url><loc>{DOMAIN}/{s[:-10] if s.endswith('index.html') else s}</loc></url>\n" for s in seiten)
+                    if p.name != "404.html" and not p.name.startswith("google")
+                    and not p.relative_to(WURZEL).as_posix().startswith(("_", ".")))
+
+    def wichtig(s):
+        if s in ("index.html", "en/index.html"):
+            return "1.0"
+        return "0.9" if s.endswith("index.html") else "0.5"
+    urls = "".join(f"<url><loc>{url_von(s)}</loc><lastmod>{heute}</lastmod><priority>{wichtig(s)}</priority></url>\n"
+                   for s in seiten)
     (WURZEL / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',
         encoding="utf-8")
