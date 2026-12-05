@@ -330,8 +330,8 @@ def kopf(bild, titel, unter):
 ABZEICHEN = {
     ("play", "de"): ("google-play-de.png", "Jetzt bei Google Play", "de"),
     ("play", "en"): ("google-play-en.png", "Get it on Google Play", "en"),
-    ("appstore", "de"): ("app-store-de.svg", "Laden im App Store", "de"),
-    ("appstore", "en"): ("app-store-en.svg", "Download on the App Store", "en"),
+    ("appstore", "de"): ("app-store-de.png", "Laden im App Store", "de"),
+    ("appstore", "en"): ("app-store-en.png", "Download on the App Store", "en"),
 }
 
 
@@ -343,7 +343,7 @@ def abzeichen(schluessel, sprache, link, hoch):
         return None
     lang = f' lang="{spr}"' if spr != sprache else ""
     return (f'<a class="abzeichen-store" href="{link}"{lang}>'
-            f'<img src="{hoch}bilder/store/{datei}" alt="{alt}" height="60"></a>')
+            f'<img src="{hoch}bilder/store/{datei}" alt="{alt}" height="48"></a>')
 
 
 def store_knoepfe(app, sprache, hoch="../"):

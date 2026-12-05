@@ -141,5 +141,5 @@ nav.fuss{display:flex;flex-wrap:wrap;gap:0 1.4rem;font-size:1rem}
 @media print{.leiste nav,.handys,.app-bild{display:none}.held{background:none}}
 @media (min-width:90rem){.handy{width:17.5rem}.held{padding:4.5rem 4.5rem}.einstieg{font-size:1.4rem}}
 /* Store-Abzeichen: Originalgrafik, nur in der Höhe angepasst (mind. 40 px laut Google/Apple) */
-.abzeichen-store{display:inline-flex;align-items:center;min-height:60px;border-radius:12px}
-.abzeichen-store img{height:60px;width:auto;display:block}
+.abzeichen-store{display:inline-flex;align-items:center;min-height:48px;border-radius:10px}
+.abzeichen-store img{height:48px;width:auto;display:block}
