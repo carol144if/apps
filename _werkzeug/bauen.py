@@ -204,6 +204,12 @@ HERAUSGEBER = {"@type": "Organization", "name": "Lupen-Apps", "url": DOMAIN + "/
                "logo": DOMAIN + "/favicon.png", "email": MAIL, "telephone": TELEFON_LINK}
 
 
+def stil_version():
+    """Kurzer Fingerabdruck von stil.css: ändert sich die Datei, laden Browser sie sofort neu (kein alter Zwischenspeicher)."""
+    import hashlib
+    return hashlib.sha1((WURZEL / "stil.css").read_bytes()).hexdigest()[:8]
+
+
 def json_ld(daten):
     """Strukturierte Daten für Google (schema.org). Wird nicht ausgeführt, daher mit der CSP verträglich."""
     import json
@@ -294,7 +300,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
 {meta_b}<link rel="canonical" href="{kanon}">
 {alt}{og}{ld}<link rel="icon" href="{hoch}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{hoch}favicon.png">
-<link rel="stylesheet" href="{hoch}stil.css">
+<link rel="stylesheet" href="{hoch}stil.css?v={stil_version()}">
 </head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">{t["skip"]}</a>
@@ -851,7 +857,7 @@ def rechtliches():
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>Seite nicht gefunden</title>
-<link rel="stylesheet" href="/stil.css">
+<link rel="stylesheet" href="/stil.css?v={stil_version()}">
 </head><body><main id="inhalt">
 <h1>Seite nicht gefunden</h1>
 <p>Diese Seite gibt es leider nicht (mehr).</p>
