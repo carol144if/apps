@@ -7,6 +7,7 @@ und unter https://carol144if.github.io/apps/ gleich funktionieren.
 
 Neue Store-Links: unten in APPS bei "play" bzw. "appstore" eintragen und neu bauen.
 """
+import os
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
@@ -43,6 +44,7 @@ APPS = [
          punkte=["Jeden Tag ein neues Rätsel, gleich für alle",
                  "Wörter für Deutschland, Österreich und die Schweiz",
                  "Drei Schriftgrößen bis Riesig, dazu ein dunkler Modus",
+                 "Auch auf Tablets und dem iPad, hochkant und quer",
                  "Kein Konto, keine Anmeldung"]),
     dict(ordner="zahlenlupe", name="Zahlenlupe", sprache="de",
          kurz="Täglich ein ruhiges Sudoku in großer Schrift.",
@@ -52,6 +54,7 @@ APPS = [
          punkte=["Jeden Tag ein neues Sudoku, in drei Schwierigkeiten",
                  "Große, klare Ziffern und große Tasten",
                  "Drei Schriftgrößen bis Riesig, dazu ein dunkler Modus",
+                 "Auch auf Tablets und dem iPad, hochkant und quer",
                  "Kein Konto, keine Anmeldung"]),
     dict(ordner="wordloupe", name="Word Loupe", sprache="en",
          kurz="A calm daily word search in large print.",
@@ -97,13 +100,15 @@ SEO = {
         beschreibung="Wortsuchrätsel in großer Schrift: jeden Tag ein neues Suchsel (Buchstabensalat) "
                      "für Android und iPhone. Gratis, ohne Konto, gut lesbar für Senioren.",
         kategorie="GameApplication", genre="Wortsuche",
-        einleitung="Wortlupe ist eine Wortsuche-App in großer Schrift für Android-Handys und das iPhone. "
+        einleitung="Wortlupe ist eine Wortsuche-App in großer Schrift für Android-Handys, das iPhone, Tablets und das iPad. "
                    "Jeden Tag wartet ein neues Wortsuchrätsel, auch Suchsel, Buchstabensalat oder Wortgitter genannt: "
                    "Im Buchstabenfeld verstecken sich Wörter zu einem Thema, waagrecht, senkrecht und diagonal. "
                    "Große Buchstaben, starke Kontraste und einfache Bedienung machen die App angenehm für alle, "
                    "die gern rätseln, besonders für Seniorinnen und Senioren und Menschen ab 50.",
         fragen=[("Ist Wortlupe kostenlos?",
                  "Ja. Wortlupe ist gratis und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung und ganz ohne Internet, es ist kein Abo."),
+                ("Kann ich Wortlupe auf dem Tablet oder iPad spielen?",
+                 "Ja. Wortlupe läuft auf Android-Tablets und dem iPad, hochkant und quer. Im Querformat ordnet sich die App neu an, damit alles groß und gut erreichbar bleibt."),
                 ("Kann ich Wortlupe ohne Internet spielen?",
                  "Mit dem Kauf „Ohne Werbung“ spielen Sie ganz ohne Internet. In der Gratis-Version braucht ein neues Rätsel kurz eine Internetverbindung."),
                 ("Wie groß ist die Schrift?",
@@ -115,12 +120,14 @@ SEO = {
         beschreibung="Sudoku mit großen Zahlen: jeden Tag ein neues Sudoku für Android und iPhone, "
                      "von leicht bis knifflig. Gratis, ohne Konto, gut lesbar für Senioren.",
         kategorie="GameApplication", genre="Sudoku",
-        einleitung="Zahlenlupe ist eine Sudoku-App mit großen Zahlen für Android-Handys und das iPhone. "
+        einleitung="Zahlenlupe ist eine Sudoku-App mit großen Zahlen für Android-Handys, das iPhone, Tablets und das iPad. "
                    "Jeden Tag gibt es ein neues Tagesrätsel in der Schwierigkeit Ihrer Wahl, von leichtem Sudoku bis knifflig. "
                    "Große Ziffern, große Tasten, Notizen und Tipps mit Erklärung machen Sudoku angenehm, "
                    "besonders für Seniorinnen und Senioren und alle, die gern ohne Lesebrille rätseln.",
         fragen=[("Ist Zahlenlupe kostenlos?",
                  "Ja. Zahlenlupe ist gratis und wird durch Werbung finanziert. Mit einem einmaligen Kauf spielen Sie ohne Werbung und ganz ohne Internet, es ist kein Abo."),
+                ("Kann ich Zahlenlupe auf dem Tablet oder iPad spielen?",
+                 "Ja. Zahlenlupe läuft auf Android-Tablets und dem iPad, hochkant und quer. Im Querformat ordnet sich die App neu an, damit alles groß und gut erreichbar bleibt."),
                 ("Kann ich Zahlenlupe ohne Internet spielen?",
                  "Mit dem Kauf „Ohne Werbung“ spielen Sie ganz ohne Internet. In der Gratis-Version braucht ein neues Rätsel kurz eine Internetverbindung."),
                 ("Welche Schwierigkeiten gibt es?",
@@ -178,6 +185,7 @@ SYMBOLE = {
     "kalender": '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
     "ruhe": '<path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21Z"/>',
     "offline": '<path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2"/>',
+    "tablet": '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M11 17h2"/>',
     "handy": '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
 }
 
@@ -323,9 +331,32 @@ def kopf(bild, titel, unter):
             f'<div><h1>{titel}</h1><p class="leise unter">{unter}</p></div></header>')
 
 
-def store_knoepfe(app, sprache):
+# Offizielle Store-Abzeichen (unverändert von Google/Apple). Sie erscheinen nur, wenn der Store-Link
+# eingetragen ist und kein "ab"-Datum mehr gesetzt ist: Google und Apple erlauben sie nur mit Link zur App.
+# Fehlt eine Datei, steht stattdessen ein Textknopf da.
+ABZEICHEN = {
+    ("play", "de"): ("google-play-de.png", "Jetzt bei Google Play", "de"),
+    ("play", "en"): ("google-play-en.png", "Get it on Google Play", "en"),
+    ("appstore", "de"): ("app-store-de.png", "Laden im App Store", "de"),
+    ("appstore", "en"): ("app-store-en.png", "Download on the App Store", "en"),
+}
+
+
+def abzeichen(schluessel, sprache, link, hoch):
+    datei, alt, spr = ABZEICHEN[(schluessel, sprache)]
+    if not (WURZEL / "bilder" / "store" / datei).exists() and sprache == "de":
+        datei, alt, spr = ABZEICHEN[(schluessel, "en")]   # z. B. nur englisches App-Store-Abzeichen vorhanden
+    if not (WURZEL / "bilder" / "store" / datei).exists():
+        return None
+    lang = f' lang="{spr}"' if spr != sprache else ""
+    return (f'<a class="abzeichen-store" href="{link}"{lang}>'
+            f'<img src="{hoch}bilder/store/{datei}" alt="{alt}" height="48"></a>')
+
+
+def store_knoepfe(app, sprache, hoch="../"):
     de = sprache == "de"
-    if app.get("ab"):
+    vorschau = os.environ.get("STORE_VORSCHAU")   # nur für Vorschaubilder: so sieht es ab dem Store-Start aus
+    if app.get("ab") and not vorschau:
         datum = app["ab"] if de else app["ab_en"]
         return ('<div class="knoepfe">'
                 f'<span class="knopf aus">Android: {"ab" if de else "from"} {datum}</span>'
@@ -333,9 +364,10 @@ def store_knoepfe(app, sprache):
     teile = []
     for schluessel, name_de, name_en in (("play", "Bei Google Play laden", "Get it on Google Play"),
                                          ("appstore", "Im App Store laden", "Download on the App Store")):
-        link = app[schluessel]
+        link = app[schluessel] or ("#" if vorschau else None)
         if link:
-            teile.append(f'<a class="knopf" href="{link}">{name_de if de else name_en}</a>')
+            teile.append(abzeichen(schluessel, sprache, link, hoch)
+                         or f'<a class="knopf" href="{link}">{name_de if de else name_en}</a>')
         else:
             geraet = "Android" if schluessel == "play" else "iPhone"
             teile.append(f'<span class="knopf aus">{geraet}: '
@@ -393,7 +425,7 @@ def startseiten():
 <div>
 <p class="abzeichen">Ab 1. Jänner 2027 gratis im Store</p>
 <h1 id="titel">Rätsel-Apps in großer Schrift. <span class="leise">Ruhig, klar, jeden Tag neu.</span></h1>
-<p class="einstieg">Wortsuche und Sudoku für Android-Handys und das iPhone: jeden Tag ein neues Rätsel,
+<p class="einstieg">Wortsuche und Sudoku für Handy und Tablet, Android, iPhone und iPad: jeden Tag ein neues Rätsel,
 gut lesbar und ohne Zeitdruck. Gemacht für alle, die gern rätseln, besonders für Seniorinnen und Senioren.</p>
 <div class="knoepfe">{''.join(f'<a class="knopf{"" if i == 0 else " zweit"}" href="{a["ordner"]}/index.html">{a["name"]} ansehen</a>' for i, a in enumerate(de_apps))}</div>
 </div>
@@ -401,8 +433,16 @@ gut lesbar und ohne Zeitdruck. Gemacht für alle, die gern rätseln, besonders f
 </section>
 {vorteile([("schrift", "Große Schrift", "Drei Stufen bis Riesig, dazu ein dunkler Modus."),
            ("kalender", "Jeden Tag ein neues Rätsel", "Um Mitternacht wartet das nächste, gleich für alle."),
-           ("ruhe", "Ruhig und einfach", "Kein Konto, keine Anmeldung, große Tasten, kein Zeitdruck."),
+           ("tablet", "Handy und Tablet", "Auch auf Android-Tablets und dem iPad, hochkant und quer mit eigener Ansicht."),
            ("offline", "Auch ohne Internet", "Mit dem einmaligen Kauf „Ohne Werbung“ spielen Sie ganz offline.")])}
+<section class="tablet-bereich" aria-labelledby="tablet">
+<div><h2 id="tablet" class="unter">Auch auf dem Tablet und dem iPad</h2>
+<p>Wortlupe und Zahlenlupe laufen auf Android-Tablets und dem iPad, hochkant und quer.
+Auf dem großen Bildschirm wird das Rätsel noch größer. Im Querformat ordnet sich die App neu an,
+damit alles groß und gut erreichbar bleibt.</p></div>
+<img class="tablet" src="bilder/tablet-wortlupe.webp" width="1024" height="768"
+alt="Wortlupe auf dem iPad im Querformat: links das große Buchstabenfeld, rechts die Wortliste">
+</section>
 <h2 class="zwischen">Unsere Apps auf Deutsch</h2>
 <ul class="apps">{''.join(app_karte(a, 'de') for a in de_apps)}</ul>
 <h2 class="zwischen">Auf Englisch</h2>
