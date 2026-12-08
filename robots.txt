@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://lupenapps.com/sitemap.xml
+Disallow: /walda/reels/
