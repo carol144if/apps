@@ -1,0 +1,131 @@
+/* Walda: eigene Seite unter walda.lupenapps.com. Flach wie die App: keine Schatten, keine Verläufe, keine Animationen.
+   Schriften Nunito (Überschriften) und DM Sans (Text) liegen selbst gehostet in schrift/ (SIL OFL). Textkontraste mindestens 7:1. */
+@font-face{font-family:"Nunito";font-weight:700;font-display:swap;src:url(schrift/nunito-700.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(schrift/dmsans-400.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;font-display:swap;src:url(schrift/dmsans-500.woff2) format("woff2")}
+
+:root{--grund:#FBFAF8;--text:#2B2D42;--leise:#474A60;--akzent:#3F479E;--marke:#5F69C9;--linie:#E4E1DA;--fokus:#B34700;
+  --blau:#B8C4F2;--lila:#D6CAF2;--gelb:#FBE3A6;--gruen:#BFE6CF;--pfirsich:#FFCDB8;
+  --blau-zart:#EEF1FC;--lila-zart:#F4F0FC;--gelb-zart:#FDF6E2;--gruen-zart:#ECF7F0;--pfirsich-zart:#FFF1EB}
+@media (prefers-contrast: more){:root{--text:#000;--leise:#1A1A1A;--akzent:#1F2575;--linie:#000}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--grund);color:var(--text);font:400 1.1875rem/1.65 "DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-wrap:break-word}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Nunito","DM Sans",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+h2{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.5rem);margin:0 0 .8rem}
+h3{font-size:1.3rem;margin:0 0 .3rem}
+p{margin:.6rem 0}
+a{color:var(--akzent);font-weight:500;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px;border-radius:6px}
+.leise{color:var(--leise)}
+.huelle{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:1rem;top:-10rem;background:#fff;color:var(--akzent);padding:.8rem 1.2rem;border-radius:10px;z-index:9}
+.skip:focus{top:1rem}
+
+/* Kopf */
+.kopf{border-bottom:1px solid var(--linie)}
+.kopf .huelle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1.5rem;min-height:4.75rem}
+.marke{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;color:var(--text);text-decoration:none;font:700 1.5rem "Nunito",sans-serif}
+.marke img{width:44px;height:44px;border-radius:12px}
+.kopf nav ul{display:flex;flex-wrap:wrap;gap:0 1.4rem;list-style:none;margin:0;padding:0}
+.kopf nav a{display:inline-flex;align-items:center;min-height:48px;color:var(--text);text-decoration:none}
+.kopf nav a:hover{text-decoration:underline;text-underline-offset:6px}
+
+/* Knopf: flach, ohne Schatten */
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:60px;padding:.7rem 1.7rem;border-radius:999px;
+  background:var(--akzent);color:#fff;font-weight:500;font-size:1.15rem;text-decoration:none}
+.knopf:hover{text-decoration:underline}
+.knopf svg{width:1.4rem;height:1.4rem;flex:none}
+
+/* Held */
+.held{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem 3rem;align-items:center;padding:3.5rem 0 4rem}
+.abzeichen{display:inline-block;margin:0 0 1.2rem;padding:.35rem 1rem;border-radius:999px;background:var(--gruen-zart);border:1px solid var(--gruen);font-weight:500}
+.held h1{margin:0 0 1rem;font-size:clamp(2rem,1.4rem + 2vw,2.9rem)}
+.held h1 .wortmarke{display:block;color:var(--marke);font-size:clamp(4rem,2.6rem + 5vw,6.5rem);line-height:1;letter-spacing:-.02em;margin-bottom:.4rem}
+.einstieg{font-size:1.3rem;color:var(--leise);max-width:34rem}
+.held .knopf{margin-top:1.2rem}
+.hinweis{font-size:1rem;margin-top:.7rem}
+.punkte{display:flex;gap:.7rem;margin-top:2rem}
+.punkte span{width:1.6rem;height:1.6rem;border-radius:50%}
+.held-bild{max-width:30rem;width:100%;justify-self:center}
+
+/* Drei Versprechen: feine Linien statt Karten */
+.versprechen{display:grid;grid-template-columns:repeat(3,1fr);gap:0;list-style:none;margin:0;padding:0;border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.versprechen li{padding:1.8rem 1.5rem 1.8rem 0}
+.versprechen li+li{border-left:1px solid var(--linie);padding-left:1.5rem}
+.symbol{display:inline-flex;width:3rem;height:3rem;border-radius:14px;align-items:center;justify-content:center;margin-bottom:.8rem;color:var(--text)}
+.symbol svg{width:1.6rem;height:1.6rem}
+.versprechen p{margin:.2rem 0 0;color:var(--leise)}
+
+/* Funktionen */
+.abschnitt{padding:4.5rem 0}
+.abschnitt>.huelle>h2,.abschnitt>.huelle>.einleitung{text-align:center}
+.einleitung{max-width:40rem;margin:0 auto 2.5rem;color:var(--leise);font-size:1.25rem}
+.funktion{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;align-items:center;margin:0 0 2.5rem}
+.funktion .text{max-width:30rem}
+.funktion h3{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);margin-bottom:.6rem}
+.funktion p{color:var(--leise);font-size:1.2rem}
+.funktion:nth-child(even) .text{order:2}
+.buehne{border-radius:32px;padding:2.2rem 2rem 0;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;min-height:0}
+.buehne img{width:min(16rem,72%);border-radius:2rem 2rem 0 0}
+.blau{background:var(--blau)}.lila{background:var(--lila)}.gelb{background:var(--gelb)}.gruen{background:var(--gruen)}.pfirsich{background:var(--pfirsich)}
+.blau-zart{background:var(--blau-zart)}.lila-zart{background:var(--lila-zart)}.gelb-zart{background:var(--gelb-zart)}.gruen-zart{background:var(--gruen-zart)}.pfirsich-zart{background:var(--pfirsich-zart)}
+
+/* Walda Plus */
+.plus{display:grid;grid-template-columns:1fr 16rem;gap:2rem 3rem;align-items:center}
+.plus ul{list-style:none;padding:0;margin:1rem 0}
+.plus li{padding:.65rem 0 .65rem 2.2rem;border-top:1px solid var(--linie);position:relative}
+.plus li:last-child{border-bottom:1px solid var(--linie)}
+.plus li::before{content:"";position:absolute;left:.3rem;top:1.15rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--marke)}
+
+/* Hilfe */
+.hilfe{display:grid;grid-template-columns:12rem 1fr;gap:1.5rem 3rem;align-items:center;border:2px solid var(--blau);border-radius:32px;padding:2rem 2.2rem}
+.hilfe ul{list-style:none;padding:0;margin:.8rem 0 0}
+.hilfe li{padding:.35rem 0}
+.hilfe a{font-weight:500;white-space:nowrap}
+
+/* Fragen */
+.fragen{max-width:46rem;margin:0 auto}
+.fragen details{border-top:1px solid var(--linie)}
+.fragen details:last-child{border-bottom:1px solid var(--linie)}
+.fragen summary{cursor:pointer;min-height:48px;padding:1.1rem 2.5rem 1.1rem 0;font:700 1.2rem/1.35 "Nunito",sans-serif;list-style:none;position:relative}
+.fragen summary::-webkit-details-marker{display:none}
+.fragen summary::after{content:"+";position:absolute;right:.4rem;top:.9rem;font-size:1.6rem;color:var(--akzent)}
+.fragen details[open] summary::after{content:"–"}
+.fragen details p{margin:0 0 1.2rem;color:var(--leise)}
+
+/* Schluss */
+.schluss{text-align:center;padding:4.5rem 0}
+.schluss img{width:11rem;margin:0 auto 1rem}
+.fuss{border-top:1px solid var(--linie);padding:2rem 0 3rem;font-size:1rem}
+.fuss .huelle{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem}
+.fuss ul{display:flex;flex-wrap:wrap;gap:0 1.4rem;list-style:none;margin:0;padding:0}
+.fuss a{display:inline-flex;align-items:center;min-height:48px}
+
+@media (max-width:52rem){
+  .held,.funktion,.plus,.hilfe{grid-template-columns:1fr}
+  .held{padding-top:2rem}
+  .held-bild{max-width:14rem;order:-1}
+  .held h1 .wortmarke{font-size:3.6rem}
+  .kopf nav li:not(:has(.sozial-kopf)){display:none}
+  .funktion:nth-child(even) .text{order:0}
+  .funktion{margin-bottom:3rem}
+  .versprechen{grid-template-columns:1fr}
+  .versprechen li,.versprechen li+li{border-left:0;padding:1.4rem 0}
+  .versprechen li+li{border-top:1px solid var(--linie)}
+  .plus img,.hilfe img{width:9rem}
+  .buehne{min-height:0}
+  .abschnitt{padding:3rem 0}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.mitte{text-align:center}
+/* Instagram und TikTok */
+.sozial{margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--gruen)}
+.knoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 1rem;margin-top:1rem}
+.knopf.zweit{background:transparent;color:var(--akzent);border:2px solid var(--akzent)}
+.knopf .handle{font-weight:400}
+.kopf nav a.sozial-kopf{width:48px;justify-content:center}
+.sozial-kopf svg{width:1.5rem;height:1.5rem}
