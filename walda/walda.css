@@ -110,7 +110,7 @@ a:hover{text-decoration-thickness:3px}
   .held{padding-top:2rem}
   .held-bild{max-width:14rem;order:-1}
   .held h1 .wortmarke{font-size:3.6rem}
-  .kopf nav{display:none}
+  .kopf nav li:not(:has(.sozial-kopf)){display:none}
   .funktion:nth-child(even) .text{order:0}
   .funktion{margin-bottom:3rem}
   .versprechen{grid-template-columns:1fr}
@@ -122,3 +122,10 @@ a:hover{text-decoration-thickness:3px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .mitte{text-align:center}
+/* Instagram und TikTok */
+.sozial{margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--gruen)}
+.knoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 1rem;margin-top:1rem}
+.knopf.zweit{background:transparent;color:var(--akzent);border:2px solid var(--akzent)}
+.knopf .handle{font-weight:400}
+.kopf nav a.sozial-kopf{width:48px;justify-content:center}
+.sozial-kopf svg{width:1.5rem;height:1.5rem}
