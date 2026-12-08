@@ -129,3 +129,11 @@ a:hover{text-decoration-thickness:3px}
 .knopf .handle{font-weight:400}
 .kopf nav a.sozial-kopf{width:48px;justify-content:center}
 .sozial-kopf svg{width:1.5rem;height:1.5rem}
+/* Neu ab Januar */
+.neu{padding-top:1rem}
+.neu-marke{background:var(--pfirsich-zart);border-color:var(--pfirsich);margin:0}
+.neu-block{max-width:62rem;margin:2.5rem auto 3.5rem;text-align:center}
+.neu-block h3{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);margin-bottom:.5rem}
+.neu-block p{max-width:38rem;margin:0 auto 1.6rem;color:var(--leise);font-size:1.2rem}
+.neu-block img{width:100%;border-radius:32px}
+@media (max-width:52rem){.neu-block img{max-width:22rem;margin:0 auto}}
