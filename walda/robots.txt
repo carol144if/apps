@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://walda.lupenapps.com/sitemap.xml
