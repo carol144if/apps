@@ -110,7 +110,7 @@ a:hover{text-decoration-thickness:3px}
   .held{padding-top:2rem}
   .held-bild{max-width:14rem;order:-1}
   .held h1 .wortmarke{font-size:3.6rem}
-  .kopf nav li:not(:has(.sozial-kopf)){display:none}
+  .kopf nav li:not(:has(.sozial-kopf)):not(.sprache){display:none}
   .funktion:nth-child(even) .text{order:0}
   .funktion{margin-bottom:3rem}
   .versprechen{grid-template-columns:1fr}
@@ -135,3 +135,8 @@ a:hover{text-decoration-thickness:3px}
 .neu-block p{max-width:38rem;margin:0 auto 1.6rem;color:var(--leise);font-size:1.2rem}
 .neu-block img{width:100%;border-radius:32px}
 @media (max-width:52rem){.neu-block img{max-width:22rem;margin:0 auto}}
+/* Sprachumschalter DE | FR */
+.kopf nav li.sprache{display:flex;align-items:center;gap:.2rem;margin-left:.4rem}
+.sprache a,.sprache span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:48px;padding:0 .3rem}
+.sprache span[aria-current]{font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.sprache>:last-child{border-left:2px solid var(--linie-stark,#C9C5BC);min-height:1.4rem;margin-left:.2rem;padding-left:.6rem}
