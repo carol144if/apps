@@ -47,6 +47,10 @@ a:hover{text-decoration-thickness:3px}
 .held h1 .wortmarke{display:block;color:var(--marke);font-size:clamp(4rem,2.6rem + 5vw,6.5rem);line-height:1;letter-spacing:-.02em;margin-bottom:.4rem}
 .einstieg{font-size:1.3rem;color:var(--leise);max-width:34rem}
 .held .knopf{margin-top:1.2rem}
+.store-knoepfe{display:flex;flex-wrap:wrap;gap:.8rem;}
+.schluss .store-knoepfe{justify-content:center}
+.held .store-knoepfe .knopf{margin-top:0}
+.held .store-knoepfe{margin-top:1.2rem}
 .hinweis{font-size:1rem;margin-top:.7rem}
 .punkte{display:flex;gap:.7rem;margin-top:2rem}
 .punkte span{width:1.6rem;height:1.6rem;border-radius:50%}
