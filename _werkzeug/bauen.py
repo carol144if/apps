@@ -196,7 +196,7 @@ GALERIE = {
         "Mit Kauf auch ohne Internet. Einmal 5,99 Euro, kein Abo. Im Zug, im Garten, im Urlaub. Flugmodus? Kein Problem.",
     ],
     "zahlenlupe": [
-        "Jeden Tag ein neues Sudoku. Ruhig, ohne Zeitdruck. Darunter die Startseite der App.",
+        "Jeden Tag ein neues Sudoku. Ruhig, ohne Zeitdruck. Leicht, mittel oder knifflig. Darunter die Startseite der App.",
         "Große Zahlen, große Tasten. Feld antippen, Zahl antippen. Fertig.",
         "Schrift so groß, wie Sie möchten. Auch mit großer Handyschrift gut spielbar.",
         "Ihr Fortschritt auf einen Blick. Nur für Sie, ohne Rangliste. Darunter ein Kalender mit gelösten Tagesrätseln.",
