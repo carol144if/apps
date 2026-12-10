@@ -50,6 +50,8 @@ APPS = [
          kurz="Täglich ein ruhiges Sudoku in großer Schrift.",
          kurz_en="A calm daily sudoku in large print (in German).",
          play=None, appstore=None,
+         # Store-Start wie Wortlupe am 1.1.2027: dann Store-Links eintragen, "ab" löschen und neu bauen.
+         ab="1. Jänner 2027", ab_en="1 January 2027",
          hilfe="hilfe.html", datenschutz="datenschutz.html",
          punkte=["Jeden Tag ein neues Sudoku, in drei Schwierigkeiten",
                  "Große, klare Ziffern und große Tasten",
@@ -174,10 +176,43 @@ SEO = {
 # Bildschirmfotos im Handy-Rahmen (bilder/<ordner>-hell.webp und -dunkel.webp, 540×1170).
 # Neue App: Bildschirmfotos dort ablegen und hier den Alternativtext eintragen.
 BILDER = {
-    "wortlupe": "Wortlupe am Handy: Wortsuchrätsel zum Thema Weihnachtszeit mit großen Buchstaben, zwei Wörter schon gefunden",
+    "wortlupe": "Wortlupe am Handy: Wortsuchrätsel zum Thema Apfel und Birne mit großen Buchstaben, drei von fünf Wörtern gefunden",
     "zahlenlupe": "Zahlenlupe am Handy: Sudoku mit großen Zahlen, ein Feld ist ausgewählt, darunter große Zifferntasten",
     "wordloupe": "Word Loupe on a phone: a Christmas Dinner word search in large letters, two words already found",
 }
+
+# Kurze Vorschau im Handy: erst die Startseite der App, dann wischt das Spiel herein (nur CSS, einmal, unter 3 Sekunden).
+# Gibt es bilder/<ordner>-start-hell.webp, wird die Vorschau gezeigt, sonst nur das Spiel-Foto.
+
+# Bildergalerie (die Store-Vorschaubilder, bilder/galerie-<ordner>-<n>.webp, 540×960).
+# Der Alternativtext enthält den Text, der im Bild steht.
+GALERIE = {
+    "wortlupe": [
+        "Jeden Tag ein neues Rätsel. Ruhig, ohne Zeitdruck. Leicht, mittel oder knifflig. Darunter die Startseite der App.",
+        "Antippen statt Wischen. Ersten Buchstaben antippen, dann den letzten. Fertig. Darunter ein Rätsel mit gefundenen Wörtern.",
+        "Schrift so groß, wie Sie möchten. Mit einem Tipp einstellbar. Darunter das Rätsel in sehr großer Schrift.",
+        "Geschafft! Mit der Familie teilen. Für jedes Rätsel ein Bild für Ihr Album.",
+        "Auch dunkel, sanft für die Augen. Angenehm am Abend. Darunter das Rätsel im dunklen Modus.",
+        "Mit Kauf auch ohne Internet. Einmal 5,99 Euro, kein Abo. Im Zug, im Garten, im Urlaub. Flugmodus? Kein Problem.",
+    ],
+    "zahlenlupe": [
+        "Jeden Tag ein neues Sudoku. Ruhig, ohne Zeitdruck. Darunter die Startseite der App.",
+        "Große Zahlen, große Tasten. Feld antippen, Zahl antippen. Fertig.",
+        "Schrift so groß, wie Sie möchten. Auch mit großer Handyschrift gut spielbar.",
+        "Ihr Fortschritt auf einen Blick. Nur für Sie, ohne Rangliste. Darunter ein Kalender mit gelösten Tagesrätseln.",
+        "Auch dunkel, sanft für die Augen. Angenehm am Abend. Darunter das Sudoku im dunklen Modus.",
+        "Mit Kauf auch ohne Internet. Einmal kaufen, kein Abo. Im Zug, im Garten, im Urlaub. Flugmodus? Kein Problem.",
+    ],
+}
+
+
+def galerie(ordner, hoch="", nummern=range(1, 7), paare=None):
+    """paare: [(ordner, n), …] für eine gemischte Galerie mehrerer Apps."""
+    paare = paare or [(ordner, n) for n in nummern]
+    return '<ul class="galerie">' + "".join(
+        f'<li><img src="{hoch}bilder/galerie-{o}-{n}.webp" alt="{GALERIE[o][n - 1]}" width="540" height="960" loading="lazy"></li>'
+        for o, n in paare) + "</ul>"
+
 
 # Einfache Strich-Symbole (inline, damit nichts von fremden Servern geladen wird)
 SYMBOLE = {
@@ -187,6 +222,8 @@ SYMBOLE = {
     "offline": '<path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2"/>',
     "tablet": '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M11 17h2"/>',
     "handy": '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+    "kein-netz": '<path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2"/><path d="M3 3l18 18"/>',
+    "flugzeug": '<path d="M21 15.5v-1.8l-8-5V4a1.5 1.5 0 0 0-3 0v4.7l-8 5v1.8l8-2.4v4.6l-2 1.5V21l3.5-1 3.5 1v-1.8l-2-1.5v-4.6z"/>',
 }
 
 
@@ -196,13 +233,50 @@ def symbol(name, klasse="symbol"):
     return f'<span class="{klasse}">{svg}</span>' if klasse else svg
 
 
-def handy(ordner, hoch="", dekorativ=False):
-    """Bildschirmfoto im Handy-Rahmen, im dunklen Modus das dunkle Foto."""
+def foto(name, hoch, alt, klasse=""):
+    """Ein Bildschirmfoto, im dunklen Modus das dunkle Foto (falls vorhanden)."""
+    dunkel = (f'<source srcset="{hoch}bilder/{name}-dunkel.webp" media="(prefers-color-scheme: dark)">'
+              if (WURZEL / "bilder" / f"{name}-dunkel.webp").exists() else "")
+    k = f' class="{klasse}"' if klasse else ""
+    return (f'<picture{k}>{dunkel}'
+            f'<img src="{hoch}bilder/{name}-hell.webp" alt="{alt}" width="540" height="1170"></picture>')
+
+
+def handy(ordner, hoch="", dekorativ=False, vorschau=True):
+    """Bildschirmfoto im Handy-Rahmen. Mit Startseiten-Foto: kurze Vorschau Start › Spiel."""
     alt = "" if dekorativ else BILDER[ordner]
-    dunkel = (f'<source srcset="{hoch}bilder/{ordner}-dunkel.webp" media="(prefers-color-scheme: dark)">'
-              if (WURZEL / "bilder" / f"{ordner}-dunkel.webp").exists() else "")
-    return (f'<picture class="handy">{dunkel}'
-            f'<img src="{hoch}bilder/{ordner}-hell.webp" alt="{alt}" width="540" height="1170"></picture>')
+    if vorschau and (WURZEL / "bilder" / f"{ordner}-start-hell.webp").exists():
+        return (f'<div class="handy vorschau">{foto(ordner + "-start", hoch, "", "start")}'
+                f'{foto(ordner, hoch, alt, "spiel")}</div>')
+    return f'<div class="handy">{foto(ordner, hoch, alt)}</div>'
+
+
+def ohne_internet(ordner, hoch="", titel_ebene="h2"):
+    """Großer Hinweis „Mit Kauf auch ohne Internet spielbar“ (wichtig für Ältere), mit Kauf-Bildschirm."""
+    return f"""<section class="offline-bereich" aria-labelledby="offline-{ordner}">
+<div class="offline-text">
+<p class="chip">{symbol("flugzeug", "")} Flugmodus? Kein Problem.</p>
+<{titel_ebene} id="offline-{ordner}">Mit Kauf auch ohne Internet spielbar</{titel_ebene}>
+<p>Einmal kaufen, kein Abo. Danach spielen Sie ohne Werbung und ganz ohne Internet:
+zu Hause ohne WLAN, im Zug, im Garten oder im Urlaub.</p>
+<p class="leise">Gratis spielen geht natürlich auch, dann mit Werbung. Ein neues Rätsel braucht dabei kurz Internet.</p>
+</div>
+<div class="offline-bild"><span class="netz-zeichen">{symbol("kein-netz", "")}</span>
+<div class="handy"><picture><img src="{hoch}bilder/{ordner}-kauf-hell.webp" width="540" height="1170"
+alt="Kauf-Bildschirm in der App: einmal zahlen, für immer werbefrei und auch ohne Internet spielbar"></picture></div></div>
+</section>"""
+
+
+def store_kacheln(app, sprache, hoch="../"):
+    """Große Store-Kacheln vor dem Store-Start (noch ohne Link)."""
+    de = sprache == "de"
+    datum = app["ab"] if de else app["ab_en"]
+    def kachel(geraet, store):
+        return (f'<div class="store-kachel">{symbol("handy", "")}<span><strong>{geraet}</strong>'
+                f'<span>{store} · {"ab" if de else "from"} {datum}</span></span></div>')
+    return ('<div class="store-kacheln">'
+            + kachel("Android", "Google Play")
+            + kachel("iPhone und iPad" if de else "iPhone and iPad", "App Store") + "</div>")
 
 
 SICHTBAR = [a for a in APPS if not a.get("versteckt")]
@@ -350,17 +424,14 @@ def abzeichen(schluessel, sprache, link, hoch):
         return None
     lang = f' lang="{spr}"' if spr != sprache else ""
     return (f'<a class="abzeichen-store" href="{link}"{lang}>'
-            f'<img src="{hoch}bilder/store/{datei}" alt="{alt}" height="48"></a>')
+            f'<img src="{hoch}bilder/store/{datei}" alt="{alt}" height="60"></a>')
 
 
 def store_knoepfe(app, sprache, hoch="../"):
     de = sprache == "de"
     vorschau = os.environ.get("STORE_VORSCHAU")   # nur für Vorschaubilder: so sieht es ab dem Store-Start aus
     if app.get("ab") and not vorschau:
-        datum = app["ab"] if de else app["ab_en"]
-        return ('<div class="knoepfe">'
-                f'<span class="knopf aus">Android: {"ab" if de else "from"} {datum}</span>'
-                f'<span class="knopf aus">iPhone: {"ab" if de else "from"} {datum}</span></div>')
+        return store_kacheln(app, sprache, hoch)
     teile = []
     for schluessel, name_de, name_en in (("play", "Bei Google Play laden", "Get it on Google Play"),
                                          ("appstore", "Im App Store laden", "Download on the App Store")):
@@ -431,10 +502,17 @@ gut lesbar und ohne Zeitdruck. Gemacht für alle, die gern rätseln, besonders f
 </div>
 <div class="handys">{handys_de}</div>
 </section>
+
 {vorteile([("schrift", "Große Schrift", "Drei Stufen bis Riesig, dazu ein dunkler Modus."),
            ("kalender", "Jeden Tag ein neues Rätsel", "Um Mitternacht wartet das nächste, gleich für alle."),
            ("tablet", "Handy und Tablet", "Auch auf Android-Tablets und dem iPad, hochkant und quer mit eigener Ansicht."),
            ("offline", "Auch ohne Internet", "Mit dem einmaligen Kauf „Ohne Werbung“ spielen Sie ganz offline.")])}
+<section class="blick" aria-labelledby="blick">
+<h2 id="blick" class="zwischen">So sehen die Apps aus</h2>
+<p class="einstieg">Große Buchstaben, große Zahlen und große Tasten. Antippen genügt, Wischen ist nicht nötig.</p>
+{galerie(None, paare=[("wortlupe", 2), ("zahlenlupe", 2), ("wortlupe", 3), ("zahlenlupe", 5)])}
+</section>
+{ohne_internet("wortlupe")}
 <section class="tablet-bereich" aria-labelledby="tablet">
 <div><h2 id="tablet" class="unter">Auch auf dem Tablet und dem iPad</h2>
 <p>Wortlupe und Zahlenlupe laufen auf Android-Tablets und dem iPad, hochkant und quer.
@@ -445,6 +523,11 @@ alt="Wortlupe auf dem iPad im Querformat: links das große Buchstabenfeld, recht
 </section>
 <h2 class="zwischen">Unsere Apps auf Deutsch</h2>
 <ul class="apps">{''.join(app_karte(a, 'de') for a in de_apps)}</ul>
+<section class="store-bereich" aria-labelledby="laden">
+<h2 id="laden" class="unter">Gratis laden</h2>
+<p>Suchen Sie im Store einfach nach „Wortlupe“ oder „Zahlenlupe“.</p>
+{''.join(f'<div class="store-zeile"><h3><img src="{a["ordner"]}/symbol.png" alt="" width="56" height="56">{a["name"]}</h3>{store_knoepfe(a, "de", "")}</div>' for a in de_apps)}
+</section>
 <h2 class="zwischen">Auf Englisch</h2>
 <ul class="apps">{''.join(app_karte(a, 'de') for a in en_apps)}</ul>
 <div class="zweispaltig">
@@ -558,9 +641,13 @@ def app_seiten():
             kopfteil, rest = inhalt.split("\n", 1)
             knoepfe = store_knoepfe(a, a["sprache"])
             rest = rest.replace(knoepfe, "", 1)
+            extra = ""
+            if a["ordner"] in GALERIE:
+                extra = (f'<section class="app-galerie" aria-labelledby="galerie"><h2 id="galerie">So sieht {a["name"]} aus</h2>'
+                         f'{galerie(a["ordner"], "../")}</section>' + ohne_internet(a["ordner"], "../"))
             inhalt = (f'<div class="app-seite"><div class="app-kopf">{kopfteil}\n{knoepfe}</div>'
                       f'<div class="app-bild">{handy(a["ordner"], "../")}</div>'
-                      f'<div class="app-text">{rest}</div></div>')
+                      f'<div class="app-text">{rest}</div></div>{extra}')
         seite(f"{a['ordner']}/index.html", seo["titel"], inhalt, a["sprache"], seo["beschreibung"],
               bild=f"{a['ordner']}/symbol.png", daten=app_daten(a), breit=breit)
 
@@ -860,7 +947,7 @@ def rechtliches():
 <li>Heller und dunkler Modus nach Ihrer Geräte-Einstellung, dazu mehr Kontrast, wenn Sie „Kontrast erhöhen“ eingeschaltet haben.</li>
 <li>Alle Links sind groß genug zum Antippen und mit der Tastatur erreichbar. Der Fokus ist deutlich sichtbar.</li>
 <li>Klare Überschriften, damit Vorlese-Programme die Seite gut gliedern können. Bilder ohne Inhalt werden nicht vorgelesen.</li>
-<li>Keine Animationen, keine Zeitlimits, keine Cookies.</li>
+<li>Nur eine kurze Bildvorschau im Handy beim Öffnen der Seite (unter 3 Sekunden). Bei „Bewegungen reduzieren“ entfällt sie. Keine Zeitlimits, keine Cookies.</li>
 </ul>
 <h2>Die Apps</h2>
 <p>Was die einzelnen Apps bieten, steht jeweils in der Hilfe: {hilfe_links_de}.</p>
@@ -880,7 +967,7 @@ def rechtliches():
 <li>Light and dark mode following your device setting, with more contrast if you have turned on “Increase contrast”.</li>
 <li>All links are large enough to tap and can be reached with the keyboard. The focus is clearly visible.</li>
 <li>Clear headings so that screen readers can structure the page. Decorative images are not read out.</li>
-<li>No animations, no time limits, no cookies.</li>
+<li>Only a short preview in the phone picture when the page opens (under 3 seconds). It is turned off with “Reduce motion”. No time limits, no cookies.</li>
 </ul>
 <h2>The apps</h2>
 <p>What each app offers is described in its help page: {hilfe_links_en}.</p>
@@ -909,7 +996,7 @@ def rechtliches():
 
     (WURZEL / "app-ads.txt").write_text(
         f"google.com, {ADMOB_PUBLISHER}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
-    (WURZEL / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+    (WURZEL / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\nDisallow: /walda/reels/\n", encoding="utf-8")
 
     # Google-Bestätigungsdatei (google*.html) nicht in die Sitemap, sie muss aber liegen bleiben.
     import datetime

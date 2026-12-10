@@ -4,17 +4,17 @@
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(schrift/hanken-600.woff2) format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(schrift/hanken-700.woff2) format("woff2")}
 
-:root{--grund:#F7F5F0;--flaeche:#FFFFFF;--text:#1F2A2E;--leise:#3F4B52;--akzent:#22544A;--akzent-text:#FFFFFF;
+:root{--warm:#F3D2AE;--creme:#F7F2EA;--grund:#F7F5F0;--flaeche:#FFFFFF;--text:#1F2A2E;--leise:#3F4B52;--akzent:#22544A;--akzent-text:#FFFFFF;
   --linie:#DDD7CB;--linie-stark:#CFC9BC;--fokus:#B34700;--zart:#E6EFEA;--sand:#F1E7D3;--rahmen:#1F2A2E;
   --schatten:0 1px 2px rgba(31,42,46,.06),0 8px 24px rgba(31,42,46,.07);
   --schatten-gross:0 2px 6px rgba(31,42,46,.08),0 24px 60px rgba(31,42,46,.16)}
-@media (prefers-color-scheme: dark){:root{--grund:#161B1D;--flaeche:#1F2629;--text:#EEF1F0;--leise:#C2CCD0;--akzent:#8FD0BF;
+@media (prefers-color-scheme: dark){:root{--warm:#3B3229;--creme:#1C2225;--grund:#161B1D;--flaeche:#1F2629;--text:#EEF1F0;--leise:#C2CCD0;--akzent:#8FD0BF;
   --akzent-text:#10201C;--linie:#36423F;--linie-stark:#4A565B;--fokus:#FFB066;--zart:#1C2B28;--sand:#2A2620;--rahmen:#050708;
   --schatten:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);--schatten-gross:0 2px 6px rgba(0,0,0,.4),0 24px 60px rgba(0,0,0,.5)}}
 @media (prefers-contrast: more){:root{--grund:#FFFFFF;--flaeche:#FFFFFF;--text:#000000;--leise:#1A1A1A;--akzent:#0F3B33;
-  --linie:#000000;--linie-stark:#000000;--zart:#FFFFFF;--sand:#FFFFFF;--schatten:none;--schatten-gross:none}}
+  --linie:#000000;--linie-stark:#000000;--zart:#FFFFFF;--sand:#FFFFFF;--schatten:none;--schatten-gross:none;--warm:#FFFFFF;--creme:#FFFFFF}}
 @media (prefers-contrast: more) and (prefers-color-scheme: dark){:root{--grund:#000000;--flaeche:#000000;--text:#FFFFFF;
-  --leise:#F0F0F0;--akzent:#A8F0DC;--akzent-text:#000000;--linie:#FFFFFF;--linie-stark:#FFFFFF;--zart:#000000;--sand:#000000}}
+  --leise:#F0F0F0;--akzent:#A8F0DC;--akzent-text:#000000;--linie:#FFFFFF;--linie-stark:#FFFFFF;--zart:#000000;--sand:#000000;--warm:#000000;--creme:#000000}}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -73,12 +73,30 @@ a.knopf:hover{text-decoration:underline}
 /* Startseite: großer Einstieg mit zwei Handys */
 .held{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem 3rem;align-items:center;
   margin:0;padding:3.5rem clamp(1.25rem,4vw,3.5rem);border-radius:36px;border:1px solid var(--linie);
-  background:linear-gradient(135deg,var(--sand) 0%,var(--grund) 45%,var(--zart) 100%)}
+  background:var(--creme);overflow:hidden}
+.held h1{color:var(--akzent)}
+.held h1 .leise{color:var(--text)}
 .held h1{margin-bottom:1rem}
 .held .knoepfe{margin-bottom:0}
-.handys{position:relative;display:flex;justify-content:center;align-items:flex-start;min-height:22rem}
+.handys{position:relative;display:flex;justify-content:center;align-items:flex-start;min-height:22rem;isolation:isolate}
+.handys::before{content:"";position:absolute;z-index:-1;width:120%;aspect-ratio:1;left:-5%;top:22%;border-radius:50%;background:var(--warm)}
+.held .handy{transform:rotate(-4deg)}
+.held .handy+.handy{transform:rotate(4deg)}
 .handy{display:block;width:min(15.5rem,44vw);border:9px solid var(--rahmen);border-radius:2.4rem;background:var(--rahmen);overflow:hidden;box-shadow:var(--schatten-gross)}
 .handy img{display:block;width:100%;border-radius:1.75rem}
+.handy picture{display:block}
+/* Vorschau: erst die Startseite, dann wischt das Spiel von rechts herein (einmal, unter 3 Sekunden) */
+.vorschau{position:relative}
+.vorschau .spiel{position:absolute;inset:0}
+@media (prefers-reduced-motion: no-preference){
+  .held .handy{animation:auftauchen .7s cubic-bezier(.2,.7,.2,1) both}
+  .held .handy+.handy{animation-name:auftauchen2;animation-delay:.15s}
+  .vorschau .spiel{animation:wischen .8s cubic-bezier(.6,0,.2,1) 1.6s both}
+  .held .handy+.handy .spiel{animation-delay:1.9s}
+}
+@keyframes wischen{from{clip-path:inset(0 0 0 100% round 1.75rem)}to{clip-path:inset(0 0 0 0 round 1.75rem)}}
+@keyframes auftauchen{from{opacity:0;transform:translateY(2rem) rotate(-4deg)}to{opacity:1;transform:rotate(-4deg)}}
+@keyframes auftauchen2{from{opacity:0;transform:translateY(2rem) rotate(4deg)}to{opacity:1;transform:rotate(4deg)}}
 .handys .handy+.handy{margin:3.5rem 0 0 -2.5rem}
 
 /* Vorteile */
@@ -135,14 +153,14 @@ nav.fuss{display:flex;flex-wrap:wrap;gap:0 1.4rem;font-size:1rem}
   .app{flex-direction:column}.knopf{width:100%}
   .leiste .huelle{padding-top:.4rem;padding-bottom:.4rem}
 }
-@media (prefers-contrast: more){.held{background:none}.handy{border-color:var(--text)}}
+@media (prefers-contrast: more){.held{background:none}.handy{border-color:var(--text)}.handys::before,.offline-bild::before{display:none}}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media (forced-colors: active){.knopf{border:2px solid ButtonText}.abzeichen::before{background:CanvasText}}
-@media print{.leiste nav,.handys,.app-bild{display:none}.held{background:none}}
+@media print{.leiste nav,.handys,.app-bild,.galerie,.offline-bild{display:none}.held{background:none}}
 @media (min-width:90rem){.handy{width:17.5rem}.held{padding:4.5rem 4.5rem}.einstieg{font-size:1.4rem}}
 /* Store-Abzeichen: Originalgrafik, nur in der Höhe angepasst (mind. 40 px laut Google/Apple) */
 .abzeichen-store{display:inline-flex;align-items:center;min-height:48px;border-radius:10px}
-.abzeichen-store img{height:48px;width:auto;display:block}
+.abzeichen-store img{height:60px;width:auto;display:block}
 /* Tablet-Abschnitt auf der Startseite */
 .tablet-bereich{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2rem 3rem;align-items:center;margin:3.5rem 0 0;
   padding:2.5rem clamp(1.25rem,4vw,3rem);border-radius:36px;background:var(--zart);border:1px solid var(--linie)}
@@ -150,3 +168,46 @@ nav.fuss{display:flex;flex-wrap:wrap;gap:0 1.4rem;font-size:1rem}
 .tablet{display:block;width:100%;height:auto;border:12px solid var(--rahmen);border-radius:28px;background:var(--rahmen);box-shadow:var(--schatten-gross)}
 @media (max-width:56rem){.tablet-bereich{grid-template-columns:1fr}}
 @media (max-width:30rem){.tablet{border-width:7px;border-radius:18px}}
+/* Bildergalerie: die Store-Vorschaubilder */
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:1.2rem;list-style:none;padding:0;margin:1.4rem 0}
+.blick .galerie{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:0}
+.galerie li{margin:0}
+.galerie img{display:block;width:100%;border-radius:24px;border:1px solid var(--linie);box-shadow:var(--schatten)}
+/* Mit Kauf auch ohne Internet */
+.offline-bereich{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem 3rem;align-items:center;margin:3.5rem 0 0;
+  padding:3rem clamp(1.25rem,4vw,3.5rem) 0;border-radius:36px;background:var(--creme);border:1px solid var(--linie);overflow:hidden}
+.offline-text{padding-bottom:3rem}
+.offline-bereich h2,.offline-bereich h3{font-size:clamp(1.9rem,1.4rem + 1.6vw,2.7rem);line-height:1.1;letter-spacing:-.02em;color:var(--akzent);margin:1rem 0 .8rem}
+.offline-bereich p{font-size:1.2rem}
+.chip{display:inline-flex;align-items:center;gap:.6rem;margin:0;padding:.55rem 1.2rem;border-radius:999px;background:var(--flaeche);
+  color:var(--akzent);font-weight:700;box-shadow:var(--schatten);border:1px solid var(--linie)}
+.chip svg{width:1.4rem;height:1.4rem;fill:currentColor;stroke:none}
+.offline-bild{position:relative;display:flex;justify-content:center;align-self:end;isolation:isolate}
+.offline-bild::before{content:"";position:absolute;z-index:-1;width:110%;aspect-ratio:1;top:18%;border-radius:50%;background:var(--warm)}
+.offline-bild .handy{width:min(16rem,62vw);margin-bottom:-6rem;transform:rotate(3deg)}
+.netz-zeichen{position:absolute;z-index:1;right:4%;top:6%;display:flex;align-items:center;justify-content:center;width:5.5rem;height:5.5rem;
+  border-radius:50%;background:var(--flaeche);color:var(--akzent);box-shadow:var(--schatten-gross)}
+.netz-zeichen svg{width:2.8rem;height:2.8rem}
+/* Store: große Kacheln bis zum Start, danach die offiziellen Abzeichen */
+.store-bereich{margin:3.5rem 0 0;padding:2.5rem clamp(1.25rem,4vw,3rem);border-radius:36px;background:var(--flaeche);border:1px solid var(--linie);box-shadow:var(--schatten)}
+.store-bereich>p{font-size:1.2rem;color:var(--leise);margin:.4rem 0 1rem}
+.store-zeile{display:grid;grid-template-columns:minmax(12rem,16rem) minmax(0,1fr);gap:.5rem 2rem;align-items:center;padding:1.2rem 0;border-top:1px solid var(--linie)}
+.store-zeile h3{display:flex;align-items:center;gap:.9rem;margin:0;font-size:1.45rem}
+.store-zeile h3 img{border-radius:14px;box-shadow:var(--schatten)}
+.store-zeile .knoepfe,.store-zeile .store-kacheln{margin:0}
+.store-kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.9rem;margin:1.4rem 0 1.8rem}
+.store-kachel{display:flex;align-items:center;gap:1rem;min-height:84px;padding:.8rem 1.3rem;border-radius:20px;
+  background:var(--flaeche);border:2px solid var(--linie-stark);color:var(--text)}
+.store-kachel>svg{width:2.4rem;height:2.4rem;flex:none;color:var(--akzent)}
+.store-kachel strong{display:block;font-size:1.2rem;line-height:1.25}
+.store-kachel span span{display:block;color:var(--leise);font-size:1rem;line-height:1.35}
+@media (max-width:56rem){
+  .offline-bereich{grid-template-columns:1fr}
+  .offline-text{padding-bottom:0}
+  .blick .galerie{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .store-zeile{grid-template-columns:1fr}
+}
+.app-galerie .galerie{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:40rem){.app-galerie .galerie{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.app-bild .handy{transform:rotate(3deg)}
+@media print{.app-galerie{display:none}}
