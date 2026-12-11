@@ -221,7 +221,7 @@ def fuss():
 <p>Walda ist eine App von <a href="https://lupenapps.com/">Lupen-Apps</a> aus Österreich.<br>Fragen? <a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
 <ul>
 <li><a href="https://www.instagram.com/walda.app/">Instagram</a></li>
-<li><a href="https://www.tiktok.com/@walda.app">TikTok</a></li><li><a href="https://www.youtube.com/@walda_app">YouTube</a></li>
+<li><a href="https://www.tiktok.com/@walda.app">TikTok</a></li><li><a href="https://www.youtube.com/@walda_app">YouTube</a></li><li><a href="https://www.pinterest.com/walda_app/">Pinterest</a></li>
 <li><a href="../presse/">Presse</a></li>
 <li><a href="https://lupenapps.com/walda/datenschutz.html">Datenschutz</a></li>
 <li><a href="https://lupenapps.com/impressum.html">Impressum</a></li>
@@ -253,7 +253,7 @@ def vorlagen_html():
         f'<strong>{e(name)}</strong></a></li>' for datei, bild, name, alt in HINTERGRUENDE)
     return (f'<h2>Zum Ausdrucken</h2><ul class="vorlagen">{karten}</ul>'
             f'<h2>Handy-Hintergründe</h2><p class="leise">Für den Sperrbildschirm, passend für iPhone und Android. '
-            f'Antippen, Bild lange gedrückt halten und sichern, dann in den Einstellungen als Hintergrund wählen.</p>'
+            f'Mehr Vorlagen auf <a href="https://www.pinterest.com/walda_app/">Pinterest</a>. Antippen, Bild lange gedrückt halten und sichern, dann in den Einstellungen als Hintergrund wählen.</p>'
             f'<ul class="vorlagen hintergruende">{hg}</ul>')
 
 
