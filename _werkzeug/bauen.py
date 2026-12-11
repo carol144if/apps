@@ -233,21 +233,28 @@ def symbol(name, klasse="symbol"):
     return f'<span class="{klasse}">{svg}</span>' if klasse else svg
 
 
-def foto(name, hoch, alt, klasse=""):
+# Höhe der Handy-Fotos (Breite 540). Neue Fotos mit Statusleiste und Home-Leiste: 1288, Word Loupe noch alt: 1170.
+FOTO_HOEHE = {"wordloupe": 1170}
+
+
+def foto(name, hoch, alt, klasse="", dunkel_erlaubt=True):
     """Ein Bildschirmfoto, im dunklen Modus das dunkle Foto (falls vorhanden)."""
     dunkel = (f'<source srcset="{hoch}bilder/{name}-dunkel.webp" media="(prefers-color-scheme: dark)">'
-              if (WURZEL / "bilder" / f"{name}-dunkel.webp").exists() else "")
+              if dunkel_erlaubt and (WURZEL / "bilder" / f"{name}-dunkel.webp").exists() else "")
     k = f' class="{klasse}"' if klasse else ""
+    h = FOTO_HOEHE.get(name.split("-")[0], 1288)
     return (f'<picture{k}>{dunkel}'
-            f'<img src="{hoch}bilder/{name}-hell.webp" alt="{alt}" width="540" height="1170"></picture>')
+            f'<img src="{hoch}bilder/{name}-hell.webp" alt="{alt}" width="540" height="{h}"></picture>')
 
 
 def handy(ordner, hoch="", dekorativ=False, vorschau=True):
     """Bildschirmfoto im Handy-Rahmen. Mit Startseiten-Foto: kurze Vorschau Start › Spiel."""
     alt = "" if dekorativ else BILDER[ordner]
     if vorschau and (WURZEL / "bilder" / f"{ordner}-start-hell.webp").exists():
-        return (f'<div class="handy vorschau">{foto(ordner + "-start", hoch, "", "start")}'
-                f'{foto(ordner, hoch, alt, "spiel")}</div>')
+        # Dunkel nur, wenn es Start und Spiel dunkel gibt (sonst wischt ein dunkles Spiel über einen hellen Start)
+        d = (WURZEL / "bilder" / f"{ordner}-start-dunkel.webp").exists()
+        return (f'<div class="handy vorschau">{foto(ordner + "-start", hoch, "", "start", d)}'
+                f'{foto(ordner, hoch, alt, "spiel", d)}</div>')
     return f'<div class="handy">{foto(ordner, hoch, alt)}</div>'
 
 
@@ -262,7 +269,7 @@ zu Hause ohne WLAN, im Zug, im Garten oder im Urlaub.</p>
 <p class="leise">Gratis spielen geht natürlich auch, dann mit Werbung. Ein neues Rätsel braucht dabei kurz Internet.</p>
 </div>
 <div class="offline-bild"><span class="netz-zeichen">{symbol("kein-netz", "")}</span>
-<div class="handy"><picture><img src="{hoch}bilder/{ordner}-kauf-hell.webp" width="540" height="1170"
+<div class="handy"><picture><img src="{hoch}bilder/{ordner}-kauf-hell.webp" width="540" height="1288"
 alt="Kauf-Bildschirm in der App: einmal zahlen, für immer werbefrei und auch ohne Internet spielbar"></picture></div></div>
 </section>"""
 
