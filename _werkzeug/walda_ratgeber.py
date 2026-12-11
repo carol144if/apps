@@ -154,7 +154,7 @@ SEITEN = [
 VORLAGEN = [
     ("walda-mutglas-vorlage.pdf", "mutglas-vorschau.webp", "Mutglas zum Ausmalen",
      "Ein großes Glas mit 36 Murmeln. Für jeden mutigen Moment malst du eine aus. A4, PDF.",
-     "Vorschau der Mutglas-Vorlage: ein großes Glas mit leeren Kreisen und Walda mit Mütze daneben"),
+     "Vorschau der Mutglas-Vorlage: ein großes Glas mit leeren Kreisen und Walda daneben"),
     ("walda-30-kleine-schritte.pdf", "schritte-vorschau.webp", "30 kleine Schritte für dich",
      "Ein Kalender mit 30 kleinen Zielen zum Abhaken, ohne festes Datum. A4, PDF.",
      "Vorschau des Kalenders 30 kleine Schritte für dich mit 30 Kästchen"),
@@ -163,9 +163,9 @@ VORLAGEN = [
      "Vorschau der Winter-Checkliste mit Walda in Mütze"),
 ]
 HINTERGRUENDE = [
-    ("walda-hintergrund-pastell.png", "hintergrund-pastell-vorschau.webp", "Pastell", "Handy-Hintergrund Pastell: Walda mit Mütze auf zartem Grün mit dem Satz Pausen sind okay"),
+    ("walda-hintergrund-pastell.png", "hintergrund-pastell-vorschau.webp", "Pastell", "Handy-Hintergrund Pastell: Walda auf zartem Grün mit dem Satz Pausen sind okay"),
     ("walda-hintergrund-winter.png", "hintergrund-winter-vorschau.webp", "Winter", "Handy-Hintergrund Winter: Walda mit Mütze auf dunklem Blau mit dem Satz Kleine Schritte zählen"),
-    ("walda-hintergrund-fjord.png", "hintergrund-fjord-vorschau.webp", "Fjord", "Handy-Hintergrund Fjord: Walda mit Mütze auf Blaugrau mit dem Satz Du darfst langsam sein"),
+    ("walda-hintergrund-fjord.png", "hintergrund-fjord-vorschau.webp", "Fjord", "Handy-Hintergrund Fjord: Walda auf Blaugrau mit dem Satz Du darfst langsam sein"),
 ]
 
 
