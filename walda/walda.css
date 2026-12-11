@@ -161,3 +161,9 @@ a:hover{text-decoration-thickness:3px}
 .galerie img{width:100%;height:auto;border-radius:14px;border:1px solid var(--linie)}
 .galerie a{display:block}
 @media (max-width:52rem){.fakten div,.entwicklerin{grid-template-columns:1fr}.entwicklerin figure{max-width:16rem}.galerie.hoch{grid-template-columns:repeat(2,1fr)}.galerie.quer{grid-template-columns:1fr}}
+.galerie-abschnitt{padding-bottom:1rem}
+.galerie-abschnitt h2{margin-bottom:1.8rem}
+.store-galerie{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.store-galerie img{display:block;width:100%;height:auto;border-radius:18px}
+.store-galerie:focus-visible{outline:3px solid var(--fokus);outline-offset:4px}
+@media (max-width:52rem){.store-galerie{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}.store-galerie li{scroll-snap-align:start}}
