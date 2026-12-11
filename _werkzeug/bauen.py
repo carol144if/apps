@@ -97,11 +97,11 @@ APPS = [
 # Vorschau ohne Commit: WEITERE_VORSCHAU=1 python3 _werkzeug/bauen.py
 # ---------------------------------------------------------------------------
 WEITERE = [
-    dict(name="Walda", sichtbar=False, symbol="walda/symbol.png",
+    dict(name="Walda", sichtbar=True, symbol="walda/symbol.png",
          text="Ein kleiner Igel für gute und schwere Tage: Stimmungstagebuch, kleine Ziele und Abendfragen. "
               "Ohne Druck, ohne Konto, ohne Werbung.",
          link="https://walda.lupenapps.com/", link_text="Mehr über Walda"),
-    dict(name="Gärtnermond", sichtbar=False, symbol="bilder/weitere/gaertnermond.png",
+    dict(name="Gärtnermond", sichtbar=True, symbol="bilder/weitere/gaertnermond.png",
          text="Garten- und Mondkalender: Jeden Tag sehen, was im Garten oder auf dem Balkon zu tun ist, "
               "mit Frostwarnung, Mond- und Bauernkalender. Für Deutschland, Österreich und die Schweiz.",
          link=None, link_text="Mehr über Gärtnermond"),
