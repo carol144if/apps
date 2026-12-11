@@ -3,9 +3,13 @@
 @font-face{font-family:"DM Sans";font-weight:500;src:url(dmsans-500.woff2)}
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
+/* Aufbau nach goldenem Schnitt: Inhalt 178 mm = 110 mm (groß) + 68 mm (klein);
+   Schriftstufen 38 / 15 / 14 pt, Mindestgröße 12 pt */
 body{margin:0;font-family:"DM Sans",sans-serif;color:#2B2D42}
 .blatt{width:210mm;height:297mm;padding:16mm 16mm 12mm;position:relative;overflow:hidden;background:#FBFAF8}
-h1{font:700 30pt/1.1 "Nunito",sans-serif;margin:0 0 3mm;color:#3F479E}
-.unter{font-size:13pt;color:#474A60;margin:0 0 6mm}
-.fuss{position:absolute;left:16mm;right:16mm;bottom:10mm;display:flex;justify-content:space-between;font-size:9.5pt;color:#474A60;border-top:1px solid #E4E1DA;padding-top:3mm}
+h1{font:700 38pt/1.05 "Nunito",sans-serif;margin:0 0 4mm;color:#3F479E}
+.unter{font-size:15pt;line-height:1.4;color:#474A60;margin:0}
+.fuss{position:absolute;left:16mm;right:16mm;bottom:10mm;display:flex;justify-content:space-between;font-size:12pt;color:#474A60;border-top:1px solid #E4E1DA;padding-top:3mm}
 .walda{position:absolute}
+.gross{position:absolute;left:16mm;width:110mm}
+.klein{position:absolute;left:132mm;width:62mm}

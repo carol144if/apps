@@ -153,7 +153,7 @@ SEITEN = [
 # Vorlagen auf der Seite /vorlagen/ (Dateien liegen in walda/vorlagen/).
 VORLAGEN = [
     ("walda-mutglas-vorlage.pdf", "mutglas-vorschau.webp", "Mutglas zum Ausmalen",
-     "Ein Glas mit 40 Murmeln. Für jeden mutigen Moment malst du eine aus. A4, PDF.",
+     "Ein großes Glas mit 36 Murmeln. Für jeden mutigen Moment malst du eine aus. A4, PDF.",
      "Vorschau der Mutglas-Vorlage: ein großes Glas mit leeren Kreisen und Walda daneben"),
     ("walda-30-kleine-schritte.pdf", "schritte-vorschau.webp", "30 kleine Schritte für dich",
      "Ein Kalender mit 30 kleinen Zielen zum Abhaken, ohne festes Datum. A4, PDF.",
