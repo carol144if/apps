@@ -91,6 +91,38 @@ APPS = [
 ]
 
 # ---------------------------------------------------------------------------
+# Weitere Apps von uns (keine Rätsel-Apps, eigene Webseite oder noch keine).
+# Erscheinen auf der Startseite erst, wenn "sichtbar=True" gesetzt ist (Caroline 11.12.2026:
+# erst ab dem Store-Start). Zum Zeigen: sichtbar=True, ggf. Link eintragen, neu bauen.
+# Vorschau ohne Commit: WEITERE_VORSCHAU=1 python3 _werkzeug/bauen.py
+# ---------------------------------------------------------------------------
+WEITERE = [
+    dict(name="Walda", sichtbar=False, symbol="walda/symbol.png",
+         text="Ein kleiner Igel für gute und schwere Tage: Stimmungstagebuch, kleine Ziele und Abendfragen. "
+              "Ohne Druck, ohne Konto, ohne Werbung.",
+         link="https://walda.lupenapps.com/", link_text="Mehr über Walda"),
+    dict(name="Gärtnermond", sichtbar=False, symbol="bilder/weitere/gaertnermond.png",
+         text="Garten- und Mondkalender: Jeden Tag sehen, was im Garten oder auf dem Balkon zu tun ist, "
+              "mit Frostwarnung, Mond- und Bauernkalender. Für Deutschland, Österreich und die Schweiz.",
+         link=None, link_text="Mehr über Gärtnermond"),
+]
+
+
+def weitere_apps():
+    zeigen = [w for w in WEITERE if w["sichtbar"] or os.environ.get("WEITERE_VORSCHAU")]
+    if not zeigen:
+        return ""
+    def karte(w):
+        mehr = (f'<p class="links"><a href="{w["link"]}">{w["link_text"]}</a></p>' if w["link"]
+                else '<p class="leise">Bald bei Google Play und im App Store.</p>')
+        return (f'<li class="karte app"><img src="{w["symbol"]}" alt="" width="72" height="72">'
+                f'<div><h3>{w["name"]}</h3><p>{w["text"]}</p>{mehr}</div></li>')
+    return ('<section aria-labelledby="weitere"><h2 id="weitere" class="zwischen">Weitere Apps von uns</h2>'
+            '<p class="einstieg">Nicht nur Rätsel: Auch diese Apps kommen von uns.</p>'
+            '<ul class="apps">' + "".join(karte(w) for w in zeigen) + "</ul></section>")
+
+
+# ---------------------------------------------------------------------------
 # Suchmaschinen (Google): Titel, Beschreibung, Einleitung und Fragen je App.
 # Titel höchstens ~60 Zeichen, Beschreibung ~150 Zeichen, wichtigstes Suchwort vorne.
 # Suchwörter DE: Wortsuche, Wortsuchrätsel, Buchstabensalat, Suchsel, Wortgitter,
@@ -537,6 +569,7 @@ alt="Wortlupe auf dem iPad im Querformat: links das große Buchstabenfeld, recht
 </section>
 <h2 class="zwischen">Auf Englisch</h2>
 <ul class="apps">{''.join(app_karte(a, 'de') for a in en_apps)}</ul>
+{weitere_apps()}
 <div class="zweispaltig">
 <div class="karte"><h2 class="unter">Aus dem Rätselbuch?</h2><p>Schön, dass Sie da sind. In der App Wortlupe wartet jeden Tag ein neues Rätsel
 in derselben großen Schrift. Ab 1. Jänner 2027 finden Sie sie bei Google Play und im App Store, suchen Sie einfach nach „Wortlupe“.</p></div>
