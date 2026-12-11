@@ -245,11 +245,11 @@ def absatz(t):
 
 def vorlagen_html():
     karten = "".join(
-        f'<li><a href="{datei}" download><img src="{bild}" alt="{e(alt)}" width="420" height="594" loading="lazy">'
+        f'<li><a href="{datei}?v=2" download><img src="{bild}?v=2" alt="{e(alt)}" width="420" height="594" loading="lazy">'
         f'<strong>{e(name)}</strong></a><span class="leise">{e(text)}</span></li>'
         for datei, bild, name, text, alt in VORLAGEN)
     hg = "".join(
-        f'<li><a href="{datei}" download><img src="{bild}" alt="{e(alt)}" width="300" height="650" loading="lazy">'
+        f'<li><a href="{datei}?v=2" download><img src="{bild}?v=2" alt="{e(alt)}" width="300" height="650" loading="lazy">'
         f'<strong>{e(name)}</strong></a></li>' for datei, bild, name, alt in HINTERGRUENDE)
     return (f'<h2>Zum Ausdrucken</h2><ul class="vorlagen">{karten}</ul>'
             f'<h2>Handy-Hintergründe</h2><p class="leise">Für den Sperrbildschirm, passend für iPhone und Android. '
