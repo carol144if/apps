@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Walda-Ratgeberseiten (walda.lupenapps.com/<thema>/) für Google und KI-Suche.
+
+Jede Seite beantwortet eine echte Suchfrage im ersten Satz, zeigt ein Bild aus der App,
+hat Fragen und Antworten (schema.org FAQPage) und die Store-Knöpfe.
+Aufruf im Hauptordner:  python3 _werkzeug/walda_ratgeber.py
+Schreibt walda/<thema>/index.html und walda/sitemap.xml.
+Keine Heilversprechen: Walda ist kein Medizinprodukt.
+"""
+import html
+import json
+import pathlib
+import datetime
+
+WURZEL = pathlib.Path(__file__).resolve().parent.parent / "walda"
+BASIS = "https://walda.lupenapps.com/"
+PLAY = "https://play.google.com/store/apps/details?id=at.walda.app"
+APPSTORE = "https://apps.apple.com/app/id6844600222"
+
+SVG_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>'
+SVG_TT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.7"/></svg>'
+SVG_YT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z"/></svg>'
+SVG_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5v17l14-8.5z"/></svg>'
+SVG_IPHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>'
+
+STORE_KNOEPFE = (
+    f'<div class="store-knoepfe"><a class="knopf" href="{PLAY}">{SVG_PLAY}Bei Google Play vorregistrieren</a>'
+    f'<a class="knopf" href="{APPSTORE}">{SVG_IPHONE}Im App Store vorbestellen</a></div>'
+)
+
+# Reihenfolge = Reihenfolge der Links auf der Startseite und unter jeder Seite.
+SEITEN = [
+    {
+        "pfad": "stimmungstagebuch",
+        "kurz": "Stimmungstagebuch ohne Druck",
+        "titel": "Stimmungstagebuch-App ohne Druck | Walda",
+        "beschreibung": "Ein Stimmungstagebuch, das mit einem Tipp erledigt ist: Walda zeigt dir in Farben, was dir guttut. Ohne Konto, ohne Werbung, ohne Serien, die abreißen.",
+        "h1": "Ein Stimmungstagebuch, das keinen Druck macht",
+        "einstieg": "Ein Stimmungstagebuch hilft dir zu sehen, wie es dir über Wochen geht und was dir guttut. Bei Walda dauert ein Eintrag ein paar Sekunden: ein Tipp auf die Stimmung, auf Wunsch ein, zwei Dinge, die dazu beigetragen haben. Fertig.",
+        "bild": ("app-stimmung.webp", "Walda am Handy: Stimmung eintragen mit einem Regler von sehr schwer bis richtig gut, darunter Schlaf, Draußen, Freunde", "gruen"),
+        "abschnitte": [
+            ("Warum ein Stimmungstagebuch?",
+             ["Wir merken uns schwere Tage oft besser als gute. Ein kurzer Eintrag am Tag macht sichtbar, wie es wirklich war. Nach ein paar Wochen siehst du Muster: Vielleicht geht es dir nach einem Spaziergang besser, oder nach wenig Schlaf schlechter.",
+              "Wichtig ist nicht, jeden Tag etwas einzutragen. Wichtig ist, dass du gern wiederkommst."]),
+            ("So funktioniert es bei Walda",
+             ["<strong>Stimmung antippen.</strong> Fünf Stufen, von sehr schwer bis richtig gut. Jede Stimmung darf da sein.",
+              "<strong>Was hat beigetragen?</strong> Schlaf, draußen sein, Freunde, Arbeit und mehr. Antippen genügt, schreiben musst du nichts.",
+              "<strong>Verlauf in Farben.</strong> Im Kalender siehst du deine Wochen und Monate auf einen Blick.",
+              "<strong>Abendfrage.</strong> Wer mag, beantwortet abends eine kurze Frage wie: Was war heute schön?"]),
+            ("Ohne Druck heißt bei Walda",
+             ["Es gibt keine Serien, die abreißen, keine roten Zahlen und keine Erinnerung, die schimpft. Wenn du ein paar Tage nicht reinschaust, freut sich Walda einfach, wenn du wieder da bist.",
+              "Deine Einträge bleiben auf deinem Handy. Du brauchst kein Konto und keine E-Mail-Adresse."]),
+        ],
+        "fragen": [
+            ("Ist das Stimmungstagebuch in Walda kostenlos?", "Ja. Stimmung eintragen, Verlauf, kleine Ziele und die Abendfrage sind kostenlos und ohne Werbung. Walda Plus bietet zusätzlich Einblicke, geführte Pfade und einen PDF-Export."),
+            ("Kann ich meine Einträge exportieren?", "Mit Walda Plus kannst du deine Einträge als PDF speichern, zum Beispiel für ein Gespräch in der Therapie."),
+            ("Wer sieht meine Einträge?", "Nur du. Walda speichert alles auf deinem Handy, ohne Konto und ohne Cloud."),
+        ],
+    },
+    {
+        "pfad": "mutglas",
+        "kurz": "Was ist ein Mutglas?",
+        "titel": "Mutglas: mutige Momente sammeln | Walda",
+        "beschreibung": "Ein Mutglas ist ein Glas, in das du für jeden mutigen Moment eine Murmel legst. So funktioniert es, mit Ideen für mutige Momente und einer Vorlage zum Ausdrucken.",
+        "h1": "Was ist ein Mutglas?",
+        "einstieg": "Ein Mutglas ist ein Glas, in das du für jeden mutigen Moment eine Murmel, einen Zettel oder einen Knopf legst. Mit der Zeit füllt es sich, und du siehst, wie oft du schon mutig warst, auch an Tagen, die sich nicht so angefühlt haben.",
+        "bild": ("neu-mutglas-hoch.webp", "Walda am Handy: abends die Frage Warst du heute mutig, dann Was war heute mutig mit Ideen wie Nein gesagt, und ein Glas mit bunten Murmeln", "lila"),
+        "abschnitte": [
+            ("Was zählt als mutig?",
+             ["Mut ist selten groß. Oft sind es kleine Dinge, die uns Überwindung kosten. Zum Beispiel:",
+              "<ul><li>Nein gesagt, obwohl es schwer war</li><li>Um Hilfe gebeten</li><li>Trotzdem rausgegangen</li><li>Eine Nachricht geschickt, die du lange aufgeschoben hast</li><li>Etwas Neues ausprobiert</li><li>Gesagt, was du brauchst</li></ul>"]),
+            ("So legst du ein Mutglas an",
+             ["Nimm ein leeres Glas und etwas, das du hineinlegen kannst: Murmeln, Bohnen, gefaltete Zettel. Leg es an einen Ort, an dem du es oft siehst. Jeden Abend fragst du dich: War ich heute mutig? Wenn ja, kommt etwas ins Glas.",
+              'Lieber auf Papier? Hier gibt es eine <a href="../vorlagen/">Mutglas-Vorlage zum Ausdrucken</a>, in der du Kreise ausmalst.']),
+            ("Das Mutglas in Walda",
+             ["In Walda fragt dich Walda abends, ob du heute mutig warst. Du legst eine Murmel ins Glas und schreibst, wenn du magst, einen Satz dazu. Nur du siehst ihn. Unter „Ins Glas schauen“ findest du alle deine mutigen Momente wieder."]),
+        ],
+        "fragen": [
+            ("Woher kommt die Idee des Mutglases?", "Gläser zum Sammeln guter Momente sind seit Jahren beliebt, etwa als Glücksglas oder Dankbarkeitsglas. Das Mutglas sammelt nicht schöne, sondern mutige Momente."),
+            ("Ist das Mutglas in Walda kostenlos?", "Ja, das Mutglas gehört zu den kostenlosen Funktionen von Walda."),
+            ("Ist ein Mutglas auch etwas für Kinder?", "Ein Mutglas aus Papier oder Murmeln eignet sich für jedes Alter. Die App Walda selbst ist für Erwachsene gedacht."),
+        ],
+    },
+    {
+        "pfad": "atemuebung",
+        "kurz": "Atemübung für zwischendurch",
+        "titel": "Atemübung für zwischendurch: ruhig atmen in 3 Minuten | Walda",
+        "beschreibung": "Eine einfache Atemübung zum Mitmachen: 4 Sekunden ein, 6 Sekunden aus, 3 Minuten lang. Dazu Atmen 4-7-8 und eine Übung zum Einschlafen. Kostenlos in der App Walda.",
+        "h1": "Atemübung für zwischendurch: ruhig atmen in 3 Minuten",
+        "einstieg": "Eine einfache Atemübung, die du gleich hier machen kannst: 4 Sekunden durch die Nase einatmen, 6 Sekunden langsam ausatmen. Wiederhol das etwa 18 Mal, das sind ungefähr 3 Minuten. Das längere Ausatmen ist dabei das Wichtigste.",
+        "bild": ("store-8.webp", "Walda am Handy: Ruhe für zwischendurch. Kurze Übungen zum Durchatmen", "blau"),
+        "abschnitte": [
+            ("So geht ruhig atmen",
+             ["<ol><li>Setz dich bequem hin oder bleib einfach stehen. Die Schultern dürfen sinken.</li><li>Atme 4 Sekunden durch die Nase ein. Zähl leise mit.</li><li>Atme 6 Sekunden langsam aus, durch den Mund oder die Nase.</li><li>Wiederhole das, bis die 3 Minuten um sind. Wenn du dich verzählst, fang einfach wieder an.</li></ol>",
+              "Fühlt sich das zu lang an, nimm 3 Sekunden ein und 5 aus. Es geht nicht um perfekte Zahlen."]),
+            ("Weitere Atemübungen in Walda",
+             ["<strong>Atmen 4-7-8</strong> (2 Minuten): 4 Sekunden ein, 7 halten, 8 aus.",
+              "<strong>Einschlafen mit Walda</strong> (10 Minuten): langsames Atmen mit Walda am Abend.",
+              "<strong>5-4-3-2-1</strong> (3 Minuten): im Hier ankommen, mit fünf Dingen, die du siehst, vier, die du spürst, und so weiter.",
+              "In Walda zeigt dir ein ruhiger Kreis, wann du ein- und ausatmest. Drei Übungen sind kostenlos, alle weiteren gibt es mit Walda Plus."]),
+            ("Wann eine Atemübung passt",
+             ["Viele nutzen kurze Atemübungen vor einem schwierigen Gespräch, in der Pause, vor dem Schlafen oder einfach dann, wenn der Tag zu voll ist. Eine Atemübung ersetzt keine ärztliche Hilfe. Wenn dir oft schwindlig wird oder du Atemnot hast, sprich mit deiner Ärztin oder deinem Arzt."]),
+        ],
+        "fragen": [
+            ("Wie lange sollte eine Atemübung dauern?", "Schon 2 bis 3 Minuten reichen für eine kurze Pause. Die Übung Ruhig atmen in Walda dauert 3 Minuten."),
+            ("Gibt es die Atemübungen kostenlos?", "Ja. In Walda sind drei Übungen kostenlos und ohne Werbung, darunter Ruhig atmen."),
+            ("Brauche ich Kopfhörer?", "Nein. Walda zeigt den Atemtakt mit einem ruhigen Kreis am Bildschirm."),
+        ],
+    },
+    {
+        "pfad": "selbstfuersorge-app",
+        "kurz": "Selbstfürsorge-App ohne Werbung",
+        "titel": "Selbstfürsorge-App ohne Werbung und ohne Konto | Walda",
+        "beschreibung": "Walda ist eine Selbstfürsorge-App auf Deutsch aus Österreich: kleine Ziele, Stimmungstagebuch, Atemübungen. Ohne Werbung, ohne Konto, ohne Druck. Kostenlos.",
+        "h1": "Eine Selbstfürsorge-App ohne Werbung und ohne Konto",
+        "einstieg": "Walda ist eine Selbstfürsorge-App auf Deutsch, entwickelt in Österreich. Sie hilft dir, dir jeden Tag etwas Gutes zu tun: mit kleinen Zielen, einem Stimmungstagebuch und ruhigen Übungen. Walda ist kostenlos, zeigt keine Werbung und braucht kein Konto.",
+        "bild": ("app-heute.webp", "Walda am Handy: Startseite mit Guten Morgen, Walda auf einer Wiese und drei kleinen Zielen für heute", "pfirsich"),
+        "abschnitte": [
+            ("Kleine Schritte statt großer Vorsätze",
+             ["Selbstfürsorge muss nicht aufwendig sein. In Walda suchst du dir aus 150 Vorschlägen aus, was dir guttut, oder schreibst eigene Ziele. Ein paar Beispiele:",
+              "<ul><li>Ein Glas Wasser trinken</li><li>5 Minuten rausgehen</li><li>Jemandem kurz schreiben</li><li>Eine Pause ohne schlechtes Gewissen</li><li>Drei Dinge aufschreiben, die heute okay waren</li><li>Handy weg um 22:30</li></ul>"]),
+            ("Was Walda anders macht",
+             ["<strong>Keine Werbung, kein Konto.</strong> Deine Daten bleiben auf deinem Handy.",
+              "<strong>Kein Druck.</strong> Keine Serien, die abreißen. Wer ein paar Tage aussetzt, wird freundlich begrüßt.",
+              "<strong>Ein Igel, der sich mitfreut.</strong> Für geschaffte Ziele bekommt Walda Sternchen für Mütze, Schal und Höhle.",
+              "<strong>Barrierefrei.</strong> Große Schrift, gute Kontraste, Bildschirmleser und ein dunkler Modus für den Abend."]),
+            ("Für wen ist Walda?",
+             ["Für Erwachsene, die sich im Alltag etwas Gutes tun möchten, an guten und an schweren Tagen. Walda ist kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe."]),
+        ],
+        "fragen": [
+            ("Was kostet Walda?", "Walda ist kostenlos. Walda Plus kostet 5,99 € im Monat oder 39,99 € im Jahr, in der Schweiz 5,90 CHF oder 39,00 CHF. Das Jahresabo kannst du 7 Tage kostenlos ausprobieren."),
+            ("Gibt es Walda für Android und iPhone?", "Ja, ab 1. Januar 2027 bei Google Play und im App Store, in Deutschland, Österreich und der Schweiz."),
+            ("Wer steckt hinter Walda?", "Walda kommt von Lupen-Apps, einer kleinen App-Schmiede aus Österreich. Entwickelt hat sie Caroline Tomanik."),
+        ],
+    },
+    {
+        "pfad": "vorlagen",
+        "kurz": "Gratis-Vorlagen zum Ausdrucken",
+        "titel": "Selbstfürsorge-Vorlagen gratis zum Ausdrucken | Walda",
+        "beschreibung": "Kostenlose Vorlagen zum Ausdrucken: Mutglas zum Ausmalen, 30 kleine Schritte für dich als Kalender, Winter-Checkliste und Handy-Hintergründe mit Walda.",
+        "h1": "Gratis-Vorlagen zum Ausdrucken",
+        "einstieg": "Hier findest du kostenlose Vorlagen mit Walda zum Ausdrucken und für dein Handy. Alle sind für den privaten Gebrauch frei, ohne Anmeldung und ohne E-Mail-Adresse.",
+        "bild": None,
+        "vorlagen": True,
+        "abschnitte": [],
+        "fragen": [
+            ("Darf ich die Vorlagen weitergeben?", "Ja, für den privaten Gebrauch gern, zum Beispiel an Freundinnen oder in der Familie. Bitte verkauf sie nicht weiter."),
+            ("Brauche ich die App dafür?", "Nein. Die Vorlagen funktionieren ohne App. In Walda gibt es Mutglas und kleine Ziele auch zum Antippen."),
+        ],
+    },
+]
+
+# Vorlagen auf der Seite /vorlagen/ (Dateien liegen in walda/vorlagen/).
+VORLAGEN = [
+    ("walda-mutglas-vorlage.pdf", "mutglas-vorschau.webp", "Mutglas zum Ausmalen",
+     "Ein Glas mit 40 Murmeln. Für jeden mutigen Moment malst du eine aus. A4, PDF.",
+     "Vorschau der Mutglas-Vorlage: ein großes Glas mit leeren Kreisen und Walda daneben"),
+    ("walda-30-kleine-schritte.pdf", "schritte-vorschau.webp", "30 kleine Schritte für dich",
+     "Ein Kalender mit 30 kleinen Zielen zum Abhaken, ohne festes Datum. A4, PDF.",
+     "Vorschau des Kalenders 30 kleine Schritte für dich mit 30 Kästchen"),
+    ("walda-winter-checkliste.pdf", "winter-vorschau.webp", "Winter-Checkliste: gut durch dunkle Tage",
+     "Kleine Dinge für kurze Tage, zum Aufhängen am Kühlschrank. A4, PDF.",
+     "Vorschau der Winter-Checkliste mit Walda in Mütze"),
+]
+HINTERGRUENDE = [
+    ("walda-hintergrund-pastell.png", "hintergrund-pastell-vorschau.webp", "Pastell", "Handy-Hintergrund Pastell: Walda auf zartem Grün mit dem Satz Pausen sind okay"),
+    ("walda-hintergrund-winter.png", "hintergrund-winter-vorschau.webp", "Winter", "Handy-Hintergrund Winter: Walda mit Mütze auf dunklem Blau mit dem Satz Kleine Schritte zählen"),
+    ("walda-hintergrund-fjord.png", "hintergrund-fjord-vorschau.webp", "Fjord", "Handy-Hintergrund Fjord: Walda auf Blaugrau mit dem Satz Du darfst langsam sein"),
+]
+
+
+def e(t):
+    return html.escape(t, quote=True)
+
+
+def kopf(s):
+    ld = [
+        {"@context": "https://schema.org", "@type": "WebPage", "name": s["titel"], "description": s["beschreibung"],
+         "url": BASIS + s["pfad"] + "/", "inLanguage": "de",
+         "about": {"@type": "MobileApplication", "name": "Walda", "url": BASIS, "operatingSystem": "Android, iOS",
+                   "applicationCategory": "HealthApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}},
+         "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+             {"@type": "ListItem", "position": 1, "name": "Walda", "item": BASIS},
+             {"@type": "ListItem", "position": 2, "name": s["kurz"], "item": BASIS + s["pfad"] + "/"}]}},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": f, "acceptedAnswer": {"@type": "Answer", "text": a}} for f, a in s["fragen"]]},
+    ]
+    ld_txt = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
+    return f"""<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFAF8">
+<title>{e(s["titel"])}</title>
+<meta name="description" content="{e(s["beschreibung"])}">
+<link rel="canonical" href="{BASIS}{s["pfad"]}/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Walda">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="{e(s["h1"])}">
+<meta property="og:description" content="{e(s["beschreibung"])}">
+<meta property="og:url" content="{BASIS}{s["pfad"]}/">
+<meta property="og:image" content="{BASIS}bilder/teilen.png">
+<meta name="twitter:card" content="summary_large_image">
+{ld_txt}<link rel="icon" href="../bilder/symbol-192.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="../bilder/apple-touch-icon.png?v=2">
+<link rel="preload" href="../schrift/nunito-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../walda.css?v=9">
+</head><body>
+<!--email_off-->
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf"><div class="huelle">
+<a class="marke" href="../"><img src="../bilder/symbol-192.png?v=2" alt="" width="44" height="44">Walda</a>
+<nav aria-label="Hauptmenü"><ul><li><a href="../">Zur Startseite</a></li><li><a href="../vorlagen/">Gratis-Vorlagen</a></li><li><a class="sozial-kopf" href="https://www.instagram.com/walda.app/" aria-label="Walda auf Instagram">{SVG_IG}</a></li><li><a class="sozial-kopf" href="https://www.tiktok.com/@walda.app" aria-label="Walda auf TikTok">{SVG_TT}</a></li><li><a class="sozial-kopf" href="https://www.youtube.com/@walda_app" aria-label="Walda auf YouTube">{SVG_YT}</a></li></ul></nav>
+</div></header>
+"""
+
+
+def fuss():
+    return """<footer class="fuss"><div class="huelle">
+<p>Walda ist eine App von <a href="https://lupenapps.com/">Lupen-Apps</a> aus Österreich.<br>Fragen? <a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
+<ul>
+<li><a href="https://www.instagram.com/walda.app/">Instagram</a></li>
+<li><a href="https://www.tiktok.com/@walda.app">TikTok</a></li><li><a href="https://www.youtube.com/@walda_app">YouTube</a></li>
+<li><a href="../presse/">Presse</a></li>
+<li><a href="https://lupenapps.com/walda/datenschutz.html">Datenschutz</a></li>
+<li><a href="https://lupenapps.com/impressum.html">Impressum</a></li>
+<li><a href="https://lupenapps.com/barrierefreiheit.html">Barrierefreiheit</a></li>
+</ul>
+</div></footer>
+<!--/email_off-->
+</body></html>
+"""
+
+
+def themen_liste(ohne=None, praefix="../"):
+    eintraege = "".join(
+        f'<li><a href="{praefix}{s["pfad"]}/">{e(s["kurz"])}</a></li>' for s in SEITEN if s["pfad"] != ohne)
+    return f'<ul class="themen">{eintraege}</ul>'
+
+
+def absatz(t):
+    return t if t.startswith(("<ul", "<ol")) else f"<p>{t}</p>"
+
+
+def vorlagen_html():
+    karten = "".join(
+        f'<li><a href="{datei}" download><img src="{bild}" alt="{e(alt)}" width="420" height="594" loading="lazy">'
+        f'<strong>{e(name)}</strong></a><span class="leise">{e(text)}</span></li>'
+        for datei, bild, name, text, alt in VORLAGEN)
+    hg = "".join(
+        f'<li><a href="{datei}" download><img src="{bild}" alt="{e(alt)}" width="300" height="650" loading="lazy">'
+        f'<strong>{e(name)}</strong></a></li>' for datei, bild, name, alt in HINTERGRUENDE)
+    return (f'<h2>Zum Ausdrucken</h2><ul class="vorlagen">{karten}</ul>'
+            f'<h2>Handy-Hintergründe</h2><p class="leise">Für den Sperrbildschirm, passend für iPhone und Android. '
+            f'Antippen, Bild lange gedrückt halten und sichern, dann in den Einstellungen als Hintergrund wählen.</p>'
+            f'<ul class="vorlagen hintergruende">{hg}</ul>')
+
+
+def seite(s):
+    teile = [kopf(s), '<main id="inhalt">\n<div class="huelle ratgeber">\n<article>\n']
+    teile.append(f'<p class="pfad"><a href="../">Walda</a> › {e(s["kurz"])}</p>\n')
+    teile.append(f'<h1>{e(s["h1"])}</h1>\n<p class="einstieg">{e(s["einstieg"])}</p>\n')
+    if s.get("bild"):
+        datei, alt, farbe = s["bild"]
+        teile.append(f'<div class="buehne {farbe} ratgeber-bild"><img src="../bilder/{datei}" alt="{e(alt)}" width="480" height="860" loading="eager"></div>\n')
+    if s.get("vorlagen"):
+        teile.append(vorlagen_html())
+    for ueber, absaetze in s["abschnitte"]:
+        teile.append(f'<h2>{e(ueber)}</h2>\n' + "\n".join(absatz(a) for a in absaetze) + "\n")
+    teile.append('<h2>Häufige Fragen</h2>\n<div class="fragen">\n')
+    for f, a in s["fragen"]:
+        teile.append(f'<details><summary>{e(f)}</summary><p>{e(a)}</p></details>\n')
+    teile.append('</div>\n')
+    teile.append(f'<div class="ratgeber-schluss gruen-zart"><h2>Walda ausprobieren</h2><p>Kostenlos, ohne Werbung, ohne Konto. Ab 1. Januar 2027 bei Google Play und im App Store.</p>{STORE_KNOEPFE}</div>\n')
+    teile.append(f'<nav class="mehr-themen" aria-label="Mehr zu Walda"><h2>Mehr zu Walda</h2>{themen_liste(s["pfad"])}</nav>\n')
+    teile.append('</article>\n</div>\n</main>\n')
+    teile.append(fuss())
+    return "".join(teile)
+
+
+def sitemap():
+    heute = datetime.date.today().isoformat()
+    urls = [BASIS, BASIS + "presse/"] + [BASIS + s["pfad"] + "/" for s in SEITEN]
+    zeilen = "".join(f"<url><loc>{u}</loc><lastmod>{heute}</lastmod></url>\n" for u in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + zeilen + "</urlset>\n")
+
+
+if __name__ == "__main__":
+    for s in SEITEN:
+        ordner = WURZEL / s["pfad"]
+        ordner.mkdir(exist_ok=True)
+        (ordner / "index.html").write_text(seite(s), encoding="utf-8")
+        print("geschrieben:", ordner / "index.html")
+    (WURZEL / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
+    print("Startseiten-Liste:", themen_liste(praefix=""))

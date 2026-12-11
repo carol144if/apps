@@ -36,3 +36,8 @@ Links ≥ 48 px hoch, keine Animationen, kein seitliches Scrollen bis 400 % Zoom
 - Search Console: Property `https://lupenapps.com/`, Sitemap `sitemap.xml` einreichen. Nach jeder größeren Änderung
   dort „URL prüfen“ › „Indexierung beantragen“ für Startseite und App-Seiten.
 - Am Store-Start (1.1.2027): Store-Links eintragen, dann landen sie automatisch auch als `sameAs` in den strukturierten Daten.
+
+## Walda-Ratgeberseiten und Gratis-Vorlagen
+- `_werkzeug/walda_ratgeber.py` erzeugt `walda/stimmungstagebuch/`, `mutglas/`, `atemuebung/`, `selbstfuersorge-app/`, `vorlagen/` und `walda/sitemap.xml`. Texte dort ändern, dann `python3 _werkzeug/walda_ratgeber.py`.
+- Vorlagen (PDF, Handy-Hintergründe) entstehen aus `_werkzeug/walda-vorlagen/*.html` mit `render.js` (Playwright). Dafür die Walda-SVGs aus `walda/bilder/` und die Schriften aus `walda/schrift/` in denselben Ordner kopieren.
+- Keine Heilversprechen in den Texten (Walda ist kein Medizinprodukt).
