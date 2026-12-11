@@ -253,7 +253,7 @@ def vorlagen_html():
         f'<strong>{e(name)}</strong></a></li>' for datei, bild, name, alt in HINTERGRUENDE)
     return (f'<h2>Zum Ausdrucken</h2><ul class="vorlagen">{karten}</ul>'
             f'<h2>Handy-Hintergründe</h2><p class="leise">Für den Sperrbildschirm, passend für iPhone und Android. '
-            f'Mehr Vorlagen auf <a href="https://www.pinterest.com/walda_app/">Pinterest</a>. Antippen, Bild lange gedrückt halten und sichern, dann in den Einstellungen als Hintergrund wählen.</p>'
+            f'Neue Vorlagen findest du auch auf <a href="https://www.pinterest.com/walda_app/">Pinterest</a>. Antippen, Bild lange gedrückt halten und sichern, dann in den Einstellungen als Hintergrund wählen.</p>'
             f'<ul class="vorlagen hintergruende">{hg}</ul>')
 
 
