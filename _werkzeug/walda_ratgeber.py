@@ -23,9 +23,11 @@ SVG_YT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 SVG_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5v17l14-8.5z"/></svg>'
 SVG_IPHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>'
 
+# Beide Knöpfe immer da. functions/_middleware.js setzt je nach Handy data-geraet="ios|android"
+# am <body>, dann rückt per CSS der passende Knopf nach vorn (Seite hat kein JavaScript).
 STORE_KNOEPFE = (
-    f'<div class="store-knoepfe"><a class="knopf" href="{PLAY}">{SVG_PLAY}Bei Google Play vorregistrieren</a>'
-    f'<a class="knopf" href="{APPSTORE}">{SVG_IPHONE}Im App Store vorbestellen</a></div>'
+    f'<div class="store-knoepfe"><a class="knopf knopf-ios" href="{APPSTORE}">{SVG_IPHONE}Fürs iPhone vorbestellen</a>'
+    f'<a class="knopf knopf-android" href="{PLAY}">{SVG_PLAY}Für Android vorbestellen</a></div>'
 )
 
 # Reihenfolge = Reihenfolge der Links auf der Startseite und unter jeder Seite.
@@ -205,7 +207,7 @@ def kopf(s):
 {ld_txt}<link rel="icon" href="../bilder/symbol-192.png?v=2" type="image/png">
 <link rel="apple-touch-icon" href="../bilder/apple-touch-icon.png?v=2">
 <link rel="preload" href="../schrift/nunito-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../walda.css?v=9">
+<link rel="stylesheet" href="../walda.css?v=10">
 </head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -261,6 +263,7 @@ def seite(s):
     teile = [kopf(s), '<main id="inhalt">\n<div class="huelle ratgeber">\n<article>\n']
     teile.append(f'<p class="pfad"><a href="../">Walda</a> › {e(s["kurz"])}</p>\n')
     teile.append(f'<h1>{e(s["h1"])}</h1>\n<p class="einstieg">{e(s["einstieg"])}</p>\n')
+    teile.append(f'<div class="vorbestellen-kurz"><p><strong>Jetzt vorbestellen.</strong> Walda kommt am 1. Januar 2027, kostenlos und ohne Werbung.</p>{STORE_KNOEPFE}</div>\n')
     if s.get("bild"):
         datei, alt, farbe = s["bild"]
         teile.append(f'<div class="buehne {farbe} ratgeber-bild"><img src="../bilder/{datei}" alt="{e(alt)}" width="480" height="860" loading="eager"></div>\n')
@@ -272,7 +275,7 @@ def seite(s):
     for f, a in s["fragen"]:
         teile.append(f'<details><summary>{e(f)}</summary><p>{e(a)}</p></details>\n')
     teile.append('</div>\n')
-    teile.append(f'<div class="ratgeber-schluss gruen-zart"><h2>Walda ausprobieren</h2><p>Kostenlos, ohne Werbung, ohne Konto. Ab 1. Januar 2027 bei Google Play und im App Store.</p>{STORE_KNOEPFE}</div>\n')
+    teile.append(f'<div class="ratgeber-schluss gruen-zart"><h2>Jetzt vorbestellen</h2><p>Kostenlos, ohne Werbung, ohne Konto. Am 1. Januar 2027 ist Walda auf deinem Handy.</p>{STORE_KNOEPFE}</div>\n')
     teile.append(f'<nav class="mehr-themen" aria-label="Mehr zu Walda"><h2>Mehr zu Walda</h2>{themen_liste(s["pfad"])}</nav>\n')
     teile.append('</article>\n</div>\n</main>\n')
     teile.append(fuss())

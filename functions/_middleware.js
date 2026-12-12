@@ -24,5 +24,20 @@ export async function onRequest({ request, next, env }) {
     neu.headers.set('Location', ziel.slice('/walda'.length));
     return neu;
   }
-  return res;
+  return geraetMarkieren(request, res);
+}
+
+// Store-Knöpfe: Auf iPhone/iPad rückt „Fürs iPhone vorbestellen“ nach vorn, auf Android „Für Android“.
+// Die Seite hat kein JavaScript (CSP), deshalb setzt das hier <body data-geraet="ios|android">.
+function geraetMarkieren(request, res) {
+  const typ = res.headers.get('Content-Type') || '';
+  if (!typ.includes('text/html')) return res;
+  const ua = request.headers.get('User-Agent') || '';
+  const geraet = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : '';
+  const neu = new Response(res.body, res);
+  neu.headers.append('Vary', 'User-Agent');
+  if (!geraet) return neu;
+  return new HTMLRewriter()
+    .on('body', { element(el) { el.setAttribute('data-geraet', geraet); } })
+    .transform(neu);
 }
