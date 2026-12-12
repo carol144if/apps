@@ -104,7 +104,7 @@ WEITERE = [
     dict(name="Gärtnermond", sichtbar=True, symbol="bilder/weitere/gaertnermond.png",
          text="Garten- und Mondkalender: Jeden Tag sehen, was im Garten oder auf dem Balkon zu tun ist, "
               "mit Frostwarnung, Mond- und Bauernkalender. Für Deutschland, Österreich und die Schweiz.",
-         link=None, link_text="Mehr über Gärtnermond"),
+         link="gaertnermond/", link_text="Mehr über Gärtnermond"),
 ]
 
 
@@ -954,7 +954,8 @@ def datenschutz_en():
 # Impressum, Barrierefreiheit, 404, app-ads.txt
 # ---------------------------------------------------------------------------
 def rechtliches():
-    namen = ", ".join(a["name"] for a in SICHTBAR[:-1]) + " und " + SICHTBAR[-1]["name"]
+    alle = [a["name"] for a in SICHTBAR] + [w["name"] for w in WEITERE if w["sichtbar"]]
+    namen = ", ".join(alle[:-1]) + " und " + alle[-1]
     def lnk(a, hoch, sprache):
         attr = f' lang="{a["sprache"]}"' if a["sprache"] != sprache else ""
         return f'<a href="{hoch}{a["ordner"]}/{a["hilfe"]}"{attr}>{a["name"]}</a>'
