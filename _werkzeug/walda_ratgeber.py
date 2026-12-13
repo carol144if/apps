@@ -36,7 +36,7 @@ SEITEN = [
         "pfad": "stimmungstagebuch",
         "kurz": "Stimmungstagebuch ohne Druck",
         "titel": "Stimmungstagebuch-App ohne Druck | Walda",
-        "beschreibung": "Ein Stimmungstagebuch, das mit einem Tipp erledigt ist: Walda zeigt dir in Farben, was dir guttut. Ohne Konto, ohne Werbung, ohne Serien, die abreißen.",
+        "beschreibung": "Ein Stimmungstagebuch für dein Wohlbefinden, das mit einem Tipp erledigt ist: Walda zeigt dir in Farben, was dir guttut. Ohne Konto, ohne Werbung, ohne Serien, die abreißen.",
         "h1": "Ein Stimmungstagebuch, das keinen Druck macht",
         "einstieg": "Ein Stimmungstagebuch hilft dir zu sehen, wie es dir über Wochen geht und was dir guttut. Bei Walda dauert ein Eintrag ein paar Sekunden: ein Tipp auf die Stimmung, auf Wunsch ein, zwei Dinge, die dazu beigetragen haben. Fertig.",
         "bild": ("app-stimmung.webp", "Walda am Handy: Stimmung eintragen mit einem Regler von sehr schwer bis richtig gut, darunter Schlaf, Draußen, Freunde", "gruen"),
@@ -112,10 +112,10 @@ SEITEN = [
     {
         "pfad": "selbstfuersorge-app",
         "kurz": "Selbstfürsorge-App ohne Werbung",
-        "titel": "Selbstfürsorge-App ohne Werbung und ohne Konto | Walda",
-        "beschreibung": "Walda ist eine Selbstfürsorge-App auf Deutsch aus Österreich: kleine Ziele, Stimmungstagebuch, Atemübungen. Ohne Werbung, ohne Konto, ohne Druck. Kostenlos.",
-        "h1": "Eine Selbstfürsorge-App ohne Werbung und ohne Konto",
-        "einstieg": "Walda ist eine Selbstfürsorge-App auf Deutsch, entwickelt in Österreich. Sie hilft dir, dir jeden Tag etwas Gutes zu tun: mit kleinen Zielen, einem Stimmungstagebuch und ruhigen Übungen. Walda ist kostenlos, zeigt keine Werbung und braucht kein Konto.",
+        "titel": "Selbstfürsorge-App für deine mentale Gesundheit, ohne Werbung | Walda",
+        "beschreibung": "Walda ist eine Selbstfürsorge-App auf Deutsch aus Österreich, für dein Wohlbefinden und deine mentale Gesundheit: kleine Ziele, Stimmungstagebuch, Atemübungen. Ohne Werbung, ohne Konto, ohne Druck.",
+        "h1": "Selbstfürsorge-App für deine mentale Gesundheit",
+        "einstieg": "Walda ist eine Selbstfürsorge-App auf Deutsch, entwickelt in Österreich. Sie hilft dir, dir jeden Tag etwas Gutes zu tun, für dein Wohlbefinden und deine mentale Gesundheit: mit kleinen Zielen, einem Stimmungstagebuch und ruhigen Übungen. Walda ist kostenlos, zeigt keine Werbung und braucht kein Konto.",
         "bild": ("app-heute.webp", "Walda am Handy: Startseite mit Guten Morgen, Walda auf einer Wiese und drei kleinen Zielen für heute", "pfirsich"),
         "abschnitte": [
             ("Kleine Schritte statt großer Vorsätze",
@@ -131,6 +131,7 @@ SEITEN = [
         ],
         "fragen": [
             ("Was kostet Walda?", "Walda ist kostenlos. Walda Plus kostet 5,99 € im Monat oder 39,99 € im Jahr, in der Schweiz 5,90 CHF oder 39,00 CHF. Das Jahresabo kannst du 7 Tage kostenlos ausprobieren."),
+            ("Ist Walda eine App für mentale Gesundheit?", "Walda unterstützt dein Wohlbefinden und deine Selbstfürsorge im Alltag. Sie ist aber kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe. Wenn es dir sehr schlecht geht: in Deutschland 0800 111 0 111, in Österreich 142, in der Schweiz 143, rund um die Uhr."),
             ("Gibt es Walda für Android und iPhone?", "Ja, ab 1. Januar 2027 bei Google Play und im App Store, in Deutschland, Österreich und der Schweiz."),
             ("Wer steckt hinter Walda?", "Walda kommt von Lupen-Apps, einer kleinen App-Schmiede aus Österreich. Entwickelt hat sie Caroline Tomanik."),
         ],
