@@ -301,6 +301,7 @@ def kopf(s):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FBFAF8">
+<meta name="apple-itunes-app" content="app-id=6844600222">
 <title>{e(s["titel"])}</title>
 <meta name="description" content="{e(s["beschreibung"])}">
 <link rel="canonical" href="{BASIS}{s["pfad"]}/">
