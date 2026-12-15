@@ -23,6 +23,15 @@ SVG_YT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 SVG_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5v17l14-8.5z"/></svg>'
 SVG_IPHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>'
 
+# Wer schreibt, seit wann, Stand: Google und KI-Suchen werten Autorin und Aktualität aus (sichtbar + schema.org).
+ERSCHIENEN = "2026-12-11"
+STAND = datetime.date.today()
+MONATE = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+AUTORIN = {"@type": "Person", "name": "Caroline Tomanik", "jobTitle": "App-Entwicklerin",
+           "url": BASIS + "presse/", "address": {"@type": "PostalAddress", "addressCountry": "AT"}}
+VERLAG = {"@type": "Organization", "@id": "https://lupenapps.com/#organisation", "name": "Lupen-Apps",
+          "legalName": "Immografik e.U.", "url": "https://lupenapps.com/"}
+
 # Beide Knöpfe immer da. functions/_middleware.js setzt je nach Handy data-geraet="ios|android"
 # am <body>, dann rückt per CSS der passende Knopf nach vorn (Seite hat kein JavaScript).
 STORE_KNOEPFE = (
@@ -137,6 +146,102 @@ SEITEN = [
         ],
     },
     {
+        "pfad": "dankbarkeitstagebuch",
+        "kurz": "Dankbarkeitstagebuch: so geht’s",
+        "titel": "Dankbarkeitstagebuch: so geht’s, mit Fragen | Walda",
+        "beschreibung": "Ein Dankbarkeitstagebuch braucht nur einen Satz am Abend. So fängst du an, mit 20 Fragen für jeden Abend und einer App, die dich freundlich daran erinnert.",
+        "h1": "Dankbarkeitstagebuch: so fängst du an",
+        "einstieg": "In einem Dankbarkeitstagebuch schreibst du jeden Abend kurz auf, was heute schön war oder wofür du dankbar bist. Ein Satz reicht. Mit der Zeit fällt dir leichter auf, was im Alltag gut läuft, auch an Tagen, die schwer waren.",
+        "bild": ("app-abendfrage.webp", "Walda am Handy: abends eine Frage nur für dich, zum Beispiel Was war heute schön, mit einem kurzen Satz als Antwort", "gelb"),
+        "abschnitte": [
+            ("So fängst du an",
+             ["<strong>Klein anfangen.</strong> Ein Satz am Abend ist genug. Drei Dinge sind schön, aber kein Muss.",
+              "<strong>Konkret werden.</strong> Statt „meine Familie“ lieber „dass mich meine Schwester heute angerufen hat“. Konkrete Dinge bleiben besser hängen.",
+              "<strong>Fester Moment.</strong> Am besten immer zur gleichen Zeit, zum Beispiel nach dem Zähneputzen.",
+              "<strong>Lücken sind erlaubt.</strong> Wenn du ein paar Abende auslässt, machst du einfach weiter. Es geht nicht um eine lückenlose Liste."]),
+            ("20 Fragen für deine Abende",
+             ["Wenn dir nichts einfällt, hilft eine Frage:",
+              "<ul><li>Was war heute schön?</li><li>Worüber habe ich heute gelächelt?</li><li>Wer hat mir heute gutgetan?</li><li>Was hat heute besser geklappt als gedacht?</li><li>Welches Essen hat mir heute geschmeckt?</li><li>Was habe ich heute zum ersten Mal gemacht?</li><li>Wofür bin ich meinem Körper heute dankbar?</li><li>Welcher Ort hat mir heute gefallen?</li><li>Was habe ich heute für mich getan?</li><li>Welche kleine Sache hat mir Ruhe gegeben?</li><li>Wem könnte ich morgen danke sagen?</li><li>Was habe ich heute gelernt?</li><li>Was war heute leichter als gestern?</li><li>Welches Geräusch oder welcher Geruch war heute schön?</li><li>Worauf freue ich mich morgen?</li><li>Was hat mich heute überrascht?</li><li>Wann habe ich mich heute sicher gefühlt?</li><li>Welche Nachricht hat mich gefreut?</li><li>Was habe ich heute geschafft, auch wenn es klein war?</li><li>Was möchte ich von heute behalten?</li></ul>"]),
+            ("Das Dankbarkeitstagebuch in Walda",
+             ["Walda stellt dir jeden Abend eine neue Frage, die beim Nachdenken hilft, zum Beispiel: Was war heute schön? Du schreibst einen Satz oder lässt es bleiben, ganz wie du magst. Deine Antworten bleiben auf deinem Handy, ohne Konto und ohne Cloud.",
+              'Lieber auf Papier? Dann passt die <a href="../vorlagen/">Vorlage „30 kleine Schritte“ zum Ausdrucken</a> gut daneben.']),
+        ],
+        "fragen": [
+            ("Wie viele Dinge soll ich am Tag aufschreiben?", "Eins reicht. Wer mag, schreibt drei. Wichtiger als die Menge ist, dass du gern dabeibleibst."),
+            ("Morgens oder abends?", "Die meisten schreiben abends, weil man dann auf den Tag zurückschaut. Morgens geht genauso. Hauptsache, es passt in deinen Alltag."),
+            ("Ist die Abendfrage in Walda kostenlos?", "Ja. Die Abendfrage, das Stimmungstagebuch und kleine Ziele sind in Walda kostenlos und ohne Werbung."),
+        ],
+    },
+    {
+        "pfad": "winterblues",
+        "kurz": "Winterblues: kleine Dinge für dunkle Tage",
+        "titel": "Winterblues: 10 kleine Dinge für dunkle Tage | Walda",
+        "beschreibung": "Wenn die Tage kurz sind, wird vielen schwer ums Herz. 10 kleine Dinge, die an dunklen Tagen guttun, und wann du dir besser Hilfe holst.",
+        "h1": "Winterblues: 10 kleine Dinge für dunkle Tage",
+        "einstieg": "Im Winter fühlen sich viele Menschen müder, antriebsloser und gedrückter als sonst. Das nennt man oft Winterblues. Kleine Dinge im Alltag können helfen, dass die dunklen Wochen sich etwas leichter anfühlen.",
+        "bild": ("app-heute.webp", "Walda am Handy: Startseite mit Guten Morgen, Walda auf einer Wiese und drei kleinen Zielen für heute", "blau"),
+        "abschnitte": [
+            ("10 kleine Dinge, die guttun können",
+             ["<ol><li><strong>Raus ans Tageslicht,</strong> am besten am Vormittag, auch wenn es nur zehn Minuten sind.</li><li><strong>Ein fester Rhythmus:</strong> ungefähr gleiche Zeiten zum Aufstehen und Schlafengehen.</li><li><strong>Bewegung, die Spaß macht:</strong> ein Spaziergang, Tanzen in der Küche, ein paar Dehnübungen.</li><li><strong>Jemandem schreiben,</strong> den du länger nicht gesehen hast.</li><li><strong>Ein warmes Getränk bewusst trinken,</strong> ohne Handy daneben.</li><li><strong>Licht ins Zuhause holen:</strong> Kerzen, Lichterketten, helle Lampen am Morgen.</li><li><strong>Etwas zum Freuen planen,</strong> auch Kleines: ein Treffen, ein Film, ein Ausflug im Frühling.</li><li><strong>Ein Glas Wasser trinken.</strong> Klingt banal, wird im Winter aber oft vergessen.</li><li><strong>Einmal tief durchatmen:</strong> 4 Sekunden ein, 6 Sekunden aus.</li><li><strong>Freundlich mit dir sein.</strong> An dunklen Tagen darf weniger gehen.</li></ol>"]),
+            ("Kleine Schritte statt großer Vorsätze",
+             ["Gerade wenn die Energie fehlt, helfen große Pläne wenig. Besser ist ein einziger kleiner Schritt am Tag, der sich gut anfühlt. In Walda suchst du dir aus 150 Vorschlägen aus, was heute passt, oder schreibst eigene Ziele. Und wenn du einen Tag aussetzt, passiert nichts Schlimmes."]),
+            ("Wann du dir Hilfe holen solltest",
+             ["Wenn die Niedergeschlagenheit über Wochen anhält, du dich kaum noch freuen kannst oder der Alltag schwer zu schaffen ist, sprich mit deiner Hausärztin oder deinem Hausarzt. Das kann mehr sein als ein Winterblues, und dafür gibt es gute Hilfe.",
+              'Wenn es dir gerade sehr schlecht geht, findest du auf der <a href="../#hilfe">Startseite Nummern</a>, unter denen du rund um die Uhr jemanden erreichst. Walda ist kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe.']),
+        ],
+        "fragen": [
+            ("Was ist der Unterschied zwischen Winterblues und Winterdepression?", "Winterblues ist ein leichtes, vorübergehendes Stimmungstief in der dunklen Jahreszeit. Eine Winterdepression ist eine Erkrankung, die ärztlich behandelt werden sollte. Wenn du unsicher bist, frag deine Hausärztin oder deinen Hausarzt."),
+            ("Hilft Walda gegen Winterblues?", "Walda ist eine App für Wohlbefinden und Selbstfürsorge und kann dich im Alltag mit kleinen Schritten, Stimmungstagebuch und Atemübungen begleiten. Sie ersetzt keine ärztliche oder therapeutische Hilfe."),
+            ("Was kostet Walda?", "Walda ist kostenlos nutzbar, ohne Abo-Zwang und ohne Werbung. Walda Plus mit zusätzlichen Inhalten ist freiwillig."),
+        ],
+    },
+    {
+        "pfad": "selbstfuersorge-ideen",
+        "kurz": "Selbstfürsorge im Alltag: 30 Ideen",
+        "titel": "Selbstfürsorge im Alltag: 30 kleine Ideen | Walda",
+        "beschreibung": "Selbstfürsorge muss nicht teuer oder aufwendig sein. 30 kleine Ideen für jeden Tag, sortiert nach Zeit: 1 Minute, 5 Minuten, 15 Minuten.",
+        "h1": "Selbstfürsorge im Alltag: 30 kleine Ideen",
+        "einstieg": "Selbstfürsorge heißt, dass du dich um dich selbst kümmerst, so wie du dich um einen guten Freund kümmern würdest. Dafür brauchst du kein Wellness-Wochenende. Oft reichen kleine Dinge, die in einen vollen Tag passen.",
+        "bild": ("app-pause.webp", "Walda am Handy: Pausen sind erlaubt, Walda freut sich, dass du wieder da bist", "pfirsich"),
+        "abschnitte": [
+            ("In 1 Minute",
+             ["<ul><li>Ein Glas Wasser trinken</li><li>Dreimal langsam ausatmen</li><li>Schultern hochziehen und fallen lassen</li><li>Aus dem Fenster schauen</li><li>Ein Lied hören, das du magst</li><li>Dir selbst etwas Nettes sagen</li><li>Kurz die Augen schließen</li><li>Hände waschen und eincremen</li><li>Fenster öffnen und frische Luft reinlassen</li><li>Aufschreiben, wie es dir gerade geht</li></ul>"]),
+            ("In 5 Minuten",
+             ["<ul><li>Jemandem eine liebe Nachricht schreiben</li><li>Einen Tee kochen und nur ihn trinken</li><li>Eine kleine Ecke aufräumen</li><li>Kurz vor die Tür gehen</li><li>Eine Atemübung machen</li><li>Drei Dinge notieren, die heute gut waren</li><li>Dich strecken und dehnen</li><li>Ein Foto anschauen, das dich freut</li><li>Das Handy für fünf Minuten weglegen</li><li>Etwas Obst essen</li></ul>"]),
+            ("In 15 Minuten",
+             ["<ul><li>Spazieren gehen</li><li>Ein paar Seiten lesen</li><li>Duschen mit Lieblingsduft</li><li>Jemanden anrufen</li><li>Etwas zeichnen oder malen</li><li>Ein warmes Fußbad</li><li>Den nächsten Tag kurz planen</li><li>Eine Pflanze versorgen</li><li>Tanzen, allein im Wohnzimmer</li><li>Früher ins Bett gehen</li></ul>"]),
+            ("Selbstfürsorge mit Walda",
+             ["Walda hat 150 solcher kleinen Ziele zum Aussuchen, dazu ein Stimmungstagebuch und jeden Abend eine Frage nur für dich. Du suchst dir aus, was heute passt. Für jedes geschaffte Ziel freut sich Walda mit dir. Und wenn du einen Tag aussetzt, ist das in Ordnung."]),
+        ],
+        "fragen": [
+            ("Ist Selbstfürsorge egoistisch?", "Nein. Wer gut für sich sorgt, hat meist auch mehr Kraft für andere. Selbstfürsorge heißt nicht, andere zu vernachlässigen."),
+            ("Wie oft sollte ich mir Zeit für mich nehmen?", "Am besten jeden Tag ein bisschen. Schon eine Minute zählt. Es geht nicht um Perfektion, sondern um kleine, regelmäßige Momente."),
+            ("Gibt es die Ideen auch als Liste zum Ausdrucken?", 'Ja, auf der Seite mit den Gratis-Vorlagen gibt es „30 kleine Schritte für dich“ als PDF zum Ausdrucken.'),
+        ],
+    },
+    {
+        "pfad": "gute-selbstfuersorge-app",
+        "kurz": "Woran du eine gute Selbstfürsorge-App erkennst",
+        "titel": "Selbstfürsorge-App finden: 7 Dinge, auf die du achten solltest | Walda",
+        "beschreibung": "Abo-Zwang, Konto, Datenschutz, Druck durch Serien: Woran du eine gute App für Selbstfürsorge und Stimmungstagebuch erkennst, mit einer Checkliste.",
+        "h1": "Woran du eine gute Selbstfürsorge-App erkennst",
+        "einstieg": "Es gibt viele Apps für Selbstfürsorge, Stimmungstagebuch und mentale Gesundheit. Sie unterscheiden sich stark: beim Preis, beim Datenschutz und darin, wie viel Druck sie machen. Diese sieben Punkte helfen dir bei der Wahl.",
+        "bild": ("app-verlauf.webp", "Walda am Handy: der Verlauf mit den Stimmungen eines Monats in Farben", "gruen"),
+        "abschnitte": [
+            ("7 Dinge, auf die du achten solltest",
+             ["<ol><li><strong>Kannst du sie ohne Abo nutzen?</strong> Manche Apps lassen dich erst nach einem Abschluss hinein. Gut ist, wenn das Wichtigste für jeden Tag gratis bleibt.</li><li><strong>Wie läuft die Probezeit?</strong> Achte darauf, ob nach der Gratiszeit automatisch ein Abo startet und wie leicht du kündigen kannst.</li><li><strong>Brauchst du ein Konto?</strong> Je weniger du angeben musst, desto besser für deine Privatsphäre.</li><li><strong>Wo liegen deine Einträge?</strong> Auf deinem Handy oder auf fremden Servern? Lies kurz die Datenschutzerklärung.</li><li><strong>Gibt es Werbung?</strong> Werbung in einer App für dein Wohlbefinden lenkt ab und sammelt oft Daten.</li><li><strong>Macht sie Druck?</strong> Serien, die abreißen, und rote Zahlen können Schuldgefühle machen. Eine gute App freut sich, wenn du wiederkommst.</li><li><strong>Verspricht sie Heilung?</strong> Seriöse Selbstfürsorge-Apps sagen klar, dass sie keine Therapie ersetzen, und zeigen dir, wo du Hilfe bekommst.</li></ol>"]),
+            ("Wie Walda diese Punkte erfüllt",
+             ["<ul><li>Kostenlos nutzbar, ohne Abo-Zwang. Walda Plus ist freiwillig.</li><li>Die 7 Gratistage gibt es nur, wenn du das Jahresabo selbst auswählst. Kündigst du in dieser Zeit, zahlst du nichts.</li><li>Kein Konto, keine E-Mail-Adresse.</li><li>Alle Einträge bleiben auf deinem Handy, keine Cloud.</li><li>Keine Werbung.</li><li>Keine Serien, keine Strafen. Walda freut sich, wenn du wieder da bist.</li><li>Kein Medizinprodukt, mit Hilfe-Nummern für Deutschland, Österreich und die Schweiz.</li></ul>"]),
+            ("Und noch etwas",
+             ["Walda ist von Anfang an auf Deutsch geschrieben und kommt von einer Entwicklerin aus Österreich. Sie ist einfach zu bedienen und barrierearm gestaltet."]),
+        ],
+        "fragen": [
+            ("Gibt es eine Selbstfürsorge-App auf Deutsch ohne Abo?", "Ja, zum Beispiel Walda. Stimmungstagebuch, kleine Ziele, Abendfragen und Atemübungen sind kostenlos und ohne Werbung, ohne Abo-Zwang."),
+            ("Ist eine Selbstfürsorge-App eine Therapie?", "Nein. Eine Selbstfürsorge-App kann dich im Alltag begleiten, ersetzt aber keine ärztliche oder therapeutische Hilfe."),
+            ("Welche Selbstfürsorge-App speichert keine Daten im Internet?", "Walda speichert alle Einträge nur auf deinem Handy. Du brauchst kein Konto, und es gibt keine Cloud."),
+        ],
+    },
+    {
         "pfad": "vorlagen",
         "kurz": "Gratis-Vorlagen zum Ausdrucken",
         "titel": "Selbstfürsorge-Vorlagen gratis zum Ausdrucken | Walda",
@@ -180,6 +285,8 @@ def kopf(s):
     ld = [
         {"@context": "https://schema.org", "@type": "WebPage", "name": s["titel"], "description": s["beschreibung"],
          "url": BASIS + s["pfad"] + "/", "inLanguage": "de",
+         "datePublished": s.get("erschienen", ERSCHIENEN), "dateModified": STAND.isoformat(),
+         "author": AUTORIN, "publisher": VERLAG,
          "about": {"@type": "MobileApplication", "name": "Walda", "url": BASIS, "operatingSystem": "Android, iOS",
                    "applicationCategory": "HealthApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}},
          "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
@@ -263,7 +370,10 @@ def vorlagen_html():
 def seite(s):
     teile = [kopf(s), '<main id="inhalt">\n<div class="huelle ratgeber">\n<article>\n']
     teile.append(f'<p class="pfad"><a href="../">Walda</a> › {e(s["kurz"])}</p>\n')
-    teile.append(f'<h1>{e(s["h1"])}</h1>\n<p class="einstieg">{e(s["einstieg"])}</p>\n')
+    teile.append(f'<h1>{e(s["h1"])}</h1>\n')
+    teile.append(f'<p class="leise autorin">Von <a href="../presse/">Caroline Tomanik</a>, Entwicklerin aus Österreich · '
+                 f'Stand: <time datetime="{STAND.isoformat()}">{MONATE[STAND.month - 1]} {STAND.year}</time></p>\n')
+    teile.append(f'<p class="einstieg">{e(s["einstieg"])}</p>\n')
     teile.append(f'<div class="vorbestellen-kurz"><p><strong>Jetzt vorbestellen.</strong> Walda kommt am 1. Januar 2027, kostenlos und ohne Werbung.</p>{STORE_KNOEPFE}</div>\n')
     if s.get("bild"):
         datei, alt, farbe = s["bild"]

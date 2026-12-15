@@ -1045,7 +1045,12 @@ def rechtliches():
     seiten = sorted(p.relative_to(WURZEL).as_posix() for p in WURZEL.rglob("*.html")
                     if p.name != "404.html" and not p.name.startswith("google")
                     and p.relative_to(WURZEL).parts[0] not in VERSTECKT
-                    and not p.relative_to(WURZEL).as_posix().startswith(("_", ".")))
+                    and not p.relative_to(WURZEL).as_posix().startswith(("_", "."))
+                    # Walda hat eigene Adresse + Sitemap (walda.lupenapps.com/sitemap.xml). Die Kopien unter
+                    # lupenapps.com/walda/ zeigen per canonical dorthin und gehören nicht in diese Sitemap.
+                    # Ausnahme: Datenschutz (diese Adresse steht in den Stores).
+                    and (p.relative_to(WURZEL).parts[0] != "walda"
+                         or p.relative_to(WURZEL).as_posix() == "walda/datenschutz.html"))
 
     def wichtig(s):
         if s in ("index.html", "en/index.html"):

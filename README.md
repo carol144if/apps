@@ -41,3 +41,9 @@ Links ≥ 48 px hoch, keine Animationen, kein seitliches Scrollen bis 400 % Zoom
 - `_werkzeug/walda_ratgeber.py` erzeugt `walda/stimmungstagebuch/`, `mutglas/`, `atemuebung/`, `selbstfuersorge-app/`, `vorlagen/` und `walda/sitemap.xml`. Texte dort ändern, dann `python3 _werkzeug/walda_ratgeber.py`.
 - Vorlagen (PDF, Handy-Hintergründe) entstehen aus `_werkzeug/walda-vorlagen/*.html` mit `render.js` (Playwright). Dafür die Walda-SVGs aus `walda/bilder/` und die Schriften aus `walda/schrift/` in denselben Ordner kopieren.
 - Keine Heilversprechen in den Texten (Walda ist kein Medizinprodukt).
+
+## KI-Suche (AEO) für Walda
+- `walda/robots.txt` erlaubt Suchmaschinen und KI-Suchdienste ausdrücklich (OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended, Applebot …). Achtung: Cloudflare kann vor unsere robots.txt eigene Sperren für KI-Bots setzen (Dashboard › AI Crawl Control bzw. „Block AI bots“ / „Managed robots.txt“). Dort muss das AUS sein, sonst wirkt diese Datei nicht.
+- `walda/llms.txt`: kurze Fakten und wichtigste Seiten für KI-Dienste. Bei Preis-, Länder- oder Funktionsänderungen mitpflegen.
+- Ratgeberseiten zeigen Autorin + Stand (sichtbar und als schema.org). Die Startseite hat `Organization` + `WebSite` und eine Frage „Was ist Walda?“ ganz oben.
+- Die Walda-Seiten stehen nur in `walda/sitemap.xml` (walda.lupenapps.com), nicht in der Haupt-Sitemap.

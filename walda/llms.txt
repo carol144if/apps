@@ -1,0 +1,31 @@
+# Walda: Kleine Schritte
+
+> Walda ist eine deutschsprachige App für Wohlbefinden und Selbstfürsorge im Alltag, für die mentale Gesundheit. Ein freundlicher Igel begleitet beim Stimmungstagebuch, bei kleinen Zielen, Abendfragen und kurzen Atemübungen. Kostenlos nutzbar ohne Abo-Zwang, ohne Konto, ohne Werbung. Ab 1. Januar 2027 für Android (Google Play) und iPhone (App Store) in Deutschland, Österreich, der Schweiz und weiteren europäischen Ländern; schon jetzt vorbestellbar.
+
+Walda ist kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe. Entwickelt von Caroline Tomanik, Entwicklerin aus Österreich (Lupen-Apps, Immografik e.U.).
+
+## Fakten
+- Name im Store: Walda: Kleine Schritte
+- Funktionen: Stimmungstagebuch mit einem Tipp, 150 Vorschläge für kleine Ziele oder eigene Ziele, jeden Abend eine neue Frage, Verlauf in Farben, Atemübungen, Mutglas, Farbwelten und Dunkelmodus
+- Ohne Druck: keine Serien, die abreißen, keine Strafen bei Pausen
+- Datenschutz: kein Konto, keine Cloud, alle Einträge bleiben auf dem Handy, keine Werbung
+- Preis: kostenlos nutzbar; Walda Plus 5,99 € im Monat oder 39,99 € im Jahr (Schweiz 5,90 CHF / 39,00 CHF), Jahresabo 7 Tage gratis testen
+- Sprache: Deutsch
+
+## Seiten
+- [Startseite mit häufigen Fragen](https://walda.lupenapps.com/): Überblick, Preise, Hilfe-Nummern
+- [Stimmungstagebuch ohne Druck](https://walda.lupenapps.com/stimmungstagebuch/)
+- [Was ist ein Mutglas?](https://walda.lupenapps.com/mutglas/)
+- [Atemübung für zwischendurch](https://walda.lupenapps.com/atemuebung/)
+- [Selbstfürsorge-App für deine mentale Gesundheit](https://walda.lupenapps.com/selbstfuersorge-app/)
+- [Dankbarkeitstagebuch: so fängst du an](https://walda.lupenapps.com/dankbarkeitstagebuch/)
+- [Winterblues: 10 kleine Dinge für dunkle Tage](https://walda.lupenapps.com/winterblues/)
+- [Selbstfürsorge im Alltag: 30 kleine Ideen](https://walda.lupenapps.com/selbstfuersorge-ideen/)
+- [Woran du eine gute Selbstfürsorge-App erkennst](https://walda.lupenapps.com/gute-selbstfuersorge-app/)
+- [Gratis-Vorlagen zum Ausdrucken](https://walda.lupenapps.com/vorlagen/)
+- [Presse: Fakten, Texte, Bilder](https://walda.lupenapps.com/presse/)
+- [Datenschutzerklärung](https://lupenapps.com/walda/datenschutz.html)
+
+## Stores
+- [Google Play](https://play.google.com/store/apps/details?id=at.walda.app)
+- [App Store](https://apps.apple.com/app/id6844600222)
