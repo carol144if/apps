@@ -8,6 +8,9 @@ export async function onRequest({ request, next, env }) {
   const url = new URL(request.url);
   if (url.hostname !== WALDA_HOST) return next();
 
+  const kurz = storeLink(request, url);
+  if (kurz) return kurz;
+
   const original = url.pathname;
   if (!original.startsWith('/walda/')) url.pathname = '/walda' + original;
   let res = await env.ASSETS.fetch(new Request(url.toString(), request));
@@ -40,4 +43,31 @@ function geraetMarkieren(request, res) {
   return new HTMLRewriter()
     .on('body', { element(el) { el.setAttribute('data-geraet', geraet); } })
     .transform(neu);
+}
+
+// Kurzer Store-Link für Bios und Kanal-Links: walda.lupenapps.com/app/<quelle> (z. B. /app/tiktok).
+// iPhone/iPad -> App Store, Android -> Google Play, sonst -> Startseite mit beiden Knöpfen.
+// Die Quelle geht als Kampagnen-Angabe an die Stores (Google Play: utm_source, App Store: ct).
+// So zählen Play Console und App Store Connect, woher Besucher kommen. Die Webseite selbst zählt nichts.
+const IOS_LINK = 'https://apps.apple.com/app/id6844600222';
+const PLAY_LINK = 'https://play.google.com/store/apps/details?id=at.walda.app';
+
+function storeLink(request, url) {
+  const m = url.pathname.match(/^\/app(?:\/([a-z0-9-]{1,20}))?\/?$/i);
+  if (!m) return null;
+  const quelle = (m[1] || 'direkt').toLowerCase();
+  const ua = request.headers.get('User-Agent') || '';
+  let ziel;
+  if (/iPhone|iPad|iPod/.test(ua)) {
+    ziel = IOS_LINK + '?ct=' + encodeURIComponent(quelle);
+  } else if (/Android/.test(ua)) {
+    const ref = 'utm_source=' + quelle + '&utm_medium=social&utm_campaign=walda-link';
+    ziel = PLAY_LINK + '&referrer=' + encodeURIComponent(ref);
+  } else {
+    ziel = '/';
+  }
+  return new Response(null, {
+    status: 302,
+    headers: { Location: ziel, 'Cache-Control': 'no-store', Vary: 'User-Agent' },
+  });
 }
