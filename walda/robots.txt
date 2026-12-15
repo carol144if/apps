@@ -1,4 +1,22 @@
+# Walda (walda.lupenapps.com): Suchmaschinen und KI-Suchdienste sind willkommen.
 User-agent: *
 Allow: /
+Disallow: /reels/
+
+# KI-Suche ausdrücklich erlaubt (ChatGPT-Suche, Perplexity, Claude, Google, Bing, Apple).
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /reels/
 
 Sitemap: https://walda.lupenapps.com/sitemap.xml

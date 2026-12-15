@@ -23,6 +23,15 @@ SVG_YT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 SVG_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5v17l14-8.5z"/></svg>'
 SVG_IPHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>'
 
+# Wer schreibt, seit wann, Stand: Google und KI-Suchen werten Autorin und Aktualität aus (sichtbar + schema.org).
+ERSCHIENEN = "2026-12-11"
+STAND = datetime.date.today()
+MONATE = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+AUTORIN = {"@type": "Person", "name": "Caroline Tomanik", "jobTitle": "App-Entwicklerin",
+           "url": BASIS + "presse/", "address": {"@type": "PostalAddress", "addressCountry": "AT"}}
+VERLAG = {"@type": "Organization", "@id": "https://lupenapps.com/#organisation", "name": "Lupen-Apps",
+          "legalName": "Immografik e.U.", "url": "https://lupenapps.com/"}
+
 # Beide Knöpfe immer da. functions/_middleware.js setzt je nach Handy data-geraet="ios|android"
 # am <body>, dann rückt per CSS der passende Knopf nach vorn (Seite hat kein JavaScript).
 STORE_KNOEPFE = (
@@ -180,6 +189,8 @@ def kopf(s):
     ld = [
         {"@context": "https://schema.org", "@type": "WebPage", "name": s["titel"], "description": s["beschreibung"],
          "url": BASIS + s["pfad"] + "/", "inLanguage": "de",
+         "datePublished": s.get("erschienen", ERSCHIENEN), "dateModified": STAND.isoformat(),
+         "author": AUTORIN, "publisher": VERLAG,
          "about": {"@type": "MobileApplication", "name": "Walda", "url": BASIS, "operatingSystem": "Android, iOS",
                    "applicationCategory": "HealthApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}},
          "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
@@ -263,7 +274,10 @@ def vorlagen_html():
 def seite(s):
     teile = [kopf(s), '<main id="inhalt">\n<div class="huelle ratgeber">\n<article>\n']
     teile.append(f'<p class="pfad"><a href="../">Walda</a> › {e(s["kurz"])}</p>\n')
-    teile.append(f'<h1>{e(s["h1"])}</h1>\n<p class="einstieg">{e(s["einstieg"])}</p>\n')
+    teile.append(f'<h1>{e(s["h1"])}</h1>\n')
+    teile.append(f'<p class="leise autorin">Von <a href="../presse/">Caroline Tomanik</a>, Entwicklerin aus Österreich · '
+                 f'Stand: <time datetime="{STAND.isoformat()}">{MONATE[STAND.month - 1]} {STAND.year}</time></p>\n')
+    teile.append(f'<p class="einstieg">{e(s["einstieg"])}</p>\n')
     teile.append(f'<div class="vorbestellen-kurz"><p><strong>Jetzt vorbestellen.</strong> Walda kommt am 1. Januar 2027, kostenlos und ohne Werbung.</p>{STORE_KNOEPFE}</div>\n')
     if s.get("bild"):
         datei, alt, farbe = s["bild"]
