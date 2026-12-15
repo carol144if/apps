@@ -1,0 +1,25 @@
+# Gärtnermond – Mondkalender
+
+> Gärtnermond ist eine deutschsprachige Garten- und Mondkalender-App für Android und iPhone/iPad. Sie zeigt jeden Tag, was im Garten, auf dem Balkon oder der Terrasse zu tun ist: Mondphase, Wurzel-, Blatt-, Blüten- und Fruchttage, Bauernregeln, Frostwarnung für den eigenen Ort und Aufgaben für fast 100 Pflanzen. Kostenlos mit Werbung, ohne Anmeldung, mit großer Schrift. Erscheint im Jänner 2027 bei Google Play und im App Store für Deutschland, Österreich, die Schweiz und Luxemburg.
+
+Der Mondkalender gibt überliefertes Gärtnerwissen wieder und ist keine wissenschaftliche Empfehlung. Entwickelt von Caroline Tomanik, Entwicklerin aus Österreich (Lupen-Apps, Immografik e.U.).
+
+## Fakten
+- Name im Store: Gärtnermond – Mondkalender (Untertitel: Garten, Aussaat & Bauernregeln)
+- Funktionen: Mondkalender mit Mondphase und Tagestyp (Wurzel, Blatt, Blüte, Frucht), Wochenübersicht, „Mein Garten“ mit fast 100 Gemüsen, Kräutern, Blumen und Obstsorten, bis zu drei Aufgaben pro Tag, Erinnerungen, Bauernregeln und Lostage mit Erklärung, Frostwarnung und Gießhinweis nach Postleitzahl (Wetterdaten: MET Norway)
+- Für Garten, Balkon und Terrasse; Pflanzennamen je Land (z. B. Paradeiser und Fisolen in Österreich)
+- Barrierefreiheit: große Schrift bis sehr groß, starke Kontraste, dunkle Ansicht, Vorlesen, VoiceOver und TalkBack
+- Datenschutz: kein Konto, keine eigenen Server, Pflanzen und Postleitzahl bleiben auf dem Handy
+- Preis: kostenlos mit Werbung; Gärtnermond Pro einmalig 7,99 € (kein Abo): keine Werbung, 14-Tage-Vorschau, Nachbarn-Check (welche Pflanzen sich vertragen), Monatsplan zum Ausdrucken. Die Extras lassen sich auch kostenlos mit einem kurzen Video freischalten.
+- Sprache: Deutsch
+- Kontakt: hallo@lupenapps.com
+
+## Seiten
+- [Startseite mit häufigen Fragen](https://lupenapps.com/gaertnermond/)
+- [Wurzeltag, Blatttag, Blütentag, Fruchttag: was bedeutet das?](https://lupenapps.com/gaertnermond/mondkalender-wurzeltag-blatttag/)
+- [Eisheilige 2027: Wann darf ich auspflanzen?](https://lupenapps.com/gaertnermond/eisheilige/)
+- [Gemüse für den Balkon: 10 einfache Sorten](https://lupenapps.com/gaertnermond/gemuese-balkon/)
+- [Bauernregeln und Lostage im Gartenjahr](https://lupenapps.com/gaertnermond/bauernregeln/)
+- [Woran Sie einen guten Mondkalender für den Garten erkennen](https://lupenapps.com/gaertnermond/guter-mondkalender/)
+- [Datenschutzerklärung](https://lupenapps.com/gaertnermond/datenschutz.html)
+- [Impressum](https://lupenapps.com/impressum.html)

@@ -1037,7 +1037,14 @@ def rechtliches():
 
     (WURZEL / "app-ads.txt").write_text(
         f"google.com, {ADMOB_PUBLISHER}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
-    (WURZEL / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\nDisallow: /walda/reels/\n", encoding="utf-8")
+    # Suchmaschinen und KI-Suchdienste ausdrücklich willkommen (ChatGPT-Suche, Perplexity, Claude, Google, Bing, Apple).
+    # Achtung: Cloudflare kann davor eigene Sperren setzen (AI Crawl Control), die müssen aus sein.
+    ki_bots = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot",
+               "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot"]
+    (WURZEL / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nDisallow: /walda/reels/\n\n"
+        + "".join(f"User-agent: {b}\n" for b in ki_bots) + "Allow: /\nDisallow: /walda/reels/\n\n"
+        + f"Sitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
 
     # Google-Bestätigungsdatei (google*.html) nicht in die Sitemap, sie muss aber liegen bleiben.
     import datetime

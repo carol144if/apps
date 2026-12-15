@@ -64,3 +64,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
 .sonne{color:var(--sonne)}
 .bald{font-weight:600;font-size:18px;background:#fff;border:2px solid var(--linie);border-radius:16px;padding:14px 20px;display:inline-block;margin:30px 0 14px}
 footer a{display:inline-flex;align-items:center;min-height:48px}
+
+/* Ratgeberseiten (gaertnermond/<thema>/) und Abschnitt Gartenwissen */
+.marke{display:flex;align-items:center;gap:14px;font-weight:700;font-size:22px;text-decoration:none;min-height:48px}
+.marke img{width:48px;height:48px;border-radius:12px}
+header.top nav a{display:inline-flex;align-items:center;min-height:48px}
+.artikel{max-width:760px;margin:0 auto;padding:10px 0 60px}
+.artikel h1{font-size:clamp(32px,4.6vw,48px)}
+.artikel h2{font-size:clamp(26px,3vw,32px);margin-top:44px}
+.artikel p,.artikel li{color:var(--leise);font-size:19px}
+.artikel p+p{margin-top:14px}
+.artikel ul,.artikel ol{padding-left:24px;margin-top:10px}
+.artikel li{margin-bottom:10px}
+.artikel li strong,.artikel p strong{color:var(--text)}
+.pfad{font-size:16px;padding-top:6px}
+.pfad a{display:inline-flex;align-items:center;min-height:48px}
+.autorin{font-size:16px!important;margin-bottom:18px}
+.artikel .einstieg{font-size:21px;color:var(--text)}
+.artikel .bald{font-size:18px;color:var(--text)}
+.artikel-bild{margin:40px 0 20px}
+.artikel .faq{padding:10px 0 20px}
+.schluss{background:var(--flieder);border-radius:28px;padding:32px;margin-top:40px}
+.schluss h2{margin-top:0}
+.schluss .btn{margin-top:18px}
+.themen{list-style:none;padding:0!important;display:grid;gap:12px}
+.themen li{margin:0}
+.themen a{display:flex;align-items:center;min-height:56px;padding:10px 20px;background:#fff;border:2px solid var(--linie);border-radius:16px;font-weight:600;color:var(--text)}
+.gartenwissen{max-width:780px;margin:0 auto;padding:20px 0 40px}
+.gartenwissen>p{color:var(--leise);margin-bottom:18px}
