@@ -47,3 +47,9 @@ Links ≥ 48 px hoch, keine Animationen, kein seitliches Scrollen bis 400 % Zoom
 - `walda/llms.txt`: kurze Fakten und wichtigste Seiten für KI-Dienste. Bei Preis-, Länder- oder Funktionsänderungen mitpflegen.
 - Ratgeberseiten zeigen Autorin + Stand (sichtbar und als schema.org). Die Startseite hat `Organization` + `WebSite` und eine Frage „Was ist Walda?“ ganz oben.
 - Die Walda-Seiten stehen nur in `walda/sitemap.xml` (walda.lupenapps.com), nicht in der Haupt-Sitemap.
+
+## Word Loupe: eigene Startseite
+- `wordloupe/index.html` und `wordloupe/llms.txt` entstehen aus `_werkzeug/wordloupe_seite.py` (blau, Aufbau wie Walda, Vorschauvideo `wordloupe/vorschau.mp4`, Bilder in `wordloupe/bilder/`). `bauen.py` lässt diese eine Datei aus (`EIGENE_SEITE`), Hilfe und Datenschutz baut es weiter.
+- Am Store-Start in `wordloupe_seite.py` `PLAY` und `APPSTORE` auf `True` setzen und neu bauen.
+- Deutsche Startseite `index.html` (grün, alle Apps + Über uns) entsteht ebenfalls aus `_werkzeug/en_seite.py`.
+- Englische Startseite `en/index.html` und Word-Loupe-Pressebereich `wordloupe/press/` entstehen aus `_werkzeug/en_seite.py` (alle Apps, Englisch zuerst; Caroline 17.12.2026). `bauen.py` lässt `en/index.html` aus (`EIGENE_PFADE`). Nach `en_seite.py` noch einmal `bauen.py` laufen lassen (Sitemap).

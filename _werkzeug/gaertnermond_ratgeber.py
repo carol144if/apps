@@ -269,7 +269,7 @@ def kopf(s):
 <meta name="twitter:card" content="summary_large_image">
 {ld_txt}<link rel="icon" href="../../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../favicon.png">
-<link rel="stylesheet" href="../gaertnermond.css?v=2">
+<link rel="stylesheet" href="../gaertnermond.css?v=5">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
