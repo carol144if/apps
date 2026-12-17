@@ -16,6 +16,12 @@
 @media (prefers-contrast: more) and (prefers-color-scheme: dark){:root{--grund:#000000;--flaeche:#000000;--text:#FFFFFF;
   --leise:#F0F0F0;--akzent:#A8F0DC;--akzent-text:#000000;--linie:#FFFFFF;--linie-stark:#FFFFFF;--zart:#000000;--sand:#000000;--warm:#000000;--creme:#000000}}
 
+/* Word Loupe: blau statt grün (Kontraste ≥ 7:1) */
+.thema-blau{--akzent:#1F4E86;--zart:#E5EDF7}
+@media (prefers-color-scheme: dark){.thema-blau{--akzent:#9EC3EE;--akzent-text:#0E1A2B;--zart:#1B2533}}
+@media (prefers-contrast: more){.thema-blau{--akzent:#0D2F5C;--zart:#FFFFFF}}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark){.thema-blau{--akzent:#B8D6FF;--zart:#000000}}
+
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--grund);color:var(--text);

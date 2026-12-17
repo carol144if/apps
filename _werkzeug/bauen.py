@@ -227,6 +227,14 @@ GALERIE = {
         "Auch dunkel, sanft für die Augen. Angenehm am Abend. Darunter das Rätsel im dunklen Modus.",
         "Mit Kauf auch ohne Internet. Einmal 5,99 Euro, kein Abo. Im Zug, im Garten, im Urlaub. Flugmodus? Kein Problem.",
     ],
+    "wordloupe": [
+        "A new puzzle every day. Same puzzle for everyone. Below, the start screen of the app.",
+        "Large letters. Easy to read. Tap first and last letter. Below, a puzzle with two words found.",
+        "No timer. No rush. Share your result. Below, the solved puzzle with the result to share.",
+        "Text as big as you like. Up to extra large. Below, the choice of three text sizes.",
+        "Easy on the eyes. Light or dark mode. Below, the puzzle in dark mode.",
+        "Collect a picture every day. Your album grows. Below, the album with the first picture.",
+    ],
     "zahlenlupe": [
         "Jeden Tag ein neues Sudoku. Ruhig, ohne Zeitdruck. Leicht, mittel oder knifflig. Darunter die Startseite der App.",
         "Große Zahlen, große Tasten. Feld antippen, Zahl antippen. Fertig.",
@@ -266,7 +274,9 @@ def symbol(name, klasse="symbol"):
 
 
 # Höhe der Handy-Fotos (Breite 540). Neue Fotos mit Statusleiste und Home-Leiste: 1288, Word Loupe noch alt: 1170.
-FOTO_HOEHE = {"wordloupe": 1170}
+THEMA_BLAU = {"wordloupe"}
+
+FOTO_HOEHE = {"wordloupe": 1282}
 
 
 def foto(name, hoch, alt, klasse="", dunkel_erlaubt=True):
@@ -362,6 +372,8 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
     """
     tiefe = pfad.count("/")
     hoch = "../" * tiefe
+    # Word Loupe (Englisch) in Blau, damit sie sich klar von der grünen Wortlupe unterscheidet
+    thema = ' class="thema-blau"' if pfad.split("/")[0] in THEMA_BLAU else ""
     t = TEXTE[sprache]
     if sprache == "de":
         fuss = [(t["alle"], f"{hoch}index.html"), (t["impressum"], f"{hoch}impressum.html"),
@@ -422,7 +434,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
 {alt}{og}{ld}<link rel="icon" href="{hoch}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{hoch}favicon.png">
 <link rel="stylesheet" href="{hoch}stil.css?v={stil_version()}">
-</head><body>
+</head><body{thema}>
 <!--email_off-->
 <a class="skip" href="#inhalt">{t["skip"]}</a>
 {leiste}
@@ -683,8 +695,9 @@ def app_seiten():
             rest = rest.replace(knoepfe, "", 1)
             extra = ""
             if a["ordner"] in GALERIE:
-                extra = (f'<section class="app-galerie" aria-labelledby="galerie"><h2 id="galerie">So sieht {a["name"]} aus</h2>'
-                         f'{galerie(a["ordner"], "../")}</section>' + ohne_internet(a["ordner"], "../"))
+                ueber = f'So sieht {a["name"]} aus' if de else f'What {a["name"]} looks like'
+                extra = (f'<section class="app-galerie" aria-labelledby="galerie"><h2 id="galerie">{ueber}</h2>'
+                         f'{galerie(a["ordner"], "../")}</section>' + (ohne_internet(a["ordner"], "../") if de else ""))
             inhalt = (f'<div class="app-seite"><div class="app-kopf">{kopfteil}\n{knoepfe}</div>'
                       f'<div class="app-bild">{handy(a["ordner"], "../")}</div>'
                       f'<div class="app-text">{rest}</div></div>{extra}')
