@@ -62,7 +62,7 @@ def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=Fals
 <link rel="icon" href="{hoch}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{hoch}favicon.png">
 <link rel="preload" href="{hoch}schrift/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{hoch}wordloupe/wordloupe.css?v=6">
+<link rel="stylesheet" href="{hoch}wordloupe/wordloupe.css?v=7">
 </head><body{' class="gruen"' if de else ''}>
 <!--email_off-->
 <a class="skip" href="#inhalt">{'Zum Inhalt springen' if de else 'Skip to content'}</a>
@@ -102,6 +102,78 @@ DEUTSCH = [
      "Garden and moon calendar: what to do in the garden or on the balcony each day, with frost warnings. "
      "For Germany, Austria and Switzerland."),
 ]
+
+
+# Große App-Reihen (Caroline 17.12.2026: statt dunkler Box mit kleinen Bildern jede App groß,
+# mit sanfter Bewegung beim Scrollen – nur CSS, abgeschaltet bei „Bewegung reduzieren“).
+APPS_DE = [
+    dict(name="Wortlupe", farbe="sand", symbol="wortlupe/symbol.png", link="wortlupe/",
+         bild=("bilder/wortlupe-start-hell.webp", 540, 1288, "Wortlupe am Handy: Startseite mit dem Tagesrätsel Apfel und Birne"),
+         de=("Wortsuche in großer Schrift", "Jeden Tag ein neues Wortsuchrätsel. Ersten Buchstaben antippen, dann den letzten, fertig.",
+             ["Drei Schriftgrößen bis Riesig", "Kein Zeitdruck, kein Konto", "Auch auf Tablet und iPad"]),
+         en=("Word search in large print", "A new German word search every day. Tap the first letter, then the last.",
+             ["Three text sizes up to Huge", "No timer, no account", "Also on tablets and iPad"]),
+         sprache_en="In German"),
+    dict(name="Zahlenlupe", farbe="himmel", symbol="zahlenlupe/symbol.png", link="zahlenlupe/",
+         bild=("bilder/zahlenlupe-hell.webp", 540, 1288, "Zahlenlupe am Handy: Sudoku mit großen Zahlen und großen Tasten"),
+         de=("Sudoku mit großen Zahlen", "Jeden Tag ein neues Sudoku, von leicht bis knifflig. Feld antippen, Zahl antippen.",
+             ["Große Ziffern, große Tasten", "Tipps, die erklären, warum", "Notizen wie auf Papier"]),
+         en=("Sudoku with big numbers", "A new Sudoku every day, from easy to tricky. Tap a square, tap a number.",
+             ["Big digits, big keys", "Hints that explain why", "Pencil notes like on paper"]),
+         sprache_en="Menus in German"),
+    dict(name="Walda", farbe="flieder", symbol="walda/symbol.png", link="https://walda.lupenapps.com/",
+         bild=("walda/bilder/walda-kopf.webp", 600, 640, "Walda, ein freundlicher Igel mit rosa Schal, mit kleinen Karten aus der App"),
+         de=("Dein Igel für gute und schwere Tage", "Stimmungstagebuch, kleine Ziele und Abendfragen. Ohne Druck, ohne Konto, ohne Werbung.",
+             ["Pausen sind erlaubt", "Daten bleiben am Handy", "Gratis, Walda Plus freiwillig"]),
+         en=("A hedgehog for good days and hard days", "Mood journal, small goals and evening questions. No pressure, no account, no ads.",
+             ["Breaks are allowed", "Data stays on the phone", "Free, Walda Plus optional"]),
+         sprache_en="In German", illustration=True),
+    dict(name="Gärtnermond", farbe="garten", symbol="bilder/weitere/gaertnermond.png", link="gaertnermond/",
+         bild=("gaertnermond/bilder/01_heute.webp", 600, 1303, "Gärtnermond am Handy: heute ein Fruchttag, Wetter und was im Garten zu tun ist"),
+         de=("Garten- und Mondkalender", "Jeden Tag sehen, was im Garten oder auf dem Balkon zu tun ist.",
+             ["Mond- und Bauernkalender", "Frostwarnung", "Für Deutschland, Österreich und die Schweiz"]),
+         en=("Garden and moon calendar", "See each day what to do in the garden or on the balcony.",
+             ["Moon and farmers’ calendar", "Frost warnings", "For Germany, Austria and Switzerland"]),
+         sprache_en="In German"),
+    dict(name="Word Loupe", farbe="blau", symbol="wordloupe/symbol.png", link="wordloupe/",
+         bild=("wordloupe/bilder/start.webp", 540, 1173, "Word Loupe on a phone: Good morning and today’s theme Christmas Market"),
+         de=("Wortsuche auf Englisch", "Die englische Schwester der Wortlupe, für alle, die Englisch rätseln möchten.",
+             ["Widget am Startbildschirm", "Feiertags-Rätsel je Land", "iPhone, iPad und Android"]),
+         en=("A calm daily word search in large print", "Tap the first and the last letter of a word, and it is found. No timer, no account.",
+             ["Home screen widget", "Holiday puzzles for your country", "iPhone, iPad and Android"]),
+         sprache_de="Auf Englisch"),
+]
+
+
+def app_reihen(de, hoch):
+    reihe = APPS_DE if de else [APPS_DE[-1]] + APPS_DE[:-1]
+    teile = []
+    for i, a in enumerate(reihe):
+        titel, text, punkte = a["de"] if de else a["en"]
+        marke = a.get("sprache_de") if de else a.get("sprache_en")
+        marke_html = f'<span class="sprache">{marke}</span>' if marke else ""
+        link = a["link"] if a["link"].startswith("http") else hoch + a["link"]
+        mehr = f"{a['name']} ansehen" if de else f"About {a['name']}"
+        src, b, h, alt = a["bild"]
+        if de is False and a["name"] != "Word Loupe":
+            pass
+        if a.get("illustration"):
+            bild = f'<img class="illustration" src="{hoch}{src}" alt="{alt}" width="{b}" height="{h}" loading="lazy">'
+        else:
+            bild = (f'<div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>'
+                    f'<img src="{hoch}{src}" alt="{alt}" width="{b}" height="{h}" loading="lazy"></div></div>')
+        lis = "".join(f"<li>{p}</li>" for p in punkte)
+        teile.append(f"""<section class="app-reihe {a['farbe']}{' gespiegelt' if i % 2 else ''}" aria-labelledby="app-{i}"><div class="huelle app-reihe-raster">
+<div class="app-reihe-text">
+<p class="app-name"><img src="{hoch}{a['symbol']}" alt="" width="56" height="56"><span id="app-{i}">{a['name']}</span>{marke_html}</p>
+<h3>{titel}</h3>
+<p>{text}</p>
+<ul class="haekchen">{lis}</ul>
+<p><a class="knopf" href="{link}">{mehr} {PFEIL}</a></p>
+</div>
+<div class="app-reihe-bild"><span class="kreis" aria-hidden="true"></span>{bild}</div>
+</div></section>""")
+    return "\n".join(teile)
 
 
 def startseite():
@@ -144,26 +216,11 @@ def startseite():
 <img src="../bilder/wordloupe-hell.webp" alt="Word Loupe on a phone: a word search in large letters, two words already found" width="540" height="1282" fetchpriority="high"></div></div></div>
 </div></section>
 
-<section class="abschnitt" id="apps" aria-labelledby="titel-apps"><div class="huelle">
+<section class="apps-kopf" id="apps" aria-labelledby="titel-apps"><div class="huelle">
 <h2 id="titel-apps">Our apps</h2>
-<div class="vorzeige">
-<div class="vorzeige-text">
-<p class="abzeichen hell">In English · From 1 January 2027</p>
-<h3><img src="../wordloupe/symbol.png" alt="" width="64" height="64">Word Loupe</h3>
-<p>A calm daily word search in large print. Tap the first and the last letter of a word, and it is found. No timer, no account, a home screen widget and holiday puzzles for your country.</p>
-<p>For iPhone, iPad and Android. Free with ads, one purchase removes them.</p>
-<p><a class="knopf gold" href="../wordloupe/">See Word Loupe {PFEIL}</a></p>
-</div>
-<ul class="vorzeige-bilder" aria-label="Pictures from Word Loupe">
-<li><img src="../bilder/galerie-wordloupe-2.webp" alt="Large letters. Easy to read. Tap first and last letter." width="540" height="960" loading="lazy"></li>
-<li><img src="../bilder/galerie-wordloupe-4.webp" alt="Text as big as you like. Up to extra large." width="540" height="960" loading="lazy"></li>
-<li><img src="../bilder/galerie-wordloupe-6.webp" alt="Collect a picture every day. Your album grows." width="540" height="960" loading="lazy"></li>
-</ul>
-</div>
-<h3 class="zwischen-titel">Also from us, in German</h3>
-<p class="leise">These apps are written in German. We describe them here for everyone who would like to know what else we do.</p>
-<ul class="app-karten">{karten}</ul>
+<p class="einleitung">Word Loupe is in English. Our other apps are in German, and here is what they do.</p>
 </div></section>
+{app_reihen(False, "../")}
 
 <section class="abschnitt zart" aria-labelledby="titel-werte"><div class="huelle">
 <h2 id="titel-werte">What all our apps have in common</h2>
@@ -325,29 +382,11 @@ def deutsche_startseite():
 <img src="bilder/wortlupe-hell.webp" alt="Wortlupe am Handy: Wortsuchrätsel zum Thema Apfel und Birne mit großen Buchstaben, drei von fünf Wörtern gefunden" width="540" height="1288" fetchpriority="high"></div></div></div>
 </div></section>
 
-<section class="abschnitt" id="apps" aria-labelledby="titel-apps"><div class="huelle">
+<section class="apps-kopf" id="apps" aria-labelledby="titel-apps"><div class="huelle">
 <h2 id="titel-apps">Unsere Apps</h2>
-<div class="vorzeige">
-<div class="vorzeige-text">
-<p class="abzeichen hell">Rätsel in großer Schrift · ab 1. Jänner 2027</p>
-<h3><img src="wortlupe/symbol.png" alt="" width="64" height="64">Wortlupe</h3>
-<p>Jeden Tag ein neues Wortsuchrätsel in großer Schrift. Ersten Buchstaben antippen, dann den letzten, fertig. Ohne Zeitdruck, ohne Konto.</p>
-<p><a class="knopf gold" href="wortlupe/">Wortlupe ansehen {PFEIL}</a></p>
-<h3><img src="zahlenlupe/symbol.png" alt="" width="64" height="64">Zahlenlupe</h3>
-<p>Jeden Tag ein neues Sudoku mit großen Zahlen und großen Tasten, von leicht bis knifflig. Mit Tipps, die erklären, warum eine Zahl passt.</p>
-<p><a class="knopf gold" href="zahlenlupe/">Zahlenlupe ansehen {PFEIL}</a></p>
-<p class="klein">Beide für Android, iPhone und iPad. Gratis mit Werbung, mit einmaligem Kauf ohne Werbung und ohne Internet spielbar, kein Abo.</p>
-</div>
-<ul class="vorzeige-bilder" aria-label="Bilder aus Wortlupe und Zahlenlupe">
-<li><img src="bilder/galerie-wortlupe-2.webp" alt="Antippen statt Wischen. Ersten Buchstaben antippen, dann den letzten. Fertig." width="540" height="960" loading="lazy"></li>
-<li><img src="bilder/galerie-zahlenlupe-2.webp" alt="Große Zahlen, große Tasten. Feld antippen, Zahl antippen. Fertig." width="540" height="960" loading="lazy"></li>
-<li><img src="bilder/galerie-wortlupe-3.webp" alt="Schrift so groß, wie Sie möchten. Mit einem Tipp einstellbar." width="540" height="960" loading="lazy"></li>
-</ul>
-</div>
-<h3 class="zwischen-titel">Nicht nur Rätsel</h3>
-<p class="leise">Auch diese Apps kommen von uns, mit derselben Sorgfalt.</p>
-<ul class="app-karten">{karten}</ul>
+<p class="einleitung">Rätsel, ein Begleiter für jeden Tag und ein Gartenkalender. Alle gut lesbar und einfach zu bedienen.</p>
 </div></section>
+{app_reihen(True, "")}
 
 <section class="abschnitt zart" aria-labelledby="titel-werte"><div class="huelle">
 <h2 id="titel-werte">Was alle unsere Apps gemeinsam haben</h2>
