@@ -659,7 +659,7 @@ def fragen_html(a):
 # wordloupe -> _werkzeug/wordloupe_seite.py
 EIGENE_SEITE = {"wordloupe"}
 # Einzelne Seiten aus eigenen Skripten: en/index.html -> _werkzeug/en_seite.py, wordloupe/index.html -> wordloupe_seite.py
-EIGENE_PFADE = {"index.html", "en/index.html", "wordloupe/index.html"}
+EIGENE_PFADE = {"index.html", "en/index.html", "wordloupe/index.html", "wortlupe/index.html", "zahlenlupe/index.html"}
 
 
 def app_seiten():

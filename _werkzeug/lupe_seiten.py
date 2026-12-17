@@ -1,7 +1,7 @@
 """Wortlupe- und Zahlenlupe-Seiten im Gärtnermond-Stil (echtes 3D-Handy, Marker-Überschriften, Band, Pro-Box, Fragen).
 
 Caroline 17.12.2026: „Die Seite von Gärtnermond finde ich sehr schön, mach eine Vorschau für Wortlupe und Zahlenlupe.“
-VORSCHAU = True schreibt nach <app>/neu/index.html (noindex, nicht in der Sitemap).
+VORSCHAU = False schreibt nach <app>/neu/index.html (noindex, nicht in der Sitemap).
 Nach Carolines Ja: VORSCHAU = False, dann ersetzt das Skript <app>/index.html; in bauen.py den Pfad in EIGENE_PFADE eintragen.
 Aufruf: python3 _werkzeug/lupe_seiten.py
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
 DOMAIN = "https://lupenapps.com"
-VORSCHAU = True
+VORSCHAU = False
 STAND = "17.12.2026"
 
 
