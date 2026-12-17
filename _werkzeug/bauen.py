@@ -653,8 +653,15 @@ def fragen_html(a):
     return "".join(f"<h3>{f}</h3><p>{t}</p>\n" for f, t in SEO[a["ordner"]]["fragen"])
 
 
+# Apps mit eigener, ausführlicher Startseite aus einem eigenen Skript (Hilfe/Datenschutz baut weiter dieses Skript):
+# wordloupe -> _werkzeug/wordloupe_seite.py
+EIGENE_SEITE = {"wordloupe"}
+
+
 def app_seiten():
     for a in APPS:
+        if a["ordner"] in EIGENE_SEITE:
+            continue
         de = a["sprache"] == "de"
         seo = SEO[a["ordner"]]
         punkte = "".join(f"<li>{p}</li>" for p in a["punkte"])
@@ -1050,7 +1057,13 @@ def rechtliches():
 
     (WURZEL / "app-ads.txt").write_text(
         f"google.com, {ADMOB_PUBLISHER}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
-    (WURZEL / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\nDisallow: /walda/reels/\n", encoding="utf-8")
+    # Suchmaschinen und KI-Suchdienste ausdrücklich erlauben (siehe Skill lupen-seo-ki-suche).
+    ki_bots = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot",
+               "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot"]
+    (WURZEL / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nDisallow: /walda/reels/\n\n"
+        + "".join(f"User-agent: {b}\n" for b in ki_bots) + "Allow: /\nDisallow: /walda/reels/\n\n"
+        + f"Sitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
 
     # Google-Bestätigungsdatei (google*.html) nicht in die Sitemap, sie muss aber liegen bleiben.
     import datetime

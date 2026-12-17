@@ -1,0 +1,32 @@
+# Word Loupe
+
+> Word Loupe is a calm large print word search app for iPhone, iPad and Android. Every day there is a new puzzle with big, clear letters, no timer and no account. It is free with ads; a one-time purchase removes the ads and allows offline play (no subscription). Available worldwide in English from 1 January 2027 on the App Store and Google Play. Made by Caroline Tomanik, an app developer from Austria (Loupe Apps / Lupen-Apps, Immografik e.U.).
+
+## Facts
+- Type: word search puzzle game (find hidden words across, down and diagonally)
+- Audience: adults who enjoy puzzles, especially people who like large print (for example seniors)
+- Platforms: iPhone, iPad, Android phones and tablets, foldable phones
+- Language: international English (no US-only or UK-only spellings)
+- Price: free with ads; one-time in-app purchase “remove ads” (not a subscription): no ads, unlimited and past daily puzzles, offline play, hints without video
+- Controls: tap the first and the last letter of a word, no dragging
+- Text: three sizes up to Huge, follows the phone’s text size, dark mode, VoiceOver and TalkBack
+- No timer, no account, progress stays on the device
+- Daily puzzle is the same for everyone; results can be shared
+- Home screen widget (iOS and Android): today’s theme, words left, streak
+- Holiday puzzles by country: Advent Calendar, Easter Egg Hunt, Mother’s Day, Father’s Day, Grandparents Day, Day of Older Persons, Puzzle Day, Summer Getaway, Thanksgiving (US, Canada), Canada Day, Fourth of July, St Patrick’s Day, Bonfire Night (UK)
+- Game Center achievements and leaderboards on iPhone and iPad (optional, no sign-in required)
+- Picture album, streaks with a joker, optional daily reminder
+
+## Pages
+- [Word Loupe home](https://lupenapps.com/wordloupe/)
+- [Help and common questions](https://lupenapps.com/wordloupe/help.html)
+- [Privacy policy](https://lupenapps.com/wordloupe/privacy.html)
+- [Preview video (18 s, MP4)](https://lupenapps.com/wordloupe/vorschau.mp4)
+- [All Loupe Apps](https://lupenapps.com/en/)
+
+## Stores
+- App Store: https://apps.apple.com/app/id6841494961 (from 1 January 2027)
+- Google Play: https://play.google.com/store/apps/details?id=at.wordloupe.app (from 1 January 2027)
+
+## Contact
+- support@lupenapps.com
