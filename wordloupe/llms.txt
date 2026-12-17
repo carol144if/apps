@@ -7,7 +7,7 @@
 - Audience: adults who enjoy puzzles, especially people who like large print (for example seniors)
 - Platforms: iPhone, iPad, Android phones and tablets, foldable phones
 - Language: international English (no US-only or UK-only spellings)
-- Price: free with ads; one-time in-app purchase “remove ads” (not a subscription)
+- Price: free with ads; one-time in-app purchase “remove ads” (not a subscription): no ads, unlimited and past daily puzzles, offline play, hints without video
 - Controls: tap the first and the last letter of a word, no dragging
 - Text: three sizes up to Huge, follows the phone’s text size, dark mode, VoiceOver and TalkBack
 - No timer, no account, progress stays on the device

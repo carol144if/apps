@@ -111,7 +111,10 @@ a.knopf:hover{text-decoration:underline}
 .handy img{display:block;border-radius:1.6rem}
 .handy.klein{max-width:13rem;margin:0 auto}
 
-/* Widget-Beispiel (nur CSS) */
+/* Widget */
+.widget-bilder{gap:1.25rem;align-content:center}
+.widget-bilder img{width:100%;max-width:26rem;border-radius:1.5rem;box-shadow:var(--schatten-gross)}
+/* alt: Widget-Beispiel (nur CSS) */
 .widget-flaeche{width:min(20rem,100%);background:linear-gradient(160deg,#3D6FA8,#173B66);border-radius:2rem;padding:1.5rem;display:grid;gap:1.25rem;box-shadow:var(--schatten-gross)}
 .widget{background:#FAFAF7;color:#191917;border-radius:1.5rem;padding:1.1rem 1.25rem}
 .widget p{margin:0}
@@ -141,7 +144,7 @@ thead th{border-top:0;color:var(--leise);font-size:1rem}
 .preis{display:grid;gap:2rem;align-items:start}
 @media (min-width:52rem){.preis{grid-template-columns:1.4fr 1fr}}
 .preis p{color:var(--leise);max-width:40rem}
-.haken{list-style:none;margin:0;padding:1.5rem;background:var(--flaeche);border:1px solid var(--linie);border-radius:1.5rem;box-shadow:var(--schatten)}
+.haken{list-style:none;margin:0 0 1rem;padding:1.5rem;background:var(--flaeche);border:1px solid var(--linie);border-radius:1.5rem;box-shadow:var(--schatten)}
 .haken li{padding:.45rem 0 .45rem 2.2rem;position:relative;font-weight:600}
 .haken li::before{content:"";position:absolute;left:.2rem;top:.75rem;width:1.1rem;height:.6rem;border-left:3px solid var(--akzent);border-bottom:3px solid var(--akzent);transform:rotate(-45deg)}
 
