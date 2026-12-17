@@ -88,7 +88,7 @@ SEITEN = [
         "beschreibung": "Die Eisheiligen sind 2027 vom 11. bis 15. Mai. Was danach ins Freie darf, was früher raus kann und wie Sie Pflanzen vor Spätfrost schützen.",
         "h1": "Eisheilige 2027: Wann darf ich auspflanzen?",
         "einstieg": "Die Eisheiligen sind 2027 von Dienstag, 11. Mai, bis Samstag, 15. Mai. Nach alter Gärtnerregel kommen frostempfindliche Pflanzen wie Tomaten, Zucchini, Gurken, Basilikum und Balkonblumen erst danach ins Freie, also ab Sonntag, 16. Mai 2027. Bis dahin kann es in klaren Nächten noch Frost geben.",
-        "bild": ("06_bauernregel.webp", "Lostag Pankratius in der App Gärtnermond mit der Bauernregel Pankraz, Servaz, Bonifaz machen erst dem Sommer Platz und einer kurzen Erklärung"),
+        "bild": ("05_frost.webp", "Frostwarnung in der App Gärtnermond: Heute Nacht Frost bis minus 3 Grad, Jungpflanzen mit Vlies abdecken"),
         "abschnitte": [
             ("Die Eisheiligen 2027 im Überblick", [
                 '<ul><li><strong>Dienstag, 11. Mai:</strong> Mamertus</li>'
@@ -269,7 +269,7 @@ def kopf(s):
 <meta name="twitter:card" content="summary_large_image">
 {ld_txt}<link rel="icon" href="../../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../favicon.png">
-<link rel="stylesheet" href="../gaertnermond.css?v=6">
+<link rel="stylesheet" href="../gaertnermond.css?v=7">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -310,7 +310,7 @@ def seite(s):
     t.append(f'<p class="einstieg">{e(s["einstieg"])}</p>\n')
     t.append(store_teil() + "\n")
     datei, alt = s["bild"]
-    t.append(f'<div class="buehne artikel-bild"><div class="phone"><img src="../bilder/{datei}" alt="{e(alt)}" width="300" height="652"></div></div>\n')
+    t.append(f'<div class="buehne artikel-bild"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span><img src="../bilder/handy/{datei}" alt="{e(alt)}" width="600" height="1414"></div></div></div>\n')
     for ueber, absaetze in s["abschnitte"]:
         t.append(f'<h2>{e(ueber)}</h2>\n' + "\n".join(absatz(a) for a in absaetze) + "\n")
     t.append('<section class="faq" aria-labelledby="fragen-titel"><h2 id="fragen-titel">Häufige Fragen</h2>\n')
@@ -372,7 +372,7 @@ def presse():
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="icon" href="../../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../favicon.png">
-<link rel="stylesheet" href="../gaertnermond.css?v=6">
+<link rel="stylesheet" href="../gaertnermond.css?v=7">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>

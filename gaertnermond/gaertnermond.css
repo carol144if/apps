@@ -136,3 +136,6 @@ header.top nav{flex-wrap:wrap;justify-content:flex-end}
 #english{margin-top:20px}
 @media (max-width:860px){.fakten div,.entwicklerin{grid-template-columns:1fr}.entwicklerin figure{max-width:16rem}.galerie{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){header.top nav{display:flex;gap:4px 18px;font-size:17px}header.top nav a:not(.immer){display:none}}
+.artikel-bild{margin:40px 0 70px}
+.artikel-bild:before{width:min(440px,100%);top:8%}
+header.top nav a.immer:last-child{border:2px solid var(--text);border-radius:40px;padding:0 16px}
