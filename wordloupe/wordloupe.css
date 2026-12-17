@@ -184,3 +184,50 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
 
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 @media (prefers-contrast: more){.buehne,.widget-flaeche{border:2px solid var(--linie)}}
+
+/* Englische Startseite (en/) und Pressebereich */
+.abzeichen.hell{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:var(--tief-text)}
+.knopf.gold{background:var(--gold);color:var(--gold-text);border-color:var(--gold)}
+.vorzeige{display:grid;gap:2rem;align-items:center;background:var(--tief);color:var(--tief-text);border-radius:2rem;padding:2.5rem;margin-top:2rem;box-shadow:var(--schatten-gross)}
+@media (min-width:56rem){.vorzeige{grid-template-columns:1fr 1.1fr;padding:3rem}}
+.vorzeige-text p{color:var(--tief-leise)}
+.vorzeige-text h3{display:flex;align-items:center;gap:1rem;font-size:2.2rem;margin:.75rem 0 1rem}
+.vorzeige-text h3 img{border-radius:22%}
+.vorzeige-bilder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.vorzeige-bilder img{display:block;border-radius:1rem}
+.vorzeige-bilder li:nth-child(2){transform:translateY(-1.25rem)}
+.zwischen-titel{font-size:1.75rem;margin:4rem 0 .5rem}
+.app-karten{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:1rem}
+@media (min-width:48rem){.app-karten{grid-template-columns:repeat(2,1fr)}}
+.app-karte{display:grid;grid-template-columns:72px 1fr;gap:1.25rem;align-items:start;background:var(--flaeche);border:1px solid var(--linie);border-radius:1.5rem;padding:1.5rem;box-shadow:var(--schatten)}
+.app-karte img{border-radius:22%}
+.app-karte h3{font-size:1.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.app-karte p{color:var(--leise);margin:0 0 .5rem}
+.sprache{font-size:.9rem;font-weight:600;background:var(--zart);color:var(--text);border-radius:999px;padding:.15rem .7rem}
+.versprechen.vier{margin-top:2rem}
+@media (min-width:48rem){.versprechen.vier{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:72rem){.versprechen.vier{grid-template-columns:repeat(4,1fr)}}
+.versprechen h3{font-size:1.3rem;margin:.75rem 0 .4rem}
+.ueber{display:grid;gap:2rem;align-items:center}
+@media (min-width:52rem){.ueber{grid-template-columns:18rem 1fr;gap:3.5rem}}
+.ueber figure{margin:0;max-width:18rem}
+.ueber img{display:block;border-radius:2rem;box-shadow:var(--schatten)}
+.ueber p{color:var(--leise);max-width:44rem}
+.presse{max-width:62rem;padding-bottom:3rem}
+.presse-kopf{padding:3rem 0 1rem}
+.presse-kopf .knopf svg{width:1.4rem;height:1.4rem}
+.presse-block{padding:2.25rem 0;border-top:1px solid var(--linie)}
+.presse-block h2{font-size:1.9rem}
+.presse-block p{max-width:44rem}
+.fakten{margin:0}
+.fakten div{display:grid;grid-template-columns:12rem 1fr;gap:.3rem 1.5rem;padding:.75rem 0;border-bottom:1px solid var(--linie)}
+.fakten dt{font-weight:700}
+.fakten dd{margin:0;color:var(--leise)}
+.entwicklerin{display:grid;grid-template-columns:16rem 1fr;gap:1.5rem 2.5rem;align-items:start}
+.entwicklerin figure{margin:0}
+.entwicklerin img{display:block;width:100%;height:auto;border-radius:1.5rem}
+.entwicklerin figcaption{font-size:.95rem;margin-top:.4rem}
+.symbol-bild img{border-radius:22%;box-shadow:var(--schatten)}
+.presse-galerie{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.presse-galerie img{display:block;border-radius:1rem;box-shadow:var(--schatten)}
+@media (max-width:52rem){.fakten div,.entwicklerin{grid-template-columns:1fr}.entwicklerin figure{max-width:16rem}.presse-galerie{grid-template-columns:repeat(2,1fr)}}

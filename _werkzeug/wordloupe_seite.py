@@ -197,13 +197,13 @@ def seite():
 <link rel="icon" href="symbol.png" type="image/png">
 <link rel="apple-touch-icon" href="symbol.png">
 <link rel="preload" href="../schrift/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="wordloupe.css?v=4">
+<link rel="stylesheet" href="wordloupe.css?v=5">
 </head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Skip to content</a>
 <header class="kopf"><div class="huelle">
 <a class="marke" href="./"><img src="symbol.png" alt="" width="44" height="44">Word Loupe</a>
-<nav aria-label="Main menu"><ul><li><a href="#features">Features</a></li><li><a href="#holidays">Holidays</a></li><li><a href="#questions">Questions</a></li><li><a href="../index.html" lang="de" hreflang="de">Deutsch</a></li></ul></nav>
+<nav aria-label="Main menu"><ul><li><a href="#features">Features</a></li><li><a href="#holidays">Holidays</a></li><li><a href="#questions">Questions</a></li><li><a href="press/">Press</a></li><li><a href="../index.html" lang="de" hreflang="de">Deutsch</a></li></ul></nav>
 </div></header>
 
 <main id="inhalt">
@@ -338,6 +338,7 @@ def seite():
 <p>Word Loupe is an app by <a href="../en/index.html">Loupe Apps</a>, made in Austria.<br>Questions? <a href="mailto:support@lupenapps.com?subject=Word%20Loupe">support@lupenapps.com</a></p>
 <ul>
 <li><a href="help.html">Help</a></li>
+<li><a href="press/">Press</a></li>
 <li><a href="privacy.html">Privacy policy</a></li>
 <li><a href="../en/legal.html">Legal notice</a></li>
 <li><a href="../en/accessibility.html">Accessibility</a></li>

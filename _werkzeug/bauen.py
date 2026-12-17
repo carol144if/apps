@@ -366,6 +366,8 @@ TEXTE = {
 # email_off: Cloudflare soll E-Mail-Adressen nicht verschleiern (das bräuchte JavaScript, die CSP verbietet Skripte).
 def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=None, daten=None, breit=False):
     versteckt = pfad.split("/")[0] in VERSTECKT
+    if pfad in EIGENE_PFADE:
+        return  # eigene Seite aus eigenem Skript (siehe EIGENE_PFADE)
     """Schreibt eine HTML-Seite. pfad relativ zur Wurzel, z. B. 'wortlupe/index.html'.
 
     andere: (sprache, pfad) der Seite in der anderen Sprache für hreflang.
@@ -656,6 +658,8 @@ def fragen_html(a):
 # Apps mit eigener, ausführlicher Startseite aus einem eigenen Skript (Hilfe/Datenschutz baut weiter dieses Skript):
 # wordloupe -> _werkzeug/wordloupe_seite.py
 EIGENE_SEITE = {"wordloupe"}
+# Einzelne Seiten aus eigenen Skripten: en/index.html -> _werkzeug/en_seite.py, wordloupe/index.html -> wordloupe_seite.py
+EIGENE_PFADE = {"en/index.html", "wordloupe/index.html"}
 
 
 def app_seiten():
