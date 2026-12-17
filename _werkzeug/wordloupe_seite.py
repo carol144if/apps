@@ -197,7 +197,7 @@ def seite():
 <link rel="icon" href="symbol.png" type="image/png">
 <link rel="apple-touch-icon" href="symbol.png">
 <link rel="preload" href="../schrift/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="wordloupe.css?v=3">
+<link rel="stylesheet" href="wordloupe.css?v=4">
 </head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Skip to content</a>
@@ -215,8 +215,8 @@ def seite():
 {knoepfe}
 <p class="hinweis">Free with ads. One-time purchase for no ads and offline play, never a subscription.</p>
 </div>
-<div class="held-bild"><div class="handy hinten"><img src="bilder/start.webp" alt="" width="540" height="1173"></div>
-<div class="handy vorne"><img src="../bilder/wordloupe-hell.webp" alt="Word Loupe on a phone: a Christmas Dinner word search in large letters, two words already found" width="540" height="1282" fetchpriority="high"></div></div>
+<div class="held-bild"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
+<img src="../bilder/wordloupe-hell.webp" alt="Word Loupe on a phone: a Christmas Dinner word search in large letters, two words already found" width="540" height="1282" fetchpriority="high"></div></div></div>
 </div></section>
 
 <div class="huelle">
