@@ -909,6 +909,20 @@ def datenschutz_en():
         crash_land = "chosen country and text size" if word else "chosen text size"
         kauf = "Remove ads" if word else "Play without adverts"
         wahl = "Privacy and ads" if word else "Privacy and adverts"
+        # Word Loupe: Game Center / Google Play Games und Widget (Featuring-Plan Dez. 2026)
+        plus = 1 if word else 0
+        zusatz2 = " If you use Google Play Games, a backup copy is also kept in your Play Games account (see section 7). Your phone’s own backup (iCloud or Google) may include it too, as with any app." if word else ""
+        spiele = """<h2>7. Game Center, Google Play Games and widgets</h2>
+<p>Word Loupe works fully without these services. They are optional and only use the account that is already on your phone.</p>
+<ul>
+<li><strong>Game Center (iPhone and iPad):</strong> If you are signed in to Game Center on your device, Word Loupe reports achievements (for example “first puzzle solved” or “7-day streak”) and your best streak and number of solved puzzles to the leaderboards. This happens quietly after you solve a puzzle; the app never opens a sign-in window by itself. Apple processes your Game Center name and these results under <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>. You can turn Game Center off at any time in your device settings.</li>
+<li><strong>Google Play Games (Android):</strong> When Google Play Games is available for Word Loupe, the app reports the same achievements and leaderboard values to your Play Games profile and keeps a backup copy of your progress there, so it moves with you to a new phone. Google processes this under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. You can manage or delete your Play Games profile in the Google Play Games settings.</li>
+<li><strong>What we receive:</strong> nothing. We cannot see your Game Center or Play Games name, your results or your backup.</li>
+<li><strong>Widgets:</strong> The home screen widget shows today’s puzzle and your streak. This data is shared only between the app and the widget on your own device and is not sent anywhere.</li>
+<li><strong>Legal basis:</strong> the performance of the app you use (Art. 6(1)(b) GDPR), at your own request when you use these device services.</li>
+</ul>
+
+""" if word else ""
         inhalt = f"""{kopf('symbol.png', 'Privacy policy', f'The “{n}” app for Android and iPhone')}
 <div class="kurz"><strong>In short:</strong> {n} needs no account and never asks for your name. Your progress stays on your phone. Anonymous statistics are only sent if you say yes. The app shows ads from Google. If you buy “{kauf}”, you pay through Google Play or the App Store, not to us.</div>
 
@@ -917,7 +931,7 @@ def datenschutz_en():
 <p>There is no data protection officer because none is required. If you have questions, just write to the email address above.</p>
 
 <h2>2. Your progress stays on your phone</h2>
-<p>{gespeichert} are stored only on your device. We have no access to them. If you delete the app, your progress is deleted too.</p>
+<p>{gespeichert} are stored only on your device. We have no access to them. If you delete the app, your progress is deleted too.{zusatz2}</p>
 
 <h2>3. Anonymous statistics (only if you say yes)</h2>
 <p>When you first start the app, it asks whether it may count anonymously. Without your yes, nothing is sent.</p>
@@ -955,21 +969,21 @@ def datenschutz_en():
 <h2>6. Purchase “{kauf}”</h2>
 <p>If you buy “{kauf}”, payment is handled entirely by Google Play or the Apple App Store. We receive no payment details and no name, only the confirmation that the purchase is valid. The app stores this confirmation on your device. The privacy policies of Google or Apple apply to the payment. The legal basis is the performance of the purchase contract (Art. 6(1)(b) GDPR).</p>
 
-<h2>7. If you write to us</h2>
+{spiele}<h2>{7 + plus}. If you write to us</h2>
 <p>If you send us an email, we use your address and your message only to reply to you (Art. 6(1)(f) GDPR). {'The email the app prepares already contains the app version and phone system so that we can help you better; you can delete this before sending. ' if word else ''}We delete the email once the matter is settled, at the latest after 2 years.</p>
 
-{WEBSEITE_EN.format(nr=8)}
+{WEBSEITE_EN.format(nr=8 + plus)}
 
-<h2>9. Children</h2>
+<h2>{9 + plus}. Children</h2>
 <p>{n} is intended for adults. We do not knowingly collect data from children.</p>
 
-<h2>10. Your rights</h2>
+<h2>{10 + plus}. Your rights</h2>
 <p>You have the right to access, correction, deletion, restriction of processing, data portability and objection. You can withdraw consent at any time. As we do not know who you are, please tell us on which day you switched on the statistics when you contact us about them.</p>
 <p>You can also complain to a data protection authority: in Austria the Datenschutzbehörde (<a href="https://www.dsb.gv.at">dsb.gv.at</a>), in the UK the Information Commissioner’s Office (<a href="https://ico.org.uk">ico.org.uk</a>), in Australia the OAIC (<a href="https://www.oaic.gov.au">oaic.gov.au</a>).</p>
 
-<h2>11. Changes</h2>
+<h2>{11 + plus}. Changes</h2>
 <p>If the app changes, we update this policy. The version on this page always applies.</p>
-<p class="leise">Last updated: {STAND_EN}</p>"""
+<p class="leise">Last updated: {"17 December 2026" if word else STAND_EN}</p>"""
         seite(f"{o}/privacy.html", f"Privacy policy – {n}", inhalt, "en",
               f"Privacy policy of the {n} app: which data the app uses and what choices you have.", bild=f"{o}/symbol.png")
 
