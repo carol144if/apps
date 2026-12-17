@@ -15,7 +15,7 @@ VORSCHAU = False
 STAND = "17.12.2026"
 
 
-def handy(src, alt, b=540, h=1288, lazy=True):
+def handy(src, alt, b=900, h=2116, lazy=True):
     lade = ' loading="lazy"' if lazy else ""
     return (f'<div class="buehne"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>'
             f'<img src="{src}" alt="{html.escape(alt)}" width="{b}" height="{h}"{lade}></div></div></div>')
@@ -35,7 +35,7 @@ APPS = {
         h1='Jeden Tag ein Wortsuchrätsel in <span class="hl">großer</span> Schrift.',
         lead="Wortlupe ist ein ruhiges Wortsuchrätsel für Android, iPhone und iPad. Im Buchstabenfeld verstecken sich Wörter zu einem Thema. "
              "Ersten Buchstaben antippen, dann den letzten, gefunden.",
-        held=("../bilder/wortlupe-hell.webp", "Wortlupe am Handy: Rätsel Apfel und Birne in großer Schrift, drei von fünf Wörtern gefunden und farbig markiert"),
+        held=("../bilder/handy/wortlupe-spiel.webp", "Wortlupe am Handy: Rätsel Pferde in großer Schrift, drei von fünf Wörtern gefunden und farbig markiert"),
         kauf=("../bilder/wortlupe-kauf-hell.webp", "Kauf-Bildschirm: Wortlupe ohne Werbung, einmal 5,99 €, auch ohne Internet spielbar"),
         punkte=[("Aa", "Drei Schriftgrößen bis Riesig"), ("☀", "Jeden Tag ein neues Rätsel"),
                 ("✓", "Kein Zeitdruck, kein Konto"), ("☾", "Heller und dunkler Modus")],
@@ -44,13 +44,13 @@ APPS = {
                  text="Jeden Tag wartet ein Wortsuchrätsel zu einem Thema, zum Beispiel „Apfel und Birne“. "
                       "Alle bekommen dasselbe Rätsel, so können Sie mit Familie und Freunden darüber reden.",
                  liste=["Leicht, Mittel oder Knifflig", "Wörter für Deutschland, Österreich und die Schweiz", "Starten Sie Ihre Serie"],
-                 bild=handy("../bilder/wortlupe-start-hell.webp", "Startseite: Wie schwer soll es sein? Leicht, Mittel oder Knifflig, darunter das Tagesrätsel")),
+                 bild=handy("../bilder/handy/wortlupe-start.webp", "Startseite: Wie schwer soll es sein? Leicht, Mittel oder Knifflig, darunter das Tagesrätsel Pferde")),
             dict(pill="ANTIPPEN STATT WISCHEN", h2='Ersten Buchstaben, letzten Buchstaben, <span class="hl">gefunden</span>',
                  text="Kein Ziehen quer über das Feld. Sie tippen den ersten und den letzten Buchstaben an. "
                       "Wörter liegen waagrecht, senkrecht und diagonal. Gefundene Wörter bleiben farbig markiert.",
                  liste=["Große, klare Buchstaben", "Tipp zeigen, wenn Sie nicht weiterkommen",
                         "Dunkler Modus, sanft für die Augen am Abend"],
-                 bild=handy("../bilder/wortlupe-dunkel.webp", "Rätsel Apfel und Birne im dunklen Modus, gefundene Wörter farbig markiert")),
+                 bild=handy("../bilder/handy/wortlupe-dunkel.webp", "Rätsel Pferde im dunklen Modus, gefundene Wörter farbig markiert")),
             dict(pill="TABLET UND IPAD", h2='Noch größer auf dem <span class="hl">Tablet</span>',
                  text="Wortlupe läuft auch auf Android-Tablets und dem iPad, hochkant und quer. "
                       "Im Querformat ordnet sich die App neu an, damit alles groß und gut erreichbar bleibt.",
@@ -77,7 +77,7 @@ APPS = {
         h1='Sudoku mit <span class="hl">großen</span> Zahlen und großen Tasten.',
         lead="Zahlenlupe ist ein ruhiges Sudoku für Android, iPhone und iPad. Jeden Tag gibt es ein neues Tagesrätsel, "
              "von leicht bis knifflig. Feld antippen, Zahl antippen, fertig.",
-        held=("../bilder/zahlenlupe-hell.webp", "Zahlenlupe am Handy: Sudoku mit großen Zahlen, darunter große Tasten 1 bis 9"),
+        held=("../bilder/handy/zahlenlupe-spiel.webp", "Zahlenlupe am Handy: Sudoku mit großen Zahlen, darunter große Tasten 1 bis 9"),
         kauf=("../bilder/zahlenlupe-kauf-hell.webp", "Kauf-Bildschirm: Zahlenlupe ohne Werbung, einmal 5,99 €, auch ohne Internet spielbar"),
         punkte=[("12", "Große Ziffern, große Tasten"), ("☀", "Jeden Tag ein neues Sudoku"),
                 ("?", "Tipps, die erklären, warum"), ("☾", "Heller und dunkler Modus")],
@@ -86,13 +86,18 @@ APPS = {
                  text="Morgens wartet das Sudoku des Tages. Sie sehen auf einen Blick, wie viele Felder noch offen sind, "
                       "und spielen später einfach weiter.",
                  liste=["Leicht, Mittel oder Knifflig", "Freies Spiel: so viele Rätsel, wie Sie möchten"],
-                 bild=handy("../bilder/zahlenlupe-start-hell.webp", "Startseite: Sudoku des Tages, noch 35 von 49 Feldern offen, darunter freies Spiel")),
+                 bild=handy("../bilder/handy/zahlenlupe-start.webp", "Startseite: Sudoku des Tages, noch 35 von 49 Feldern offen, darunter Frühere Tagesrätsel und der Sudoku-Adventkalender")),
             dict(pill="GROSSE TASTEN", h2='Feld antippen, Zahl <span class="hl">antippen</span>',
                  text="Die Ziffern sind groß und klar, die Tasten breit genug für jeden Finger. "
                       "Unter jeder Zahl steht, wie oft sie noch fehlt.",
                  liste=["Notizen wie auf Papier", "Hilfe zeigt, welches Feld passt und warum",
                         "Dunkler Modus, sanft für die Augen am Abend", "Auch auf Tablet und iPad, hochkant und quer"],
-                 bild=handy("../bilder/zahlenlupe-dunkel.webp", "Sudoku im dunklen Modus mit großen Zahlen und den Tasten Zurück, Löschen, Notiz und Hilfe")),
+                 bild=handy("../bilder/handy/zahlenlupe-dunkel.webp", "Sudoku im dunklen Modus mit großen Zahlen und den Tasten Zurück, Löschen, Notiz und Hilfe")),
+            dict(pill="IHR FORTSCHRITT", h2='Nur für Sie, ohne <span class="hl">Rangliste</span>',
+                 text="Sie sehen, wie viele Tage in Folge Sie gerätselt haben, und im Kalender jedes gelöste Tagesrätsel. "
+                      "Ohne Vergleich mit anderen, ohne Druck.",
+                 liste=["Tage in Folge und längste Serie", "Gelöste Rätsel je Schwierigkeit"],
+                 bild=handy("../bilder/handy/zahlenlupe-fortschritt.webp", "Fortschritt: 4 Tage in Folge, Kalender Dezember 2026 mit zwei gelösten Tagesrätseln, gelöste Rätsel je Stufe")),
         ],
         pro=["Keine Werbung mehr, auch kein Video nach dem Rätsel", "Ganz ohne Internet spielbar: zu Hause, im Zug, im Urlaub",
              "Frühere Tagesrätsel nachspielen, ein ganzes Jahr zurück", "Lösungshilfe sofort, ganz ohne Video"],
@@ -201,7 +206,7 @@ def seite(ordner, a):
  <p>{a['name']} ist gratis und wird durch Werbung finanziert. Wer möchte, kauft einmal und spielt dann so:</p>
  <ul>{pro}</ul>
  <p class="preis">5,99 €</p><p>einmalig, in der App. Bezahlt wird sicher über Google Play oder den App Store.</p></div>
- {handy(pfad(a['kauf'][0]), a['kauf'][1])}
+ {handy(pfad(a['kauf'][0]), a['kauf'][1], 540, 1288)}
 </section>
 
 <section class="faq" id="fragen" aria-labelledby="fragen-titel">
