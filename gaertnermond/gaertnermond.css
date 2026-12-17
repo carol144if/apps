@@ -116,3 +116,23 @@ header.top nav a{display:inline-flex;align-items:center;min-height:48px}
 .themen a{display:flex;align-items:center;min-height:56px;padding:10px 20px;background:#fff;border:2px solid var(--linie);border-radius:16px;font-weight:600;color:var(--text)}
 .gartenwissen{max-width:780px;margin:0 auto;padding:20px 0 40px}
 .gartenwissen>p{color:var(--leise);margin-bottom:18px}
+
+/* Fußzeile mit Links, Pressebereich */
+footer nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+header.top nav{flex-wrap:wrap;justify-content:flex-end}
+.fakten{margin:10px 0 0}
+.fakten div{display:grid;grid-template-columns:12rem 1fr;gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--linie)}
+.fakten dt{font-weight:700}
+.fakten dd{margin:0;color:var(--leise)}
+.entwicklerin{display:grid;grid-template-columns:14rem 1fr;gap:28px;align-items:start}
+.entwicklerin img{width:100%;height:auto;border-radius:18px}
+.entwicklerin figcaption{font-size:16px;color:var(--leise);margin-top:6px}
+.symbol-link{display:inline-flex;align-items:center;gap:18px;min-height:56px}
+.symbol-link img{border-radius:26px}
+.galerie{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.galerie li{margin:0}
+.galerie a{display:block}
+.galerie img{width:100%;height:auto;border-radius:14px;border:1px solid var(--linie)}
+#english{margin-top:20px}
+@media (max-width:860px){.fakten div,.entwicklerin{grid-template-columns:1fr}.entwicklerin figure{max-width:16rem}.galerie{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){header.top nav{display:flex;gap:4px 18px;font-size:17px}header.top nav a:not(.immer){display:none}}

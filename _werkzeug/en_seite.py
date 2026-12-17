@@ -411,7 +411,7 @@ def deutsche_startseite():
 <section class="schluss" id="presse" aria-labelledby="titel-presse"><div class="huelle">
 <h2 id="titel-presse">Für Presse und Blogs</h2>
 <p>Fakten, Texte, App-Symbole, Bilder und ein Foto der Entwicklerin, frei verwendbar für Berichte.</p>
-<div class="store-knoepfe"><a class="knopf" href="https://walda.lupenapps.com/presse/">Presse Walda {PFEIL}</a><a class="knopf knopf-android" href="wordloupe/press/" lang="en">Press kit Word Loupe (English)</a></div>
+<div class="store-knoepfe"><a class="knopf" href="https://walda.lupenapps.com/presse/">Presse Walda {PFEIL}</a><a class="knopf knopf-android" href="gaertnermond/presse/">Presse Gärtnermond</a><a class="knopf knopf-android" href="wordloupe/press/" lang="en">Press kit Word Loupe (English)</a></div>
 </div></section>
 </main>
 <footer class="fuss"><div class="huelle">
