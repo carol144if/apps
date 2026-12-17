@@ -116,8 +116,9 @@ def startseite():
          "Your data stays with you", "No account, no sign-in. What you do in our apps stays on your phone."),
         ('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', "Calm, not pushy",
          "No timers, no flashing effects, no guilt when you take a break."),
-        ('<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>', "Fair prices",
-         "Our puzzle apps are free with ads, and one purchase removes the ads for good. No subscription needed to play."),
+        ('<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>', "Free to start, fair to keep",
+         "Every app can be used for free. In our puzzle apps one purchase removes the ads for good. "
+         "Walda keeps everything for every day free and offers an optional subscription, Walda Plus."),
     ]
     werte_html = "".join(
         f'<li><span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
