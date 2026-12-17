@@ -129,7 +129,7 @@ APPS_DE = [
              ["Breaks are allowed", "Data stays on the phone", "Free, Walda Plus optional"]),
          sprache_en="In German"),
     dict(name="Gärtnermond", farbe="garten", symbol="bilder/weitere/gaertnermond.png", link="gaertnermond/",
-         bild=("gaertnermond/bilder/handy-heute.webp", 600, 1414, "Gärtnermond am Handy: heute ein Fruchttag, Wetter und was im Garten zu tun ist"),
+         bild=("gaertnermond/bilder/handy/01_heute.webp", 600, 1414, "Gärtnermond am Handy: heute ein Fruchttag, Wetter und was im Garten zu tun ist"),
          de=("Garten- und Mondkalender", "Jeden Tag sehen, was im Garten oder auf dem Balkon zu tun ist.",
              ["Mond- und Bauernkalender", "Frostwarnung", "Für Deutschland, Österreich und die Schweiz"]),
          en=("Garden and moon calendar", "See each day what to do in the garden or on the balcony.",
