@@ -659,7 +659,7 @@ def fragen_html(a):
 # wordloupe -> _werkzeug/wordloupe_seite.py
 EIGENE_SEITE = {"wordloupe"}
 # Einzelne Seiten aus eigenen Skripten: en/index.html -> _werkzeug/en_seite.py, wordloupe/index.html -> wordloupe_seite.py
-EIGENE_PFADE = {"en/index.html", "wordloupe/index.html"}
+EIGENE_PFADE = {"index.html", "en/index.html", "wordloupe/index.html", "wortlupe/index.html", "zahlenlupe/index.html"}
 
 
 def app_seiten():
@@ -1076,6 +1076,7 @@ def rechtliches():
                     if p.name != "404.html" and not p.name.startswith("google")
                     and p.relative_to(WURZEL).parts[0] not in VERSTECKT
                     and not p.relative_to(WURZEL).as_posix().startswith(("_", "."))
+                    and "/neu/" not in p.relative_to(WURZEL).as_posix()  # Vorschauseiten (lupe_seiten.py, noindex)
                     # Walda hat eigene Adresse + Sitemap (walda.lupenapps.com/sitemap.xml). Die Kopien unter
                     # lupenapps.com/walda/ zeigen per canonical dorthin und gehören nicht in diese Sitemap.
                     # Ausnahme: Datenschutz (diese Adresse steht in den Stores).

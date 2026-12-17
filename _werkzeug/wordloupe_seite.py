@@ -197,7 +197,7 @@ def seite():
 <link rel="icon" href="symbol.png" type="image/png">
 <link rel="apple-touch-icon" href="symbol.png">
 <link rel="preload" href="../schrift/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="wordloupe.css?v=5">
+<link rel="stylesheet" href="wordloupe.css?v=7">
 </head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Skip to content</a>
@@ -247,19 +247,19 @@ def seite():
 <div class="funktionen">
 
 <div class="funktion"><div class="text"><h3>A new puzzle every day</h3><p>Each morning a new word search is waiting, with a friendly theme such as Christmas Market or A Day by the Sea. Everyone gets the same puzzle, so you can talk about it with family and friends. A second puzzle comes with it every day.</p></div>
-<div class="buehne"><div class="handy"><img src="bilder/start.webp" alt="The start screen: Good morning, today’s theme Christmas Market with a picture and a big Start puzzle button" width="540" height="1173" loading="lazy"></div></div></div>
+<div class="buehne"><div class="handy"><img src="bilder/handy/start.webp" alt="The start screen: Good morning, today’s theme Christmas Market with a picture and a big Start puzzle button" width="540" height="1273" loading="lazy"></div></div></div>
 
 <div class="funktion"><div class="text"><h3>Tap, tap, found</h3><p>No dragging across the screen. Tap the first letter of a word, then the last. Word Loupe marks the word and crosses it off the list. Need a little help? A hint shows you where a word begins.</p></div>
-<div class="buehne"><div class="handy"><img src="bilder/spiel.webp" alt="A Word Loupe puzzle about Christmas Market in large letters: the words Carol and Glow are marked, below the word list" width="540" height="1173" loading="lazy"></div></div></div>
+<div class="buehne"><div class="handy"><img src="bilder/handy/spiel.webp" alt="A Word Loupe puzzle about Christmas Market in large letters: the words Carol and Glow are marked, below the word list" width="540" height="1273" loading="lazy"></div></div></div>
 
 <div class="funktion"><div class="text"><h3>Text as big as you like</h3><p>Choose from three text sizes up to Huge. Word Loupe also follows the text size you set on your phone, and a calm dark mode makes every letter easy to read in the evening.</p></div>
-<div class="buehne"><div class="handy"><img src="bilder/schrift.webp" alt="Choosing the text size: Large, Very large or Huge" width="540" height="1173" loading="lazy"></div></div></div>
+<div class="buehne"><div class="handy"><img src="bilder/handy/schrift.webp" alt="Choosing the text size: Large, Very large or Huge" width="540" height="1273" loading="lazy"></div></div></div>
 
 <div class="funktion"><div class="text"><h3>No timer, and a picture for your album</h3><p>There is no clock and no score to beat. When you are done, share your result with your family in a message. Every solved daily puzzle adds a little picture to your album, so week by week your collection grows.</p></div>
-<div class="buehne"><div class="handy"><img src="bilder/geloest.webp" alt="Well done! All 5 words found, with the result to share and a new picture in the album" width="540" height="1173" loading="lazy"></div></div></div>
+<div class="buehne"><div class="handy"><img src="bilder/handy/geloest.webp" alt="Well done! All 5 words found, with the result to share and a new picture in the album" width="540" height="1273" loading="lazy"></div></div></div>
 
 <div class="funktion"><div class="text"><h3>Puzzles for special days</h3><p>From 1 December an Advent calendar opens a new door every day, each with a Christmas word search. In spring there is an Easter egg hunt, and on Mother’s Day, Father’s Day and Grandparents Day a puzzle to solve together with your family. Word Loupe knows the dates for your country.</p><p><a href="#holidays">See all holiday puzzles</a></p></div>
-<div class="buehne"><div class="handy"><img src="bilder/advent.webp" alt="The Advent calendar in Word Loupe: a Christmas tree picture, then doors 1 to 12, the first four already opened" width="540" height="1169" loading="lazy"></div></div></div>
+<div class="buehne"><div class="handy"><img src="bilder/handy/advent.webp" alt="The Advent calendar in Word Loupe: a Christmas tree picture, then doors 1 to 12, the first four already opened" width="540" height="1269" loading="lazy"></div></div></div>
 
 <div class="funktion"><div class="text"><h3>Today’s puzzle on your home screen</h3><p>Add the Word Loupe widget to your home screen. It shows today’s theme, how many words are still waiting and your week at a glance. One tap opens the puzzle. Light during the day, a soft sage green in dark mode.</p><p class="leise">For iPhone, iPad and Android.</p></div>
 <div class="buehne widget-bilder"><img src="bilder/widget-hell.webp" alt="The Word Loupe widget in light mode: Today’s puzzle, The Nativity, 5 words are waiting, and the days of the week" width="800" height="380" loading="lazy"><img src="bilder/widget-dunkel.webp" alt="The same widget in dark mode in soft sage green" width="800" height="380" loading="lazy"></div></div>
@@ -286,10 +286,10 @@ def seite():
 <h2 id="titel-feste">Holiday puzzles for your country</h2>
 <p class="einleitung">Throughout the year Word Loupe brings extra puzzles for special days. Some are for everyone, some only for the countries that celebrate them. You can choose your country in Settings under “Holidays”.</p>
 <ul class="fest-bilder">
-<li><div class="handy klein"><img src="bilder/advent-start.webp" alt="Start screen in December with the Advent Calendar: door 5 is open" width="420" height="909" loading="lazy"></div><p>Advent Calendar</p></li>
-<li><div class="handy klein"><img src="bilder/ostern.webp" alt="Easter Egg Hunt: a basket of painted eggs, three of nine eggs found" width="420" height="909" loading="lazy"></div><p>Easter Egg Hunt</p></li>
-<li><div class="handy klein"><img src="bilder/muttertag.webp" alt="Start screen with the special Mother’s Day Puzzle and a button to play together" width="420" height="909" loading="lazy"></div><p>Mother’s Day Puzzle</p></li>
-<li><div class="handy klein"><img src="bilder/sommer.webp" alt="Summer Getaway: eight travel puzzles you can keep for offline play" width="420" height="909" loading="lazy"></div><p>Summer Getaway</p></li>
+<li><div class="handy klein"><img src="bilder/handy/advent-start.webp" alt="Start screen in December with the Advent Calendar: door 5 is open" width="420" height="987" loading="lazy"></div><p>Advent Calendar</p></li>
+<li><div class="handy klein"><img src="bilder/handy/ostern.webp" alt="Easter Egg Hunt: a basket of painted eggs, three of nine eggs found" width="420" height="987" loading="lazy"></div><p>Easter Egg Hunt</p></li>
+<li><div class="handy klein"><img src="bilder/handy/muttertag.webp" alt="Start screen with the special Mother’s Day Puzzle and a button to play together" width="420" height="987" loading="lazy"></div><p>Mother’s Day Puzzle</p></li>
+<li><div class="handy klein"><img src="bilder/handy/sommer.webp" alt="Summer Getaway: eight travel puzzles you can keep for offline play" width="420" height="987" loading="lazy"></div><p>Summer Getaway</p></li>
 </ul>
 <div class="tabelle"><table><caption>All holiday puzzles</caption>
 <thead><tr><th scope="col">Puzzle</th><th scope="col">When</th><th scope="col">Where</th></tr></thead>
@@ -309,7 +309,7 @@ def seite():
 </ul>
 <p class="leise">The purchase carries over to a new phone with the same Apple or Google account.</p>
 </div>
-<div class="buehne"><div class="handy"><img src="bilder/werbefrei.webp" alt="The purchase screen in the app: Word Loupe without ads, pay once, ad-free forever and playable without internet" width="540" height="1173" loading="lazy"></div></div>
+<div class="buehne"><div class="handy"><img src="bilder/handy/werbefrei.webp" alt="The purchase screen in the app: Word Loupe without ads, pay once, ad-free forever and playable without internet" width="540" height="1273" loading="lazy"></div></div>
 </div></section>
 
 <section class="abschnitt" id="questions" aria-labelledby="titel-fragen"><div class="huelle">

@@ -231,3 +231,62 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
 .presse-galerie{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .presse-galerie img{display:block;border-radius:1rem;box-shadow:var(--schatten)}
 @media (max-width:52rem){.fakten div,.entwicklerin{grid-template-columns:1fr}.entwicklerin figure{max-width:16rem}.presse-galerie{grid-template-columns:repeat(2,1fr)}}
+
+/* Deutsche Seiten der Firma: grün statt blau (Kontraste ≥ 7:1) */
+.gruen{--akzent:#22544A;--tief:#1E4A41;--tief-leise:#D8E8E2;--zart:#E6EFEA;--zart2:#D5E5DD;--linie:#CFDDD6;--grund:#F5F8F6;--text:#16261F;--leise:#33473F}
+@media (prefers-color-scheme: dark){.gruen{--akzent:#8FD0BF;--akzent-text:#10201C;--tief:#0E1B17;--zart:#15241F;--zart2:#1B2E27;--linie:#2E4A40;--grund:#0F1714;--text:#EEF3F0;--leise:#C2D2CA}}
+@media (prefers-contrast: more){.gruen{--akzent:#0F3B33;--tief:#0F3B33;--grund:#FFFFFF;--zart:#FFFFFF;--linie:#000000;--text:#000000;--leise:#111111}}
+.gruen .held-bild::before{background:radial-gradient(circle at 40% 35%,#4E8A78 0%,#22544A 55%,#1E4A41 100%)}
+.vorzeige-text .klein{font-size:1rem;margin-top:1.5rem}
+.vorzeige-text h3 + p{margin-bottom:.75rem}
+.vorzeige-text h3:not(:first-of-type){margin-top:2rem}
+.zwei-karten{display:grid;gap:1rem}
+@media (min-width:48rem){.zwei-karten{grid-template-columns:1fr 1fr}}
+.karte-einfach{background:var(--flaeche);border:1px solid var(--linie);border-radius:1.5rem;padding:1.75rem}
+.karte-einfach h2{font-size:1.5rem}
+.karte-einfach p{color:var(--leise);margin:0}
+
+/* Große App-Reihen auf den Startseiten */
+.apps-kopf{padding:4.5rem 0 1rem}
+.apps-kopf h2{font-size:clamp(2.2rem,1.4rem + 3vw,3.6rem)}
+.app-reihe{--tint:var(--zart);--kreis:var(--akzent);background:var(--tint);padding:5rem 0;overflow:hidden}
+.app-reihe.sand{--tint:#F7EEE1;--kreis:#E8C9A0}
+.app-reihe.himmel{--tint:#E7EEF8;--kreis:#A9C3E6}
+.app-reihe.flieder{--tint:#F1EAF6;--kreis:#D6C3EA}
+.app-reihe.garten{--tint:#EAF2E6;--kreis:#B9D6AC}
+.app-reihe.blau{--tint:#E5EDF7;--kreis:#9EBCE3}
+@media (prefers-color-scheme: dark){.app-reihe,.app-reihe.sand,.app-reihe.himmel,.app-reihe.flieder,.app-reihe.garten,.app-reihe.blau{--tint:var(--zart);--kreis:var(--zart2)}}
+@media (prefers-contrast: more){.app-reihe{--tint:var(--grund);border-top:2px solid var(--linie)}}
+.app-reihe-raster{display:grid;gap:2.5rem;align-items:center}
+@media (min-width:56rem){.app-reihe-raster{grid-template-columns:1fr 1fr;gap:4rem}
+  .app-reihe.gespiegelt .app-reihe-text{order:2}}
+.app-name{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;font-weight:700;font-size:1.5rem;margin:0 0 1rem}
+.app-name img{border-radius:22%;box-shadow:var(--schatten)}
+.app-reihe h3{font-size:clamp(2rem,1.3rem + 2.6vw,3.2rem);margin:0 0 1rem;line-height:1.1}
+.app-reihe-text > p{font-size:1.25rem;color:var(--leise);max-width:32rem}
+.haekchen{list-style:none;margin:1.25rem 0 1.75rem;padding:0;display:grid;gap:.5rem}
+.haekchen li{position:relative;padding-left:2.1rem;font-weight:600}
+.haekchen li::before{content:"";position:absolute;left:.15rem;top:.55rem;width:1.05rem;height:.55rem;border-left:3px solid var(--akzent);border-bottom:3px solid var(--akzent);transform:rotate(-45deg)}
+.app-reihe-bild{position:relative;display:grid;place-items:center;min-height:26rem;perspective:1600px}
+.app-reihe-bild .kreis{position:absolute;width:min(30rem,90%);aspect-ratio:1;border-radius:50%;background:var(--kreis);opacity:.55}
+.app-reihe .geraet{width:min(17rem,70vw)}
+.app-reihe.gespiegelt .geraet{transform:rotateY(18deg) rotateX(6deg) rotateZ(-2deg)}
+.app-reihe .illustration{position:relative;width:min(26rem,90%);height:auto}
+
+/* Bewegung beim Scrollen: nur wo der Browser es kann und „Bewegung reduzieren“ aus ist. Ohne das bleibt alles ruhig sichtbar. */
+@media (prefers-reduced-motion: no-preference){
+@supports (animation-timeline: view()){
+  .app-reihe .geraet,.app-reihe .illustration{animation:reinDrehen linear both;animation-timeline:view();animation-range:entry 5% cover 45%}
+  .app-reihe.gespiegelt .geraet{animation-name:reinDrehenGespiegelt}
+  .app-reihe-bild .kreis{animation:kreisWachsen linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  .app-reihe-text{animation:reinSchieben linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+  .held-bild .geraet{animation:heldDrehen linear both;animation-timeline:scroll(root);animation-range:0 60vh}
+  .versprechen li{animation:reinSchieben linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+}}
+@keyframes reinDrehen{from{opacity:0;transform:translateY(6rem) rotateY(-40deg) rotateX(12deg) rotateZ(8deg) scale(.9)}
+  to{opacity:1;transform:rotateY(-18deg) rotateX(6deg) rotateZ(2deg)}}
+@keyframes reinDrehenGespiegelt{from{opacity:0;transform:translateY(6rem) rotateY(40deg) rotateX(12deg) rotateZ(-8deg) scale(.9)}
+  to{opacity:1;transform:rotateY(18deg) rotateX(6deg) rotateZ(-2deg)}}
+@keyframes kreisWachsen{from{transform:translateY(4rem) scale(.7)}to{transform:translateY(-4rem) scale(1.1)}}
+@keyframes reinSchieben{from{opacity:0;transform:translateY(3rem)}to{opacity:1;transform:none}}
+@keyframes heldDrehen{from{transform:rotateY(-18deg) rotateX(6deg) rotateZ(2deg)}to{transform:rotateY(-4deg) rotateX(2deg) rotateZ(0deg) translateY(3rem) scale(1.04)}}
