@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Gärtnermond-Ratgeberseiten (lupenapps.com/gaertnermond/<thema>/) für Google und KI-Suche.
+
+Jede Seite beantwortet eine echte Suchfrage im ersten Satz, zeigt ein Bild aus der App,
+hat Fragen und Antworten (schema.org FAQPage) und einen Hinweis zum Store-Start.
+Aufruf im Hauptordner:  python3 _werkzeug/gaertnermond_ratgeber.py
+Schreibt gaertnermond/<thema>/index.html. Danach python3 _werkzeug/bauen.py für die Sitemap.
+
+Am Store-Start: PLAY und APPSTORE eintragen, dann erscheinen Store-Knöpfe statt des Hinweises.
+Neue Seite: in SEITEN eintragen, auf gaertnermond/index.html (Abschnitt „Gartenwissen“)
+und in gaertnermond/llms.txt verlinken.
+Der Mondkalender ist überliefertes Gärtnerwissen, keine Wissenschaft: so formulieren.
+"""
+import datetime
+import html
+import json
+import pathlib
+
+WURZEL = pathlib.Path(__file__).resolve().parent.parent / "gaertnermond"
+BASIS = "https://lupenapps.com/gaertnermond/"
+PLAY = ""      # z. B. https://play.google.com/store/apps/details?id=...
+APPSTORE = ""  # https://apps.apple.com/app/id6842170813 (erst ab Store-Start)
+
+ERSCHIENEN = "2026-12-15"
+STAND = datetime.date.today()
+MONATE = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+AUTORIN = {"@type": "Person", "name": "Caroline Tomanik", "jobTitle": "App-Entwicklerin",
+           "url": "https://lupenapps.com/", "address": {"@type": "PostalAddress", "addressCountry": "AT"}}
+VERLAG = {"@type": "Organization", "@id": "https://lupenapps.com/#organisation", "name": "Lupen-Apps",
+          "legalName": "Immografik e.U.", "url": "https://lupenapps.com/"}
+APP = {"@type": "MobileApplication", "name": "Gärtnermond – Mondkalender", "url": BASIS,
+       "operatingSystem": "Android, iOS", "applicationCategory": "LifestyleApplication",
+       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+
+
+def store_teil(schluss=False):
+    if PLAY and APPSTORE:
+        return (f'<div class="btns"><a class="btn" href="{APPSTORE}">Im App Store laden</a>'
+                f'<a class="btn hell" href="{PLAY}">Bei Google Play laden</a></div>')
+    if schluss:
+        return ('<p>Gärtnermond erscheint im Jänner 2027 kostenlos bei Google Play und im App Store, '
+                'für Deutschland, Österreich und die Schweiz.</p><p><a class="btn" href="../">Mehr über Gärtnermond</a></p>')
+    return ('<p class="bald">Gärtnermond erscheint im Jänner 2027, kostenlos für Android und iPhone. '
+            '<a href="../">Mehr über die App</a></p>')
+
+
+SEITEN = [
+    {
+        "pfad": "mondkalender-wurzeltag-blatttag",
+        "kurz": "Wurzel-, Blatt-, Blüten- und Fruchttage",
+        "titel": "Wurzeltag, Blatttag, Fruchttag einfach erklärt | Gärtnermond",
+        "beschreibung": "Was bedeuten Wurzeltag, Blatttag, Blütentag und Fruchttag im Mondkalender? Welches Gemüse passt zu welchem Tag, und wie oft kommen sie? Einfach erklärt.",
+        "h1": "Wurzeltag, Blatttag, Blütentag, Fruchttag: was bedeutet das?",
+        "einstieg": "Im Mondkalender für den Garten hat jeder Tag einen Typ: Wurzeltag, Blatttag, Blütentag oder Fruchttag. Er hängt davon ab, in welchem Tierkreiszeichen der Mond gerade steht. Nach altem Gärtnerwissen sät und pflanzt man an diesen Tagen das, was man später ernten will: Karotten an Wurzeltagen, Salat an Blatttagen, Blumen an Blütentagen, Tomaten an Fruchttagen.",
+        "bild": ("02_kalender.webp", "Mondkalender in der App Gärtnermond mit Wochenübersicht: je höher der Balken, desto heller der Mond, darunter der Tagestyp"),
+        "abschnitte": [
+            ("Welcher Tag passt zu welchen Pflanzen?", [
+                '<ul><li><strong>Wurzeltag</strong> (Mond in Stier, Jungfrau, Steinbock): Karotten, Radieschen, Zwiebeln, Kartoffeln, Rote Rüben.</li>'
+                '<li><strong>Blatttag</strong> (Mond in Krebs, Skorpion, Fische): Salat, Spinat, Kräuter, Kohl, Mangold. Auch gut zum Gießen.</li>'
+                '<li><strong>Blütentag</strong> (Mond in Zwillinge, Waage, Wassermann): Blumen und Blumenzwiebeln, Brokkoli, Blumenkohl.</li>'
+                '<li><strong>Fruchttag</strong> (Mond in Widder, Löwe, Schütze): Tomaten, Bohnen, Erbsen, Zucchini, Gurken, Beeren und Obstbäume.</li></ul>',
+            ]),
+            ("Wie oft kommt jeder Tag?", [
+                "Der Mond wandert in etwa 27 Tagen einmal durch alle zwölf Tierkreiszeichen und bleibt jeweils zwei bis drei Tage in einem Zeichen. Darum kommt jeder Tagestyp ungefähr alle neun Tage wieder, meist zwei oder drei Tage am Stück.",
+                "Wer einen passenden Tag verpasst, muss also nicht lange warten. Und wenn das Wetter nicht mitspielt, geht das Wetter vor.",
+            ]),
+            ("Zunehmender und abnehmender Mond", [
+                "Neben dem Tagestyp achten viele auf die Mondphase. Nach der Überlieferung wächst bei <strong>zunehmendem Mond</strong> alles Oberirdische besonders gut. Der <strong>abnehmende Mond</strong> gilt als gute Zeit für Wurzelgemüse, Rückschnitt und Unkrautjäten. Der <strong>Vollmond</strong> gilt als guter Erntetag für Kräuter, der <strong>Neumond</strong> als Ruhetag zum Planen.",
+            ]),
+            ("Warum zeigen Mondkalender manchmal verschiedene Tage?", [
+                "Nicht alle Kalender rechnen gleich. Manche richten sich nach den Sternbildern am Himmel, andere nach den zwölf gleich großen Tierkreiszeichen. Deshalb kann ein Tag im einen Kalender noch ein Blatttag sein und im anderen schon ein Blütentag. Gärtnermond rechnet mit den Tierkreiszeichen, wie viele verbreitete Mondkalender im deutschsprachigen Raum.",
+                "Wichtig ist: Der Mondkalender ist überliefertes Gärtnerwissen und keine wissenschaftliche Regel. Viele arbeiten gern danach, weil er Ordnung ins Gartenjahr bringt.",
+            ]),
+            ("So zeigt es Gärtnermond", [
+                "Gärtnermond zeigt jeden Morgen auf der Startseite, welcher Tag heute ist und wofür er sich eignet. Im Mondkalender sehen Sie die ganze Woche auf einen Blick. Wenn Sie Ihre Pflanzen in „Mein Garten“ eintragen, schlägt die App passende Aufgaben für genau diese Pflanzen vor.",
+            ]),
+        ],
+        "fragen": [
+            ("Was ist ein Wurzeltag?", "An einem Wurzeltag steht der Mond in Stier, Jungfrau oder Steinbock. Nach dem Mondkalender ist er gut zum Säen und Pflanzen von Wurzelgemüse wie Karotten, Radieschen, Zwiebeln und Kartoffeln."),
+            ("Welche Tage sind gut für Tomaten?", "Tomaten gehören zu den Fruchtpflanzen. Nach dem Mondkalender sät und pflanzt man sie an Fruchttagen, wenn der Mond in Widder, Löwe oder Schütze steht. Ins Freie dürfen Tomaten aber erst nach den Eisheiligen Mitte Mai."),
+            ("Muss ich mich genau an den Mondkalender halten?", "Nein. Der Mondkalender ist eine Überlieferung und keine feste Regel. Wetter, Boden und Jahreszeit sind wichtiger. Wer einen passenden Tag verpasst, findet meist in einer Woche den nächsten."),
+        ],
+    },
+    {
+        "pfad": "eisheilige",
+        "kurz": "Eisheilige 2027: wann auspflanzen?",
+        "titel": "Eisheilige 2027: Wann darf ich auspflanzen? | Gärtnermond",
+        "beschreibung": "Die Eisheiligen sind 2027 vom 11. bis 15. Mai. Was danach ins Freie darf, was früher raus kann und wie Sie Pflanzen vor Spätfrost schützen.",
+        "h1": "Eisheilige 2027: Wann darf ich auspflanzen?",
+        "einstieg": "Die Eisheiligen sind 2027 von Dienstag, 11. Mai, bis Samstag, 15. Mai. Nach alter Gärtnerregel kommen frostempfindliche Pflanzen wie Tomaten, Zucchini, Gurken, Basilikum und Balkonblumen erst danach ins Freie, also ab Sonntag, 16. Mai 2027. Bis dahin kann es in klaren Nächten noch Frost geben.",
+        "bild": ("06_bauernregel.webp", "Lostag Pankratius in der App Gärtnermond mit der Bauernregel Pankraz, Servaz, Bonifaz machen erst dem Sommer Platz und einer kurzen Erklärung"),
+        "abschnitte": [
+            ("Die Eisheiligen 2027 im Überblick", [
+                '<ul><li><strong>Dienstag, 11. Mai:</strong> Mamertus</li>'
+                '<li><strong>Mittwoch, 12. Mai:</strong> Pankratius</li>'
+                '<li><strong>Donnerstag, 13. Mai:</strong> Servatius</li>'
+                '<li><strong>Freitag, 14. Mai:</strong> Bonifatius</li>'
+                '<li><strong>Samstag, 15. Mai:</strong> Sophie, die „Kalte Sophie“</li></ul>',
+                "In Norddeutschland zählt man meist Mamertus bis Servatius, in Süddeutschland, Österreich und der Schweiz Pankratius bis zur Kalten Sophie.",
+            ]),
+            ("Was erst nach den Eisheiligen raus darf", [
+                "<ul><li>Tomaten (Paradeiser), Paprika und Chili</li><li>Gurken, Zucchini und Kürbis</li><li>Bohnen (Fisolen), die man jetzt auch direkt säen kann</li><li>Basilikum</li><li>Geranien, Fuchsien und andere Balkonblumen</li><li>Kübelpflanzen aus dem Winterquartier</li></ul>",
+            ]),
+            ("Was schon früher ins Beet kann", [
+                "Salat, Radieschen, Spinat, Erbsen, Zwiebeln und Kohlrabi vertragen etwas Kälte und können schon im April ins Freie. In kalten Nächten hilft ein Vlies.",
+            ]),
+            ("Stimmt die Regel noch?", [
+                "Die Eisheiligen gehen auf eine Wetterbeobachtung zurück: Mitte Mai strömt oft noch einmal kalte Luft aus dem Norden ein. Weil der Kalender 1582 umgestellt wurde, lagen die alten Termine nach heutigem Kalender eigentlich um den 20. Mai. Verlassen Sie sich deshalb nicht nur auf das Datum, sondern schauen Sie auf die Wettervorhersage für Ihren Ort.",
+            ]),
+            ("So schützen Sie Pflanzen vor Spätfrost", [
+                "<ul><li><strong>Abhärten:</strong> Jungpflanzen ein bis zwei Wochen vorher tagsüber nach draußen stellen und abends wieder hereinholen.</li><li><strong>Abdecken:</strong> In Frostnächten Gartenvlies über Beet und Töpfe legen.</li><li><strong>Töpfe an die Hauswand:</strong> Dort ist es nachts ein paar Grad wärmer.</li><li><strong>Abends gießen vermeiden</strong>, wenn Frost angesagt ist.</li></ul>",
+                "Gärtnermond warnt Sie, wenn in der Nacht an Ihrem Ort Frost droht. Dafür geben Sie nur Ihre Postleitzahl ein. Die Wetterdaten kommen vom norwegischen Wetterdienst MET Norway.",
+            ]),
+        ],
+        "fragen": [
+            ("Wann sind die Eisheiligen 2027?", "Die Eisheiligen sind 2027 vom 11. bis 15. Mai: Mamertus am Dienstag, Pankratius am Mittwoch, Servatius am Donnerstag, Bonifatius am Freitag und die Kalte Sophie am Samstag."),
+            ("Wann darf ich Tomaten 2027 auspflanzen?", "Nach der alten Regel ab dem 16. Mai 2027, nach der Kalten Sophie. Schauen Sie trotzdem auf die Vorhersage: Wenn noch Nachtfrost angesagt ist, warten Sie ein paar Tage oder decken Sie die Pflanzen ab."),
+            ("Was bedeutet Kalte Sophie?", "Die Kalte Sophie ist der 15. Mai, der letzte Tag der Eisheiligen. Die Bauernregel sagt: „Die kalte Sophie macht alles hie.“ Danach gilt die Gefahr von Nachtfrost als vorbei."),
+        ],
+    },
+    {
+        "pfad": "gemuese-balkon",
+        "kurz": "Gemüse für den Balkon",
+        "titel": "Gemüse für den Balkon: 10 einfache Sorten | Gärtnermond",
+        "beschreibung": "Welches Gemüse wächst gut auf dem Balkon? 10 einfache Sorten für Topf und Kasten, mit Tipps zu Topfgröße, Erde, Sonne und Gießen. Auch für Anfänger.",
+        "h1": "Gemüse für den Balkon: 10 einfache Sorten für Anfänger",
+        "einstieg": "Auf dem Balkon wachsen vor allem Pflücksalat, Radieschen, Kräuter, Balkontomaten, Chili, Erdbeeren, Mangold und Buschbohnen gut. Sie brauchen wenig Platz, kommen mit Töpfen und Kästen zurecht und bringen schnell etwas zum Ernten. Wichtig sind ein Topf mit Abzugsloch, gute Erde und regelmäßiges Gießen.",
+        "bild": ("03_garten.webp", "Liste Mein Garten in der App Gärtnermond mit Basilikum, Erdbeere, Karotte, Pflücksalat, Tomate und Zucchini"),
+        "abschnitte": [
+            ("10 Gemüse und Kräuter, die auf dem Balkon gut gelingen", [
+                "<ol><li><strong>Pflücksalat:</strong> wächst schnell, Sie ernten immer nur die äußeren Blätter. Verträgt auch Halbschatten.</li>"
+                "<li><strong>Radieschen:</strong> nach vier bis sechs Wochen erntereif, ideal für den Balkonkasten.</li>"
+                "<li><strong>Schnittlauch und Petersilie:</strong> genügsam, kommen jedes Jahr wieder oder lassen sich leicht nachsäen.</li>"
+                "<li><strong>Basilikum:</strong> mag es warm und sonnig, erst nach den Eisheiligen nach draußen.</li>"
+                "<li><strong>Balkon- und Cocktailtomaten:</strong> kleine Sorten passen in einen Topf ab etwa 10 Litern. Brauchen viel Sonne und Wasser.</li>"
+                "<li><strong>Chili und Paprika:</strong> wärmeliebend, ideal für Südbalkone.</li>"
+                "<li><strong>Erdbeeren:</strong> im Kasten oder in der Hängeampel, hängende Sorten sparen Platz.</li>"
+                "<li><strong>Mangold:</strong> robust und bunt, liefert vom Frühsommer bis in den Herbst.</li>"
+                "<li><strong>Buschbohnen:</strong> brauchen keine Rankhilfe und tragen reichlich.</li>"
+                "<li><strong>Kapuzinerkresse:</strong> Blüten und Blätter sind essbar und würzig, und sie zieht Insekten an.</li></ol>",
+            ]),
+            ("Welcher Balkon für welches Gemüse?", [
+                "<ul><li><strong>Südbalkon, viel Sonne:</strong> Tomaten, Chili, Paprika, Basilikum, Erdbeeren.</li><li><strong>Ost- oder Westbalkon:</strong> fast alles, besonders Salat, Mangold, Bohnen, Radieschen.</li><li><strong>Nordbalkon, eher schattig:</strong> Pflücksalat, Petersilie, Schnittlauch, Minze, Spinat.</li></ul>",
+            ]),
+            ("Tipps für Topf, Erde und Gießen", [
+                "<ul><li>Jeder Topf braucht ein <strong>Abzugsloch</strong>, sonst faulen die Wurzeln.</li><li>Nehmen Sie <strong>Gemüse- oder Kübelpflanzenerde</strong>, keine Gartenerde.</li><li>Größere Töpfe trocknen langsamer aus. Für Tomaten und Zucchini lieber zu groß als zu klein.</li><li>An heißen Tagen <strong>morgens oder abends gießen</strong>, nicht in der Mittagssonne. Töpfe in der Sonne brauchen im Sommer oft täglich Wasser.</li><li>Ab dem Frühsommer alle ein bis zwei Wochen etwas <strong>Flüssigdünger</strong> für Gemüse.</li></ul>",
+            ]),
+            ("So hilft Gärtnermond auf dem Balkon", [
+                "In Gärtnermond wählen Sie Balkon, Terrasse oder Garten und tragen Ihre Pflanzen in eine einfache Liste ein. Die App sagt Ihnen, wann Sie säen, auspflanzen, düngen oder ernten können. An heißen Tagen erinnert sie ans Gießen der Töpfe, und vor Frostnächten warnt sie rechtzeitig.",
+            ]),
+        ],
+        "fragen": [
+            ("Welches Gemüse ist für Anfänger auf dem Balkon am einfachsten?", "Pflücksalat, Radieschen, Schnittlauch und Buschbohnen gelingen fast immer. Sie wachsen schnell und brauchen wenig Pflege."),
+            ("Wie groß muss ein Topf für Tomaten sein?", "Für kleine Balkontomaten reichen etwa 10 Liter, für normale Tomatenpflanzen besser 20 Liter und mehr. In größeren Töpfen trocknet die Erde weniger schnell aus."),
+            ("Wann kann ich auf dem Balkon mit dem Gemüse anfangen?", "Salat, Radieschen und Spinat können ab März oder April in den Kasten. Wärmeliebende Pflanzen wie Tomaten, Chili und Basilikum kommen erst nach den Eisheiligen Mitte Mai nach draußen."),
+        ],
+    },
+    {
+        "pfad": "bauernregeln",
+        "kurz": "Bauernregeln und Lostage im Gartenjahr",
+        "titel": "Bauernregeln für den Garten: Lostage im Jahr | Gärtnermond",
+        "beschreibung": "Die wichtigsten Bauernregeln und Lostage fürs Gartenjahr, von Lichtmess über die Eisheiligen und Siebenschläfer bis Martini, mit Spruch und kurzer Erklärung.",
+        "h1": "Bauernregeln und Lostage: was sie für Ihren Garten bedeuten",
+        "einstieg": "Lostage sind feste Tage im Jahr, an denen man früher das Wetter beobachtet und Gartenarbeiten geplant hat. Die bekanntesten für den Garten sind Mariä Lichtmess, die Eisheiligen, die Schafskälte, Johanni, der Siebenschläfer, Michaeli und Martini. Zu jedem gibt es eine Bauernregel, die sich leicht merken lässt.",
+        "bild": ("06_bauernregel.webp", "Lostag Pankratius in der App Gärtnermond mit Bauernregel und Erklärung"),
+        "abschnitte": [
+            ("Die wichtigsten Lostage im Gartenjahr", [
+                "<ul>"
+                "<li><strong>2. Februar, Mariä Lichtmess:</strong> „Ist’s an Lichtmess hell und rein, wird ein langer Winter sein.“ Die Tage werden spürbar länger. Zeit, Saatgut zu sichten und Paprika und Chili vorzuziehen.</li>"
+                "<li><strong>11. bis 15. Mai, Eisheilige:</strong> „Pankraz, Servaz, Bonifaz machen erst dem Sommer Platz.“ Bis dahin kann es nachts noch frieren. Frostempfindliche Pflanzen bleiben geschützt.</li>"
+                "<li><strong>15. Mai, Kalte Sophie:</strong> „Die kalte Sophie macht alles hie.“ Danach dürfen Tomaten, Zucchini, Basilikum und Balkonblumen nach draußen.</li>"
+                "<li><strong>Mitte Juni, Schafskälte:</strong> Oft ein kühler Rückfall. Junge Pflanzen vor kaltem Wind schützen, Kübel nicht zu nass halten.</li>"
+                "<li><strong>24. Juni, Johanni:</strong> „Vor Johanni bitt’ um Regen, nachher kommt er ungelegen.“ Ende der Spargel- und Rhabarberernte. Hecken können jetzt geschnitten werden.</li>"
+                "<li><strong>27. Juni, Siebenschläfer:</strong> „Das Wetter am Siebenschläfertag sieben Wochen bleiben mag.“ Das Wetter um diese Zeit gibt oft die Richtung für den Hochsommer vor.</li>"
+                "<li><strong>29. September, Michaeli:</strong> „Wenn Michael viel Eicheln bringt, dann viel Schnee im Winter klingt.“ Zeit für Blumenzwiebeln: Tulpen, Narzissen und Krokusse setzen.</li>"
+                "<li><strong>11. November, Martini:</strong> „Wenn um Martini Nebel sind, wird der Winter meist gelind.“ Empfindliche Kübelpflanzen sollten jetzt im Winterquartier sein.</li>"
+                "</ul>",
+            ]),
+            ("Stimmen Bauernregeln?", [
+                "Manche Regeln haben einen wahren Kern. Die Eisheiligen und die Schafskälte beschreiben Kälterückfälle, die in Mitteleuropa im Mai und Juni tatsächlich oft vorkommen. Beim Siebenschläfer sagen Wetterkundige: Die Wetterlage, die sich Ende Juni und Anfang Juli einstellt, hält sich häufig einige Wochen.",
+                "Andere Regeln sind eher Spruch als Vorhersage. Als Merkhilfe fürs Gartenjahr sind sie trotzdem praktisch: Sie erinnern daran, wann es Zeit für welche Arbeit ist.",
+            ]),
+            ("Bauernregeln in Gärtnermond", [
+                "Gärtnermond zeigt an jedem Lostag den passenden Spruch mit einer kurzen Erklärung, was er für Garten, Terrasse und Balkon bedeutet. So verpassen Sie weder die Eisheiligen noch die Zeit für die Blumenzwiebeln.",
+            ]),
+        ],
+        "fragen": [
+            ("Was ist ein Lostag?", "Ein Lostag ist ein fester Tag im Jahr, an dem man früher das Wetter beobachtet hat, um daraus auf die kommenden Wochen zu schließen. Zu vielen Lostagen gibt es eine Bauernregel."),
+            ("Was sagt die Siebenschläfer-Regel?", "„Das Wetter am Siebenschläfertag sieben Wochen bleiben mag.“ Gemeint ist: Das Wetter um den 27. Juni gibt oft die Richtung für den Hochsommer vor. Wetterkundige schauen dafür eher auf die Tage bis Anfang Juli."),
+            ("Wann ist die Schafskälte?", "Die Schafskälte ist ein Kälterückfall, der oft um den 11. bis 20. Juni kommt. Junge Pflanzen sollten dann vor kaltem Wind geschützt werden."),
+        ],
+    },
+    {
+        "pfad": "guter-mondkalender",
+        "kurz": "Woran Sie einen guten Mondkalender erkennen",
+        "titel": "Guter Mondkalender für den Garten: 7 Punkte | Gärtnermond",
+        "beschreibung": "Woran Sie einen guten Mondkalender und eine gute Garten-App erkennen: 7 Punkte zum Prüfen, von Lesbarkeit über Datenschutz bis zu fairen Kosten.",
+        "h1": "Woran Sie einen guten Mondkalender für den Garten erkennen",
+        "einstieg": "Ein guter Mondkalender für den Garten zeigt auf einen Blick, welcher Tag heute ist und was Sie an diesem Tag tun können. Er passt zu Ihrem Ort und Ihren Pflanzen, ist gut lesbar und ehrlich darüber, dass er überliefertes Wissen wiedergibt. Bei einer App kommen Datenschutz und faire Kosten dazu.",
+        "bild": ("01_heute.webp", "Startseite der App Gärtnermond: Mittwoch, 12. Mai, Mond zu 41 Prozent beleuchtet, Fruchttag, Wetter und die Aufgaben für heute"),
+        "abschnitte": [
+            ("7 Punkte, auf die Sie achten können", [
+                "<ol>"
+                "<li><strong>Ein Blick genügt.</strong> Mondphase und Tagestyp (Wurzel, Blatt, Blüte, Frucht) stehen sofort da, ohne Suchen.</li>"
+                "<li><strong>Er sagt, was zu tun ist.</strong> Nicht nur „Fruchttag“, sondern zum Beispiel: „Heute Tomaten setzen.“ Am besten passend zu Ihren eigenen Pflanzen.</li>"
+                "<li><strong>Er kennt Ihren Ort.</strong> Frost und Hitze sind in Kärnten anders als an der Nordsee. Eine Frostwarnung für Ihre Gegend ist mehr wert als jede Regel.</li>"
+                "<li><strong>Er ist ehrlich.</strong> Der Mondkalender ist Überlieferung, keine Wissenschaft. Ein guter Kalender sagt das offen.</li>"
+                "<li><strong>Er ist gut lesbar.</strong> Große Schrift, starke Kontraste, auf Wunsch Vorlesen. Draußen im Garten zählt das doppelt.</li>"
+                "<li><strong>Ihre Daten bleiben bei Ihnen.</strong> Für einen Gartenkalender braucht es kein Konto und keine E-Mail-Adresse.</li>"
+                "<li><strong>Faire Kosten.</strong> Kostenlos nutzbar, und wer mehr will, zahlt einmal statt jeden Monat.</li>"
+                "</ol>",
+            ]),
+            ("So erfüllt Gärtnermond diese Punkte", [
+                "<ul>"
+                "<li>Die Startseite zeigt jeden Morgen Mondphase, Tagestyp, Wetter und bis zu drei Aufgaben für heute.</li>"
+                "<li>In „Mein Garten“ tragen Sie aus fast 100 Gemüsen, Kräutern, Blumen und Obstsorten Ihre eigenen Pflanzen ein.</li>"
+                "<li>Mit Ihrer Postleitzahl warnt die App vor Frost in der Nacht und erinnert an heißen Tagen ans Gießen der Töpfe.</li>"
+                "<li>Alle Mondtexte sind als altes Gärtnerwissen gekennzeichnet.</li>"
+                "<li>Große Schrift bis riesig, ruhige dunkle Ansicht, Vorlesen, VoiceOver und TalkBack.</li>"
+                "<li>Kein Konto, keine eigenen Server: Pflanzen und Postleitzahl bleiben auf Ihrem Handy.</li>"
+                "<li>Kostenlos mit Werbung. Gärtnermond Pro kostet einmalig 7,99 €, ohne Abo.</li>"
+                "<li>Pflanzennamen passend zum Land: in Österreich Paradeiser und Fisolen, in der Schweiz ohne ß.</li>"
+                "</ul>",
+            ]),
+        ],
+        "fragen": [
+            ("Gibt es einen kostenlosen Mondkalender für den Garten?", "Ja. Gärtnermond ist kostenlos und zeigt dafür Werbung. Wer keine Werbung möchte, kauft einmalig Gärtnermond Pro für 7,99 €. Ein Abo gibt es nicht."),
+            ("Funktioniert der Mondkalender auch ohne Internet?", "Mondphase und Tagestyp berechnet Gärtnermond direkt auf dem Handy. Nur für Wetter und Frostwarnung braucht die App eine Internetverbindung."),
+            ("Ist ein Mondkalender wissenschaftlich belegt?", "Nein. Der Mondkalender gibt überliefertes Gärtnerwissen wieder. Viele Gärtnerinnen und Gärtner arbeiten trotzdem gern danach, weil er hilft, das Gartenjahr zu planen."),
+        ],
+    },
+]
+
+
+def e(t):
+    return html.escape(t, quote=True)
+
+
+def kopf(s):
+    url = BASIS + s["pfad"] + "/"
+    ld = [
+        {"@context": "https://schema.org", "@type": "WebPage", "name": s["titel"], "headline": s["h1"],
+         "description": s["beschreibung"], "url": url, "inLanguage": "de",
+         "datePublished": s.get("erschienen", ERSCHIENEN), "dateModified": STAND.isoformat(),
+         "author": AUTORIN, "publisher": VERLAG, "about": APP,
+         "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+             {"@type": "ListItem", "position": 1, "name": "Gärtnermond", "item": BASIS},
+             {"@type": "ListItem", "position": 2, "name": s["kurz"], "item": url}]}},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": f, "acceptedAnswer": {"@type": "Answer", "text": a}} for f, a in s["fragen"]]},
+    ]
+    ld_txt = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
+    return f"""<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(s["titel"])}</title>
+<meta name="description" content="{e(s["beschreibung"])}">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Gärtnermond">
+<meta property="og:locale" content="de_AT">
+<meta property="og:title" content="{e(s["h1"])}">
+<meta property="og:description" content="{e(s["beschreibung"])}">
+<meta property="og:image" content="{BASIS}bilder/vorschau.png">
+<meta property="og:url" content="{url}">
+<meta name="twitter:card" content="summary_large_image">
+{ld_txt}<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../favicon.png">
+<link rel="stylesheet" href="../gaertnermond.css?v=5">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="wrap">
+<header class="top">
+ <a class="marke" href="../"><img src="../symbol.png" alt="">Gärtnermond</a>
+ <nav aria-label="Seiten-Navigation"><a href="../">Zur App</a><a href="../#gartenwissen">Gartenwissen</a><a href="../#fragen">Fragen</a></nav>
+</header>
+"""
+
+
+def fuss():
+    return """<footer><div class="wrap">
+ <span>Gärtnermond ist eine App von <a href="https://lupenapps.com/">Lupen-Apps</a> aus Österreich · Wetterdaten: MET Norway</span>
+ <span><a href="../datenschutz.html">Datenschutz</a> · <a href="../../impressum.html">Impressum</a></span>
+</div></footer>
+</body>
+</html>
+"""
+
+
+def themen_liste(ohne=None, praefix="../"):
+    eintraege = "".join(
+        f'<li><a href="{praefix}{s["pfad"]}/">{e(s["kurz"])}</a></li>' for s in SEITEN if s["pfad"] != ohne)
+    return f'<ul class="themen">{eintraege}</ul>'
+
+
+def absatz(t):
+    return t if t.startswith(("<ul", "<ol")) else f"<p>{t}</p>"
+
+
+def seite(s):
+    t = [kopf(s), '<main id="inhalt" class="artikel">\n']
+    t.append(f'<p class="pfad"><a href="../">Gärtnermond</a> › {e(s["kurz"])}</p>\n')
+    t.append(f'<h1>{e(s["h1"])}</h1>\n')
+    t.append(f'<p class="autorin">Von Caroline Tomanik, Entwicklerin aus Österreich · '
+             f'Stand: <time datetime="{STAND.isoformat()}">{MONATE[STAND.month - 1]} {STAND.year}</time></p>\n')
+    t.append(f'<p class="einstieg">{e(s["einstieg"])}</p>\n')
+    t.append(store_teil() + "\n")
+    datei, alt = s["bild"]
+    t.append(f'<div class="buehne artikel-bild"><div class="phone"><img src="../bilder/{datei}" alt="{e(alt)}" width="300" height="652"></div></div>\n')
+    for ueber, absaetze in s["abschnitte"]:
+        t.append(f'<h2>{e(ueber)}</h2>\n' + "\n".join(absatz(a) for a in absaetze) + "\n")
+    t.append('<section class="faq" aria-labelledby="fragen-titel"><h2 id="fragen-titel">Häufige Fragen</h2>\n')
+    for f, a in s["fragen"]:
+        t.append(f'<details><summary>{e(f)}</summary><p>{e(a)}</p></details>\n')
+    t.append('</section>\n')
+    t.append(f'<div class="schluss"><h2>Gärtnermond: jeden Tag wissen, was im Garten dran ist</h2>'
+             f'<p>Mondkalender, Bauernregeln, Frostwarnung und Ihre Pflanzen in einer App. Große Schrift, ohne Anmeldung.</p>{store_teil(True)}</div>\n')
+    t.append(f'<nav class="mehr-themen" aria-label="Mehr Gartenwissen"><h2>Mehr Gartenwissen</h2>{themen_liste(s["pfad"])}</nav>\n')
+    t.append('</main>\n</div>\n')
+    t.append(fuss())
+    return "".join(t)
+
+
+if __name__ == "__main__":
+    for s in SEITEN:
+        assert len(s["titel"]) <= 62, (s["pfad"], len(s["titel"]))
+        ordner = WURZEL / s["pfad"]
+        ordner.mkdir(exist_ok=True)
+        (ordner / "index.html").write_text(seite(s), encoding="utf-8")
+        print("geschrieben:", ordner / "index.html", len(s["titel"]), len(s["beschreibung"]))
+    print("Liste für die Startseite:", themen_liste(praefix=""))
