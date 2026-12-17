@@ -88,7 +88,7 @@ SEITEN = [
         "beschreibung": "Die Eisheiligen sind 2027 vom 11. bis 15. Mai. Was danach ins Freie darf, was früher raus kann und wie Sie Pflanzen vor Spätfrost schützen.",
         "h1": "Eisheilige 2027: Wann darf ich auspflanzen?",
         "einstieg": "Die Eisheiligen sind 2027 von Dienstag, 11. Mai, bis Samstag, 15. Mai. Nach alter Gärtnerregel kommen frostempfindliche Pflanzen wie Tomaten, Zucchini, Gurken, Basilikum und Balkonblumen erst danach ins Freie, also ab Sonntag, 16. Mai 2027. Bis dahin kann es in klaren Nächten noch Frost geben.",
-        "bild": ("06_bauernregel.webp", "Lostag Pankratius in der App Gärtnermond mit der Bauernregel Pankraz, Servaz, Bonifaz machen erst dem Sommer Platz und einer kurzen Erklärung"),
+        "bild": ("05_frost.webp", "Frostwarnung in der App Gärtnermond: Heute Nacht Frost bis minus 3 Grad, Jungpflanzen mit Vlies abdecken"),
         "abschnitte": [
             ("Die Eisheiligen 2027 im Überblick", [
                 '<ul><li><strong>Dienstag, 11. Mai:</strong> Mamertus</li>'
@@ -269,22 +269,22 @@ def kopf(s):
 <meta name="twitter:card" content="summary_large_image">
 {ld_txt}<link rel="icon" href="../../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../favicon.png">
-<link rel="stylesheet" href="../gaertnermond.css?v=5">
+<link rel="stylesheet" href="../gaertnermond.css?v=7">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="wrap">
 <header class="top">
  <a class="marke" href="../"><img src="../symbol.png" alt="">Gärtnermond</a>
- <nav aria-label="Seiten-Navigation"><a href="../">Zur App</a><a href="../#gartenwissen">Gartenwissen</a><a href="../#fragen">Fragen</a></nav>
+ <nav aria-label="Seiten-Navigation"><a class="immer" href="../">Zur App</a><a href="../#gartenwissen">Gartenwissen</a><a href="../presse/">Presse</a><a class="immer" href="../../index.html">Alle Apps</a></nav>
 </header>
 """
 
 
-def fuss():
-    return """<footer><div class="wrap">
- <span>Gärtnermond ist eine App von <a href="https://lupenapps.com/">Lupen-Apps</a> aus Österreich · Wetterdaten: MET Norway</span>
- <span><a href="../datenschutz.html">Datenschutz</a> · <a href="../../impressum.html">Impressum</a></span>
+def fuss(hoch="../"):
+    return f"""<footer><div class="wrap">
+ <span>© 2026 Gärtnermond · Lupen-Apps, gemacht in Österreich · Wetterdaten: MET Norway</span>
+ <nav aria-label="Fußzeile"><a href="{hoch}../index.html">Alle Apps</a><a href="{hoch}presse/">Presse</a><a href="{hoch}datenschutz.html">Datenschutz</a><a href="{hoch}../impressum.html">Impressum</a><a href="{hoch}../barrierefreiheit.html">Barrierefreiheit</a></nav>
 </div></footer>
 </body>
 </html>
@@ -310,7 +310,7 @@ def seite(s):
     t.append(f'<p class="einstieg">{e(s["einstieg"])}</p>\n')
     t.append(store_teil() + "\n")
     datei, alt = s["bild"]
-    t.append(f'<div class="buehne artikel-bild"><div class="phone"><img src="../bilder/{datei}" alt="{e(alt)}" width="300" height="652"></div></div>\n')
+    t.append(f'<div class="buehne artikel-bild"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span><img src="../bilder/handy/{datei}" alt="{e(alt)}" width="600" height="1414"></div></div></div>\n')
     for ueber, absaetze in s["abschnitte"]:
         t.append(f'<h2>{e(ueber)}</h2>\n' + "\n".join(absatz(a) for a in absaetze) + "\n")
     t.append('<section class="faq" aria-labelledby="fragen-titel"><h2 id="fragen-titel">Häufige Fragen</h2>\n')
@@ -325,7 +325,112 @@ def seite(s):
     return "".join(t)
 
 
+PRESSE_FAKTEN = [
+    ("App", "Gärtnermond – Mondkalender"),
+    ("Worum es geht", "Garten- und Mondkalender: jeden Tag wissen, was in Garten, Balkon und Terrasse zu tun ist"),
+    ("Entwicklerin", "Caroline Tomanik, Lupen-Apps, Österreich"),
+    ("Für", "iPhone, iPad und Android"),
+    ("Start", "Jänner 2027 in Deutschland, Österreich, der Schweiz und Luxemburg"),
+    ("Sprache", "Deutsch (Pflanzennamen passend zum Land, z. B. Paradeiser in Österreich)"),
+    ("Preis", "Kostenlos mit Werbung. Gärtnermond Pro kostet einmalig 7,99 €, kein Abo."),
+    ("Funktionen", "Mondphase und Wurzel-, Blatt-, Blüten- und Fruchttage, fast 100 Pflanzen mit Aufgaben fürs ganze Jahr, Bauernregeln und Lostage, Frostwarnung und Gießhinweis nach Postleitzahl"),
+    ("Datenschutz", "Kein Konto, keine eigenen Server. Pflanzen und Postleitzahl bleiben auf dem Handy."),
+    ("Barrierefreiheit", "Große Schrift bis sehr groß, starke Kontraste, dunkle Ansicht, Vorlesen, VoiceOver und TalkBack"),
+]
+PRESSE_IPHONE = ["Startseite mit Mondphase, Tagestyp, Wetter und Aufgaben für heute", "Mondkalender mit Wochenübersicht",
+                 "Mein Garten: die eigenen Pflanzen als einfache Liste", "Frostwarnung für den eigenen Ort",
+                 "Bauernregel am Lostag mit Erklärung", "Startseite in sehr großer Schrift", "Dunkle Ansicht für den Abend",
+                 "Einstieg: Ort und Garten wählen"]
+
+
+def presse():
+    url = BASIS + "presse/"
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Presse: Gärtnermond – Mondkalender", "url": url,
+          "inLanguage": "de", "dateModified": STAND.isoformat(), "author": AUTORIN, "publisher": VERLAG, "about": APP}
+    fakten = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in PRESSE_FAKTEN)
+    def galerie(art, anzahl, w, h):
+        return "".join(
+            f'<li><a href="bilder/gaertnermond-{art}-{i}.jpg" download><img src="vorschau/{art}-{i}.webp" '
+            f'alt="{e(PRESSE_IPHONE[i - 1])} ({"iPhone" if art == "iphone" else "iPad"})" width="{w}" height="{h}" loading="lazy"></a></li>'
+            for i in range(1, anzahl + 1))
+    return f"""<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presse: Gärtnermond – Mondkalender | Lupen-Apps</title>
+<meta name="description" content="Pressebereich der App Gärtnermond: Fakten, Texte, App-Symbol, Bilder für iPhone und iPad und ein Foto der Entwicklerin Caroline Tomanik, frei verwendbar.">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gärtnermond">
+<meta property="og:locale" content="de_AT">
+<meta property="og:title" content="Presse: Gärtnermond – Mondkalender">
+<meta property="og:description" content="Fakten, Texte und Bilder zu Gärtnermond, frei verwendbar für Berichte.">
+<meta property="og:image" content="{BASIS}bilder/vorschau.png">
+<meta property="og:url" content="{url}">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../favicon.png">
+<link rel="stylesheet" href="../gaertnermond.css?v=7">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="wrap">
+<header class="top">
+ <a class="marke" href="../"><img src="../symbol.png" alt="">Gärtnermond</a>
+ <nav aria-label="Seiten-Navigation"><a class="immer" href="../">Zur App</a><a href="../#gartenwissen">Gartenwissen</a><a href="#english">English</a><a class="immer" href="../../index.html">Alle Apps</a></nav>
+</header>
+<main id="inhalt" class="artikel presse">
+<p class="pfad"><a href="../">Gärtnermond</a> › Presse</p>
+<h1>Presse</h1>
+<p class="einstieg">Hier finden Sie alles über Gärtnermond auf einen Blick. Texte, Fotos und Bilder dürfen Sie für Berichte über Gärtnermond frei verwenden.</p>
+<p><a class="btn" href="gaertnermond-presse.zip" download>Alles herunterladen (ZIP, 3 MB)</a></p>
+
+<h2>Fakten</h2>
+<dl class="fakten">{fakten}</dl>
+
+<h2>Über Gärtnermond</h2>
+<p>Gärtnermond sagt jeden Morgen, was im Garten, auf dem Balkon oder der Terrasse zu tun ist: säen, setzen, gießen oder ernten. Die App verbindet den Mondkalender nach altem Gärtnerwissen mit den eigenen Pflanzen und dem Wetter am eigenen Ort. Dazu kommen die bekannten Bauernregeln, von Lichtmess über die Eisheiligen bis Martini, jeweils kurz erklärt.</p>
+<p>Gärtnermond ist ehrlich: Der Mondkalender ist überliefertes Wissen und keine wissenschaftliche Empfehlung, und so steht es auch in der App.</p>
+
+<h2>Die Entwicklerin</h2>
+<div class="entwicklerin">
+<figure><a href="caroline-tomanik.jpg" download><img src="vorschau/caroline-tomanik.webp" alt="Porträt von Caroline Tomanik, schwarz-weiß" width="480" height="480" loading="lazy"></a><figcaption>Foto zum Herunterladen anklicken</figcaption></figure>
+<div><p>Gärtnermond kommt von Caroline Tomanik, Entwicklerin aus Österreich. Unter dem Namen Lupen-Apps entwickelt sie ruhige, gut lesbare Apps, vor allem für Menschen ab 50, zum Beispiel die Wortlupe, die Zahlenlupe und Walda.</p>
+<p>Das prägt auch Gärtnermond: große Schrift, einfache Bedienung, keine Anmeldung und keine Daten auf fremden Servern.</p></div>
+</div>
+
+<h2>App-Symbol</h2>
+<p><a class="symbol-link" href="gaertnermond-icon-1024.png" download><img src="vorschau/gaertnermond-icon.webp" alt="App-Symbol von Gärtnermond: Mondsichel mit Keimling" width="120" height="120" loading="lazy"><span>PNG, 1024 × 1024 Pixel</span></a></p>
+
+<h2>Bilder iPhone</h2>
+<p>Zum Herunterladen anklicken. JPG, 1320 × 2868 Pixel.</p>
+<ul class="galerie">{galerie("iphone", 8, 295, 640)}</ul>
+
+<h2>Bilder iPad</h2>
+<p>Zum Herunterladen anklicken. JPG, 2064 × 2752 Pixel.</p>
+<ul class="galerie">{galerie("ipad", 8, 360, 480)}</ul>
+
+<section id="english" lang="en" aria-labelledby="press-en">
+<h2 id="press-en">Press kit in English</h2>
+<h3>About Gärtnermond</h3>
+<p>Gärtnermond (“Gardener’s Moon”) is a garden and moon calendar app in German. Every morning it shows what to do in the garden, on the balcony or the terrace: sow, plant, water or harvest. It combines the traditional lunar gardening calendar with the user’s own plants and the local weather, plus well-known German weather lore, each briefly explained. It is honest about it: the moon calendar is tradition, not science.</p>
+<p>Gärtnermond is coming in January 2027 for iPhone, iPad and Android in Germany, Austria, Switzerland and Luxembourg. Free with ads; Gärtnermond Pro is a one-time purchase of €7.99, no subscription. No account, all data stays on the device.</p>
+<h3>The developer</h3>
+<p>Gärtnermond is made by Caroline Tomanik, an independent app developer from Austria. Her Loupe Apps (Lupen-Apps) are calm, easy-to-read apps, mainly for people aged 50 and over: big text, simple handling, no sign-in.</p>
+<p>All texts, photos and images on this page may be used freely for coverage of Gärtnermond.</p>
+</section>
+
+<h2>Kontakt</h2>
+<p>Caroline Tomanik<br><a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
+</main>
+</div>
+{fuss()}"""
+
+
 if __name__ == "__main__":
+    (WURZEL / "presse" / "index.html").write_text(presse(), encoding="utf-8")
     for s in SEITEN:
         assert len(s["titel"]) <= 62, (s["pfad"], len(s["titel"]))
         ordner = WURZEL / s["pfad"]
