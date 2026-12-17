@@ -62,7 +62,7 @@ def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=Fals
 <link rel="icon" href="{hoch}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{hoch}favicon.png">
 <link rel="preload" href="{hoch}schrift/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{hoch}wordloupe/wordloupe.css?v=8">
+<link rel="stylesheet" href="{hoch}wordloupe/wordloupe.css?v=9">
 </head><body{' class="gruen"' if de else ''}>
 <!--email_off-->
 <a class="skip" href="#inhalt">{'Zum Inhalt springen' if de else 'Skip to content'}</a>
@@ -108,7 +108,7 @@ DEUTSCH = [
 # mit sanfter Bewegung beim Scrollen – nur CSS, abgeschaltet bei „Bewegung reduzieren“).
 APPS_DE = [
     dict(name="Wortlupe", farbe="sand", symbol="wortlupe/symbol.png", link="wortlupe/",
-         bild=("bilder/wortlupe-start-hell.webp", 540, 1288, "Wortlupe am Handy: Startseite mit dem Tagesrätsel Apfel und Birne"),
+         bild=("bilder/wortlupe-hell.webp", 540, 1288, "Wortlupe am Handy: Wortsuchrätsel zum Thema Apfel und Birne mit großen Buchstaben, drei von fünf Wörtern gefunden"),
          de=("Wortsuche in großer Schrift", "Jeden Tag ein neues Wortsuchrätsel. Ersten Buchstaben antippen, dann den letzten, fertig.",
              ["Drei Schriftgrößen bis Riesig", "Kein Zeitdruck, kein Konto", "Auch auf Tablet und iPad"]),
          en=("Word search in large print", "A new German word search every day. Tap the first letter, then the last.",
@@ -136,7 +136,7 @@ APPS_DE = [
              ["Moon and farmers’ calendar", "Frost warnings", "For Germany, Austria and Switzerland"]),
          sprache_en="In German"),
     dict(name="Word Loupe", farbe="blau", symbol="wordloupe/symbol.png", link="wordloupe/",
-         bild=("wordloupe/bilder/handy/start.webp", 540, 1273, "Word Loupe on a phone: Good morning and today’s theme Christmas Market"),
+         bild=("bilder/wordloupe-hell.webp", 540, 1282, "Word Loupe on a phone: a word search in large letters, two words already found"),
          de=("Wortsuche auf Englisch", "Die englische Schwester der Wortlupe, für alle, die Englisch rätseln möchten.",
              ["Widget am Startbildschirm", "Feiertags-Rätsel je Land", "iPhone, iPad und Android"]),
          en=("A calm daily word search in large print", "Tap the first and the last letter of a word, and it is found. No timer, no account.",
@@ -213,7 +213,7 @@ def startseite():
 <div class="store-knoepfe"><a class="knopf" href="../wordloupe/">Discover Word Loupe {PFEIL}</a><a class="knopf knopf-android" href="#apps">All our apps</a></div>
 </div>
 <div class="held-bild"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
-<img src="../bilder/wordloupe-hell.webp" alt="Word Loupe on a phone: a word search in large letters, two words already found" width="540" height="1282" fetchpriority="high"></div></div></div>
+<img src="../wordloupe/bilder/handy/start.webp" alt="Word Loupe on a phone: Good morning and today’s theme Christmas Market" width="540" height="1273" fetchpriority="high"></div></div></div>
 </div></section>
 
 <section class="apps-kopf" id="apps" aria-labelledby="titel-apps"><div class="huelle">
@@ -379,7 +379,7 @@ def deutsche_startseite():
 <div class="store-knoepfe"><a class="knopf" href="#apps">Unsere Apps {PFEIL}</a><a class="knopf knopf-android" href="#ueber-uns">Über uns</a></div>
 </div>
 <div class="held-bild"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
-<img src="bilder/wortlupe-hell.webp" alt="Wortlupe am Handy: Wortsuchrätsel zum Thema Apfel und Birne mit großen Buchstaben, drei von fünf Wörtern gefunden" width="540" height="1288" fetchpriority="high"></div></div></div>
+<img src="bilder/wortlupe-start-hell.webp" alt="Wortlupe am Handy: Startseite mit Guten Morgen, Schwierigkeit wählen und dem Tagesrätsel Apfel und Birne" width="540" height="1288" fetchpriority="high"></div></div></div>
 </div></section>
 
 <section class="apps-kopf" id="apps" aria-labelledby="titel-apps"><div class="huelle">

@@ -60,7 +60,7 @@ h1{font-size:clamp(2.1rem,1.4rem + 2.8vw,3.6rem);margin:.75rem 0 1rem}
 .held-bild::after{content:"";position:absolute;bottom:1.2rem;left:50%;width:55%;height:2rem;transform:translateX(-40%);border-radius:50%;
   background:radial-gradient(ellipse,rgba(10,20,40,.35),rgba(10,20,40,0) 70%)}
 /* Echt wirkendes Handy: Metallrand, Glasrand, Kamera-Insel, Seitentasten, leicht gedreht */
-.geraet{position:relative;z-index:1;width:min(17.5rem,72vw);transform:rotate(-3deg)}
+.geraet{position:relative;z-index:1;width:min(17.5rem,72vw);transform:rotate(3deg)}
 .geraet-rand{position:relative;padding:.55rem;border-radius:3rem;
   background:linear-gradient(135deg,#E9EDF2 0%,#9AA3AE 18%,#5B636D 45%,#C9CFD6 70%,#7D858F 100%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),-22px 30px 50px rgba(10,20,40,.35),-6px 8px 14px rgba(10,20,40,.25)}
@@ -70,7 +70,7 @@ h1{font-size:clamp(2.1rem,1.4rem + 2.8vw,3.6rem);margin:.75rem 0 1rem}
 .geraet::before,.geraet::after{content:"";position:absolute;width:.32rem;border-radius:.2rem;background:linear-gradient(90deg,#5B636D,#B8BFC7)}
 .geraet::before{left:-.25rem;top:22%;height:3.2rem;box-shadow:0 4.2rem 0 #8C949E}
 .geraet::after{right:-.25rem;top:28%;height:5rem}
-@media (prefers-reduced-motion: reduce){.geraet{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion: reduce){.geraet{transform:rotate(2deg)}}
 @media (prefers-contrast: more){.geraet{transform:none}}
 
 /* Knöpfe */
@@ -270,7 +270,7 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
 .app-reihe-bild{position:relative;display:grid;place-items:center;min-height:26rem;perspective:1600px}
 .app-reihe-bild .kreis{position:absolute;width:min(30rem,90%);aspect-ratio:1;border-radius:50%;background:var(--kreis);opacity:.55}
 .app-reihe .geraet{width:min(17rem,70vw)}
-.app-reihe.gespiegelt .geraet{transform:rotate(3deg)}
+.app-reihe.gespiegelt .geraet{transform:rotate(-3deg)}
 .app-reihe .illustration{position:relative;width:min(26rem,90%);height:auto}
 
 /* Bewegung beim Scrollen: nur wo der Browser es kann und „Bewegung reduzieren“ aus ist. Ohne das bleibt alles ruhig sichtbar. */
@@ -284,9 +284,9 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
   .versprechen li{animation:reinSchieben linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
 }}
 @keyframes reinDrehen{from{opacity:0;transform:translateY(6rem) rotateY(-40deg) rotateX(12deg) rotateZ(8deg) scale(.9)}
-  to{opacity:1;transform:rotate(-3deg)}}
-@keyframes reinDrehenGespiegelt{from{opacity:0;transform:translateY(6rem) rotateY(40deg) rotateX(12deg) rotateZ(-8deg) scale(.9)}
   to{opacity:1;transform:rotate(3deg)}}
+@keyframes reinDrehenGespiegelt{from{opacity:0;transform:translateY(6rem) rotateY(40deg) rotateX(12deg) rotateZ(-8deg) scale(.9)}
+  to{opacity:1;transform:rotate(-3deg)}}
 @keyframes kreisWachsen{from{transform:translateY(4rem) scale(.7)}to{transform:translateY(-4rem) scale(1.1)}}
 @keyframes reinSchieben{from{opacity:0;transform:translateY(3rem)}to{opacity:1;transform:none}}
-@keyframes heldDrehen{from{transform:rotate(-3deg)}to{transform:translateY(3rem) rotate(0deg)}}
+@keyframes heldDrehen{from{transform:rotate(3deg)}to{transform:translateY(3rem) rotate(0deg)}}
