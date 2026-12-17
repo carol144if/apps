@@ -1,0 +1,114 @@
+/* Word Loupe: ausführliche App-Seite (Aufbau wie Walda). Ergänzt stil.css, Farben aus .thema-blau.
+   Bühnenfarben hinter den Handys, hell und dunkel. Texte bleiben auf --grund/--flaeche (Kontrast wie stil.css). */
+:root{--wl-blau:#E5EDF7;--wl-salbei:#E3ECE2;--wl-sand:#F1E7D3;--wl-nacht:#2F3E52;--wl-band:#EEF3FA}
+@media (prefers-color-scheme: dark){:root{--wl-blau:#1B2533;--wl-salbei:#1E2B25;--wl-sand:#2A2620;--wl-nacht:#0E141C;--wl-band:#18202B}}
+@media (prefers-contrast: more){:root{--wl-blau:transparent;--wl-salbei:transparent;--wl-sand:transparent;--wl-band:transparent}}
+
+.wl-mitte{text-align:center}
+.wl-abschnitt{margin:5rem 0 0}
+.wl-abschnitt>h2{font-size:clamp(1.9rem,1.4rem + 1.6vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 .6rem}
+.wl-einleitung{text-align:center;font-size:1.25rem;color:var(--leise);max-width:36rem;margin:0 auto 2.5rem}
+
+/* Kopf */
+.wl-held{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem 3rem;align-items:center;
+  padding:3rem clamp(1.25rem,4vw,3.5rem);border-radius:40px;background:var(--wl-band);border:1px solid var(--linie);overflow:hidden}
+.wl-abzeichen{display:inline-block;margin:0 0 1.2rem;padding:.45rem 1.1rem;border-radius:999px;background:var(--flaeche);
+  color:var(--akzent);font-weight:700;font-size:1.05rem;border:1px solid var(--linie)}
+.wl-held h1{margin:0 0 1rem}
+.wl-marke{display:flex;align-items:center;gap:1rem;color:var(--akzent);font-size:clamp(2.6rem,1.8rem + 3vw,4.2rem);letter-spacing:-.03em}
+.wl-marke img{width:clamp(3.5rem,2.8rem + 2vw,4.5rem);height:auto;border-radius:22%;box-shadow:var(--schatten)}
+.wl-unter{display:block;margin-top:.5rem;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.3rem);line-height:1.15;color:var(--text)}
+.wl-einstieg{font-size:1.3rem;margin:0 0 1.6rem}
+.wl-hinweis{margin:1rem 0 0}
+.wl-handys{display:flex;justify-content:center;align-items:flex-end;gap:0;min-height:22rem}
+.wl-handys .handy{width:min(14.5rem,40vw)}
+.wl-handys .eins{transform:rotate(-5deg) translateX(1.2rem);z-index:1}
+.wl-handys .zwei{transform:rotate(4deg) translate(-1.2rem,1.5rem)}
+
+/* Drei Versprechen */
+.wl-versprechen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:2rem 0 0;
+  border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.wl-versprechen li{padding:1.8rem 1.6rem;margin:0}
+.wl-versprechen li+li{border-left:1px solid var(--linie)}
+.wl-versprechen h2{font-size:1.3rem;margin:.9rem 0 .3rem}
+.wl-versprechen p{margin:0;color:var(--leise)}
+.wl-symbol{display:inline-flex;align-items:center;justify-content:center;width:3.2rem;height:3.2rem;border-radius:1rem;
+  background:var(--zart);color:var(--akzent)}
+.wl-symbol svg{width:1.8rem;height:1.8rem}
+
+/* So geht's: Text und Handy abwechselnd */
+.wl-funktionen{display:grid;gap:2rem}
+.wl-funktion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem;align-items:center}
+.wl-funktion:nth-child(even) .text{order:2}
+.wl-funktion h3{font-size:clamp(1.6rem,1.3rem + 1vw,2.1rem);line-height:1.15;letter-spacing:-.015em;color:var(--akzent);margin:0 0 .7rem}
+.wl-funktion p{font-size:1.25rem;margin:0}
+.wl-buehne{display:flex;justify-content:center;align-items:flex-start;height:27rem;overflow:hidden;
+  padding-top:2.5rem;border-radius:36px;border:1px solid var(--linie)}
+.wl-buehne .handy{width:min(15.5rem,62vw);box-shadow:var(--schatten-gross)}
+.wl-buehne.blau{background:var(--wl-blau)}
+.wl-buehne.salbei{background:var(--wl-salbei)}
+.wl-buehne.sand{background:var(--wl-sand)}
+.wl-buehne.nacht{background:var(--wl-nacht)}
+
+/* Widget */
+.wl-widget{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2rem 3rem;align-items:center;margin:5rem 0 0;
+  padding:3rem clamp(1.25rem,4vw,3.5rem);border-radius:40px;background:var(--wl-salbei);border:1px solid var(--linie)}
+.wl-widget h2{font-size:clamp(1.9rem,1.4rem + 1.6vw,2.6rem);line-height:1.12;letter-spacing:-.02em;color:var(--akzent);margin:0 0 .8rem}
+.wl-widget p{font-size:1.25rem;margin:0}
+.wl-widget-bilder{display:grid;gap:1.2rem}
+.wl-widget-bilder img{display:block;width:100%;border-radius:28px;box-shadow:var(--schatten-gross)}
+.wl-widget-bilder img+img{width:88%;justify-self:end}
+
+/* Kleine Extras */
+.wl-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;list-style:none;padding:0;margin:2rem 0 0}
+.wl-extras li{margin:0;padding:1.6rem;border-radius:28px;background:var(--flaeche);border:1px solid var(--linie);box-shadow:var(--schatten)}
+.wl-extras h3{margin:1rem 0 .3rem}
+.wl-extras p{margin:0;color:var(--leise)}
+
+/* Ohne Werbung (nutzt .offline-bereich aus stil.css) */
+.wl-werbefrei{margin-top:5rem}
+.wl-haken{list-style:none;padding:0;margin:1rem 0 0}
+.wl-haken li{position:relative;padding-left:2.2rem;margin:.6rem 0;font-size:1.15rem}
+.wl-haken li::before{content:"";position:absolute;left:0;top:.2rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--akzent)}
+.wl-haken li::after{content:"";position:absolute;left:.48rem;top:.47rem;width:.4rem;height:.7rem;border:solid var(--akzent-text);
+  border-width:0 .16rem .16rem 0;transform:rotate(45deg)}
+
+/* Fragen */
+.wl-fragen{max-width:48rem;margin:2rem auto 0}
+.wl-fragen details{border-bottom:1px solid var(--linie)}
+.wl-fragen details:first-child{border-top:1px solid var(--linie)}
+.wl-fragen summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  min-height:56px;padding:1rem .2rem;font-weight:700;font-size:1.2rem}
+.wl-fragen summary::-webkit-details-marker{display:none}
+.wl-fragen summary::after{content:"+";flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;
+  border-radius:50%;background:var(--zart);color:var(--akzent);font-size:1.5rem;line-height:1}
+.wl-fragen details[open] summary::after{content:"−"}
+.wl-fragen details p{margin:0 0 1.2rem;padding:0 .2rem;color:var(--leise)}
+.wl-fragen summary:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+
+/* Schluss */
+.wl-schluss{margin:5rem 0 1rem;padding:3.5rem clamp(1.25rem,4vw,3.5rem);border-radius:40px;background:var(--wl-band);
+  border:1px solid var(--linie);text-align:center}
+.wl-schluss img{border-radius:22%;box-shadow:var(--schatten)}
+.wl-schluss h2{font-size:clamp(1.9rem,1.4rem + 1.6vw,2.6rem);color:var(--akzent);margin:1.2rem 0 .4rem}
+.wl-schluss .knoepfe{justify-content:center}
+.wl-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.6rem;list-style:none;padding:0;margin:2rem 0 0}
+.wl-links li{margin:0}
+.wl-links a{display:inline-flex;align-items:center;min-height:48px}
+
+/* Schmale Bildschirme */
+@media (max-width:56rem){
+  .wl-held,.wl-funktion,.wl-widget{grid-template-columns:1fr}
+  .wl-funktion:nth-child(even) .text{order:0}
+  .wl-versprechen{grid-template-columns:1fr}
+  .wl-versprechen li+li{border-left:0;border-top:1px solid var(--linie)}
+  .wl-extras{grid-template-columns:1fr}
+  .wl-buehne{height:24rem}
+  .wl-handys{min-height:0;padding-bottom:1.5rem}
+}
+@media (min-width:56.01rem) and (max-width:70rem){.wl-extras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (forced-colors: active){.wl-haken li::before,.wl-haken li::after{forced-color-adjust:none;background:CanvasText;border-color:Canvas}}
+@media print{.wl-handys,.wl-buehne,.wl-widget-bilder{display:none}}
+/* Galerie: 3 + 3 statt 4 + 2 */
+.wl-abschnitt .galerie{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;max-width:60rem;margin-left:auto;margin-right:auto}
+@media (max-width:40rem){.wl-abschnitt .galerie{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}}

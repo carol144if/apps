@@ -364,7 +364,7 @@ TEXTE = {
 
 
 # email_off: Cloudflare soll E-Mail-Adressen nicht verschleiern (das bräuchte JavaScript, die CSP verbietet Skripte).
-def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=None, daten=None, breit=False):
+def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=None, daten=None, breit=False, css=None):
     versteckt = pfad.split("/")[0] in VERSTECKT
     """Schreibt eine HTML-Seite. pfad relativ zur Wurzel, z. B. 'wortlupe/index.html'.
 
@@ -423,6 +423,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
           f'<meta property="og:image" content="{bild_url}">\n'
           f'<meta name="twitter:card" content="summary">\n')
     ld = "".join(json_ld(d) for d in (daten or []))
+    zusatz_css = f'<link rel="stylesheet" href="{css}">\n' if css else ""
     html = f"""<!doctype html>
 <html lang="{sprache}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -434,7 +435,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
 {alt}{og}{ld}<link rel="icon" href="{hoch}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{hoch}favicon.png">
 <link rel="stylesheet" href="{hoch}stil.css?v={stil_version()}">
-</head><body{thema}>
+{zusatz_css}</head><body{thema}>
 <!--email_off-->
 <a class="skip" href="#inhalt">{t["skip"]}</a>
 {leiste}
@@ -653,8 +654,217 @@ def fragen_html(a):
     return "".join(f"<h3>{f}</h3><p>{t}</p>\n" for f, t in SEO[a["ordner"]]["fragen"])
 
 
+# ---------------------------------------------------------------------------
+# Word Loupe: ausführliche App-Seite (wie Walda), eigenes Stylesheet wordloupe/wordloupe.css.
+# Bilder: bilder/wl-*.webp (aus `flutter test tool/store` im App-Repo, 540 breit) und
+# bilder/wl-widget-hell/-dunkel.webp (Widget im iPhone-Simulator, 800×380).
+# ---------------------------------------------------------------------------
+WL_SYMBOLE = {
+    "uhr": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M4 4l16 16"/>',
+    "tippen": '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a5 5 0 0 1-4-2l-3-4a1.5 1.5 0 0 1 2.3-1.9L9 15"/>',
+    "konto": '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M3 3l18 18"/>',
+    "kalender": SYMBOLE["kalender"],
+    "stern": '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    "glocke": '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    "geraete": '<rect x="2.5" y="5" width="13" height="14" rx="2"/><rect x="15.5" y="8" width="6" height="11" rx="1.5"/>',
+    "welt": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
+    "geschenk": '<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20"/><path d="M12 8.5C10 4 6.5 5 7.5 7.5c.5 1 2.5 1 4.5 1Zm0 0c2-4.5 5.5-3.5 4.5-1-.5 1-2.5 1-4.5 1Z"/>',
+}
+
+
+def wl_symbol(name):
+    return (f'<span class="wl-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{WL_SYMBOLE[name]}</svg></span>')
+
+
+def wl_handy(name, alt, klasse=""):
+    k = f" {klasse}" if klasse else ""
+    lazy = "" if klasse else ' loading="lazy"'
+    return (f'<div class="handy{k}"><img src="../bilder/wl-{name}.webp" alt="{alt}" '
+            f'width="540" height="1173"{lazy}></div>')
+
+
+WL_FUNKTIONEN = [
+    ("start", "A new puzzle every day",
+     "Each morning a new word search is waiting, with a friendly theme such as Christmas Market or A Day by the Sea. "
+     "Everyone gets the same puzzle, so you can talk about it with family and friends. A second puzzle comes with it every day.",
+     "Word Loupe on a phone: the start page says Good morning and shows today’s puzzle with its theme picture", "blau"),
+    ("spiel", "Tap the first letter, then the last",
+     "No dragging and no swiping. Tap the first letter of a word and then its last letter. "
+     "Words go across, down and diagonally, and every word you find stays marked in colour.",
+     "Word Loupe on a phone: a Christmas Market puzzle in large letters, the word Carol is marked", "salbei"),
+    ("schrift", "Text as big as you like",
+     "Choose from three text sizes up to Huge. Word Loupe also follows the text size you set on your phone, "
+     "so you can put your reading glasses away.",
+     "Word Loupe on a phone: How large should the text be, with the choice of three sizes", "sand"),
+    ("geloest", "No timer. No rush.",
+     "There is no clock and no score to beat. Take as long as you like. When you are done, "
+     "you can share your result with family in a message.",
+     "Word Loupe on a phone: Well done, the solved puzzle with the result to share", "blau"),
+    ("album", "A picture for your album",
+     "Every solved daily puzzle adds a little picture to your album. Week by week your collection grows.",
+     "Word Loupe on a phone: the album with the first collected picture", "salbei"),
+    ("dunkel", "Easy on the eyes in the evening",
+     "Word Loupe follows your phone: light during the day, a calm dark mode in the evening. "
+     "Strong contrast in both, so every letter is easy to read.",
+     "Word Loupe on a phone in dark mode: the puzzle with light letters on a dark background", "nacht"),
+]
+
+WL_EXTRAS = [
+    ("geschenk", "Seasonal surprises",
+     "An Advent calendar in December, an Easter egg hunt in spring and a travel pack in summer, each with extra puzzles."),
+    ("stern", "Achievements, if you like",
+     "Ten calm achievements, for your first puzzle, for streaks of 3, 7 and 30 days and more. On iPhone with Game Center."),
+    ("glocke", "A gentle reminder",
+     "If you want, Word Loupe reminds you once a day at a time you choose. You can turn it off at any time."),
+    ("geraete", "Phone, tablet and foldable",
+     "Word Loupe works on Android phones, iPhone, iPad and tablets, upright and sideways, and on foldable phones."),
+    ("welt", "English for everyone",
+     "International English: no words that are spelled differently in the US and the UK, and no words used in only one country."),
+    ("konto", "No account, no sign-in",
+     "Open the app and start. No email address, no password. Your puzzles are saved on your phone."),
+]
+
+WL_FRAGEN = [
+    ("What is Word Loupe?",
+     "Word Loupe is a large print word search app for Android phones, iPhone and iPad. Every day there is a new puzzle with a theme. "
+     "Big letters, strong contrast and simple taps make it comfortable for everyone, especially seniors."),
+    ("When can I download Word Loupe?",
+     "Word Loupe is coming soon to Google Play and the App Store. Search for “Word Loupe” there."),
+    ("Is Word Loupe free?",
+     "Yes. Word Loupe is free and paid for by ads. With a one-time purchase you play without ads and completely offline. "
+     "It is not a subscription: nothing renews and there is nothing to cancel."),
+    ("How do I find a word?",
+     "Tap the first letter of the word and then its last letter. Words go across, down and diagonally."),
+    ("How big is the text?",
+     "Choose from three text sizes up to Huge. The app also follows your phone’s text size."),
+    ("Does Word Loupe work without internet?",
+     "With the one-time purchase, yes: at home without Wi-Fi, on holiday or on the train. "
+     "In the free version a new puzzle needs a short internet connection."),
+    ("Does Word Loupe use American or British English?",
+     "Neither: Word Loupe uses international English. It leaves out words that are spelled differently in the US and the UK, "
+     "such as color and colour, and words that are only used in one country."),
+    ("Do I need an account?",
+     "No. You do not need an account or an email address. Your puzzles and progress are saved on your phone."),
+    ("Does Word Loupe work on iPad and tablets?",
+     "Yes. Word Loupe works on iPad and Android tablets, upright and sideways, and on foldable phones."),
+    ("Who makes Word Loupe?",
+     "Word Loupe is made by Caroline Tomanik in Austria, under the name Loupe Apps. "
+     "It is the English sister of Wortlupe, a large print word search for German speakers."),
+]
+
+
+def wordloupe_seite(a):
+    seo = SEO["wordloupe"]
+    knopf_bald = ('<div class="knoepfe"><span class="knopf aus">Android: coming soon</span>'
+                  '<span class="knopf aus">iPhone and iPad: coming soon</span></div>')
+    funktionen = "".join(
+        f'<div class="wl-funktion"><div class="text"><h3>{t}</h3><p>{x}</p></div>'
+        f'<div class="wl-buehne {farbe}">{wl_handy(bild, alt)}</div></div>'
+        for bild, t, x, alt, farbe in WL_FUNKTIONEN)
+    extras = "".join(f'<li>{wl_symbol(s)}<h3>{t}</h3><p>{x}</p></li>' for s, t, x in WL_EXTRAS)
+    fragen = "".join(f"<details><summary>{f}</summary><p>{t}</p></details>" for f, t in WL_FRAGEN)
+    inhalt = f"""
+<section class="wl-held" aria-labelledby="titel">
+<div class="wl-held-text">
+<p class="wl-abzeichen">Coming soon to Google Play and the App Store</p>
+<h1 id="titel"><span class="wl-marke"><img src="symbol.png" alt="" width="72" height="72">Word Loupe</span>
+<span class="wl-unter">The daily word search in large print</span></h1>
+<p class="wl-einstieg">A calm word search for every day. Big letters, strong contrast and simple taps.
+No timer, no account, no stress. Just you, a cup of tea and today’s puzzle.</p>
+{knopf_bald}
+<p class="leise wl-hinweis">Free to play. One optional purchase removes the ads.</p>
+</div>
+<div class="wl-handys">{wl_handy("start", "Word Loupe on a phone: the start page with today’s puzzle", "eins")}{wl_handy("spiel", "Word Loupe on a phone: a word search in large letters with one word found", "zwei")}</div>
+</section>
+
+<ul class="wl-versprechen">
+<li>{wl_symbol("uhr")}<h2>No timer, no rush</h2><p>Play at your own pace. Nothing counts down, nothing is lost.</p></li>
+<li>{wl_symbol("tippen")}<h2>Big letters, simple taps</h2><p>Tap the first and the last letter. That is all there is to it.</p></li>
+<li>{wl_symbol("kalender")}<h2>A new puzzle every day</h2><p>The same puzzle for everyone, with a new theme every morning.</p></li>
+</ul>
+
+<section class="wl-abschnitt" aria-labelledby="titel-blick">
+<h2 id="titel-blick" class="wl-mitte">Word Loupe at a glance</h2>
+{galerie("wordloupe", "../")}
+</section>
+
+<section class="wl-abschnitt" id="how" aria-labelledby="titel-so">
+<h2 id="titel-so" class="wl-mitte">How Word Loupe works</h2>
+<p class="wl-einleitung">A few relaxed minutes a day. You decide when and how long.</p>
+<div class="wl-funktionen">{funktionen}</div>
+</section>
+
+<section class="wl-widget" aria-labelledby="titel-widget">
+<div class="wl-widget-text">
+<h2 id="titel-widget">Today’s puzzle on your Home Screen</h2>
+<p>Add the Word Loupe widget to your Home Screen. It shows today’s theme, how many words are waiting and your week at a glance.
+One tap opens the puzzle. Light during the day, a soft sage green in dark mode.</p>
+</div>
+<div class="wl-widget-bilder">
+<img src="../bilder/wl-widget-hell.webp" alt="The Word Loupe widget on a Home Screen: Today’s puzzle, The Nativity, 5 words are waiting, and seven circles for the days of the week" width="800" height="380" loading="lazy">
+<img src="../bilder/wl-widget-dunkel.webp" alt="The same widget in dark mode, in sage green with light text" width="800" height="380" loading="lazy">
+</div>
+</section>
+
+<section class="wl-abschnitt" aria-labelledby="titel-mehr">
+<h2 id="titel-mehr" class="wl-mitte">Little things that make a difference</h2>
+<ul class="wl-extras">{extras}</ul>
+</section>
+
+<section class="offline-bereich wl-werbefrei" aria-labelledby="titel-werbefrei">
+<div class="offline-text">
+<p class="chip">{symbol("flugzeug", "")} Flight mode? No problem.</p>
+<h2 id="titel-werbefrei">Pay once. No ads, and no internet needed.</h2>
+<p>Word Loupe is free to play, with ads. If you prefer, one small purchase removes them for good:</p>
+<ul class="wl-haken">
+<li>No more ads, not even a short video after the puzzle</li>
+<li>Unlimited puzzles, and all past daily puzzles</li>
+<li>Play without internet: at home without Wi-Fi, on holiday or on the train</li>
+<li>Hints right away, without a video</li>
+<li>No subscription. Nothing renews, nothing to cancel</li>
+</ul>
+</div>
+<div class="offline-bild"><span class="netz-zeichen">{symbol("kein-netz", "")}</span>
+<div class="handy"><img src="../bilder/wl-werbefrei.webp" width="540" height="1173" loading="lazy"
+alt="The purchase screen in the app: Word Loupe without ads, pay once, ad-free forever and playable without internet"></div></div>
+</section>
+
+<section class="wl-abschnitt" id="questions" aria-labelledby="titel-fragen">
+<h2 id="titel-fragen" class="wl-mitte">Common questions</h2>
+<div class="wl-fragen">{fragen}</div>
+</section>
+
+<section class="wl-schluss" aria-labelledby="titel-schluss">
+<img src="symbol.png" alt="" width="96" height="96">
+<h2 id="titel-schluss">Word Loupe is coming soon</h2>
+<p class="leise">Free on Google Play and in the App Store. Search for “Word Loupe”.</p>
+{knopf_bald}
+<ul class="wl-links">
+<li><a href="help.html">Help and common questions</a></li>
+<li><a href="privacy.html">Privacy policy</a></li>
+<li><a href="mailto:{SUPPORT}?subject=Word%20Loupe">Email us</a></li>
+<li><a href="../en/index.html">More apps from Loupe Apps</a></li>
+</ul>
+</section>
+"""
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": f, "acceptedAnswer": {"@type": "Answer", "text": t}} for f, t in WL_FRAGEN]}
+    seite("wordloupe/index.html", seo["titel"], inhalt, "en", seo["beschreibung"],
+          bild="wordloupe/symbol.png", daten=app_daten(a) + [faq], breit=True,
+          css=f"wordloupe.css?v={wl_css_version()}")
+
+
+def wl_css_version():
+    import hashlib
+    return hashlib.sha1((WURZEL / "wordloupe" / "wordloupe.css").read_bytes()).hexdigest()[:8]
+
+
 def app_seiten():
     for a in APPS:
+        if a["ordner"] == "wordloupe":
+            wordloupe_seite(a)
+            continue
         de = a["sprache"] == "de"
         seo = SEO[a["ordner"]]
         punkte = "".join(f"<li>{p}</li>" for p in a["punkte"])
