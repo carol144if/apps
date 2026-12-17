@@ -231,3 +231,17 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
 .presse-galerie{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .presse-galerie img{display:block;border-radius:1rem;box-shadow:var(--schatten)}
 @media (max-width:52rem){.fakten div,.entwicklerin{grid-template-columns:1fr}.entwicklerin figure{max-width:16rem}.presse-galerie{grid-template-columns:repeat(2,1fr)}}
+
+/* Deutsche Seiten der Firma: grün statt blau (Kontraste ≥ 7:1) */
+.gruen{--akzent:#22544A;--tief:#1E4A41;--tief-leise:#D8E8E2;--zart:#E6EFEA;--zart2:#D5E5DD;--linie:#CFDDD6;--grund:#F5F8F6;--text:#16261F;--leise:#33473F}
+@media (prefers-color-scheme: dark){.gruen{--akzent:#8FD0BF;--akzent-text:#10201C;--tief:#0E1B17;--zart:#15241F;--zart2:#1B2E27;--linie:#2E4A40;--grund:#0F1714;--text:#EEF3F0;--leise:#C2D2CA}}
+@media (prefers-contrast: more){.gruen{--akzent:#0F3B33;--tief:#0F3B33;--grund:#FFFFFF;--zart:#FFFFFF;--linie:#000000;--text:#000000;--leise:#111111}}
+.gruen .held-bild::before{background:radial-gradient(circle at 40% 35%,#4E8A78 0%,#22544A 55%,#1E4A41 100%)}
+.vorzeige-text .klein{font-size:1rem;margin-top:1.5rem}
+.vorzeige-text h3 + p{margin-bottom:.75rem}
+.vorzeige-text h3:not(:first-of-type){margin-top:2rem}
+.zwei-karten{display:grid;gap:1rem}
+@media (min-width:48rem){.zwei-karten{grid-template-columns:1fr 1fr}}
+.karte-einfach{background:var(--flaeche);border:1px solid var(--linie);border-radius:1.5rem;padding:1.75rem}
+.karte-einfach h2{font-size:1.5rem}
+.karte-einfach p{color:var(--leise);margin:0}
