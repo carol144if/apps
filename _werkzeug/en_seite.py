@@ -108,14 +108,14 @@ DEUTSCH = [
 # mit sanfter Bewegung beim Scrollen – nur CSS, abgeschaltet bei „Bewegung reduzieren“).
 APPS_DE = [
     dict(name="Wortlupe", farbe="sand", symbol="wortlupe/symbol.png", link="wortlupe/",
-         bild=("bilder/wortlupe-hell.webp", 540, 1288, "Wortlupe am Handy: Wortsuchrätsel zum Thema Apfel und Birne mit großen Buchstaben, drei von fünf Wörtern gefunden"),
+         bild=("bilder/handy/wortlupe-spiel.webp", 900, 2116, "Wortlupe am Handy: Wortsuchrätsel zum Thema Pferde mit großen Buchstaben, drei von fünf Wörtern gefunden"),
          de=("Wortsuche in großer Schrift", "Jeden Tag ein neues Wortsuchrätsel. Ersten Buchstaben antippen, dann den letzten, fertig.",
              ["Drei Schriftgrößen bis Riesig", "Kein Zeitdruck, kein Konto", "Auch auf Tablet und iPad"]),
          en=("Word search in large print", "A new German word search every day. Tap the first letter, then the last.",
              ["Three text sizes up to Huge", "No timer, no account", "Also on tablets and iPad"]),
          sprache_en="In German"),
     dict(name="Zahlenlupe", farbe="himmel", symbol="zahlenlupe/symbol.png", link="zahlenlupe/",
-         bild=("bilder/zahlenlupe-hell.webp", 540, 1288, "Zahlenlupe am Handy: Sudoku mit großen Zahlen und großen Tasten"),
+         bild=("bilder/handy/zahlenlupe-spiel.webp", 900, 2116, "Zahlenlupe am Handy: Sudoku mit großen Zahlen und großen Tasten"),
          de=("Sudoku mit großen Zahlen", "Jeden Tag ein neues Sudoku, von leicht bis knifflig. Feld antippen, Zahl antippen.",
              ["Große Ziffern, große Tasten", "Tipps, die erklären, warum", "Notizen wie auf Papier"]),
          en=("Sudoku with big numbers", "A new Sudoku every day, from easy to tricky. Tap a square, tap a number.",
@@ -379,7 +379,7 @@ def deutsche_startseite():
 <div class="store-knoepfe"><a class="knopf" href="#apps">Unsere Apps {PFEIL}</a><a class="knopf knopf-android" href="#ueber-uns">Über uns</a></div>
 </div>
 <div class="held-bild"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
-<img src="bilder/wortlupe-start-hell.webp" alt="Wortlupe am Handy: Startseite mit Guten Morgen, Schwierigkeit wählen und dem Tagesrätsel Apfel und Birne" width="540" height="1288" fetchpriority="high"></div></div></div>
+<img src="bilder/handy/wortlupe-start.webp" alt="Wortlupe am Handy: Startseite mit Guten Morgen, Schwierigkeit wählen und dem Tagesrätsel Pferde" width="900" height="2116" fetchpriority="high"></div></div></div>
 </div></section>
 
 <section class="apps-kopf" id="apps" aria-labelledby="titel-apps"><div class="huelle">
