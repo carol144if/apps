@@ -44,6 +44,7 @@ def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=Fals
     return f"""<!doctype html>
 <html lang="{'de' if de else 'en'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="p:domain_verify" content="8ac6fca6f1a1fc43f9d83e2928c11206">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F4F7FB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1A2A" media="(prefers-color-scheme: dark)">
