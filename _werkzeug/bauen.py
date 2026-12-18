@@ -428,6 +428,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
     html = f"""<!doctype html>
 <html lang="{sprache}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="p:domain_verify" content="8ac6fca6f1a1fc43f9d83e2928c11206">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161B1D" media="(prefers-color-scheme: dark)">
@@ -1060,6 +1061,7 @@ def rechtliches():
     (WURZEL / "404.html").write_text(f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="p:domain_verify" content="8ac6fca6f1a1fc43f9d83e2928c11206">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>Seite nicht gefunden</title>
