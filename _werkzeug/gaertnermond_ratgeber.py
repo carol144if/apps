@@ -44,6 +44,64 @@ def store_teil(schluss=False):
             '<a href="../">Mehr über die App</a></p>')
 
 
+# Monatsseiten „Mondkalender <Monat> 2027“: Tage aus der App (lib/garten/mond.dart, mondTag), nicht von Hand
+# rechnen. Neue Monate: Dart-Test test/_storyboard/monat_test.dart im App-Repo laufen lassen und hier eintragen.
+TYPEN = {"W": ("wurzel", "Wurzel"), "B": ("blatt", "Blatt"), "L": ("bluete", "Blüte"), "F": ("frucht", "Frucht")}
+MONDDATEN = {
+    # Monat: (Tagestypen ab dem 1., Neumond-Tag, Vollmond-Tag)
+    (2027, 1): ("BBBFFWWWLLBBBFFWWLLBBFFWWLLLBBF", 7, 22),
+    (2027, 2): ("FFWWLLLBBFFWWWLLBBFFWWLLBBFF", 6, 20),
+}
+WOCHENTAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+
+
+def tage_von(jahr, monat, kuerzel):
+    typen = MONDDATEN[(jahr, monat)][0]
+    return [i + 1 for i, k in enumerate(typen) if k == kuerzel]
+
+
+def tage_text(tage, monat_name=None):
+    """[1,2,3,11,12,13,20] -> '1.–3., 11.–13. und 20.' (Reihen ab drei Tagen zusammengefasst)."""
+    teile, i = [], 0
+    while i < len(tage):
+        j = i
+        while j + 1 < len(tage) and tage[j + 1] == tage[j] + 1:
+            j += 1
+        if j - i >= 2:
+            teile.append(f"{tage[i]}.–{tage[j]}.")
+        else:
+            teile.extend(f"{t}." for t in tage[i:j + 1])
+        i = j + 1
+    txt = teile[0] if len(teile) == 1 else ", ".join(teile[:-1]) + " und " + teile[-1]
+    return f"{txt} {monat_name}" if monat_name else txt
+
+
+def wochentag(jahr, monat, tag):
+    return WOCHENTAGE[datetime.date(jahr, monat, tag).weekday()]
+
+
+def kalender(jahr, monat):
+    typen, neu, voll = MONDDATEN[(jahr, monat)]
+    name = MONATE[monat - 1]
+    zellen = ["<td></td>"] * datetime.date(jahr, monat, 1).weekday()
+    for i, k in enumerate(typen):
+        tag = i + 1
+        klasse, wort = TYPEN[k]
+        mond = ""
+        if tag == neu:
+            mond = '<span class="mond neu" aria-hidden="true"></span><span class="nur-vorlesen">, Neumond</span>'
+        elif tag == voll:
+            mond = '<span class="mond voll" aria-hidden="true"></span><span class="nur-vorlesen">, Vollmond</span>'
+        zellen.append(f'<td class="t-{klasse}"><b>{tag}</b><span class="typ">{wort}</span>{mond}</td>')
+    while len(zellen) % 7:
+        zellen.append("<td></td>")
+    zeilen = "".join("<tr>" + "".join(zellen[i:i + 7]) + "</tr>" for i in range(0, len(zellen), 7))
+    kopf = "".join(f'<th scope="col"><abbr title="{w}">{w[:2]}</abbr></th>' for w in WOCHENTAGE)
+    legende = (('<ul class="legende"><li><span class="mond neu"></span>Neumond</li><li><span class="mond voll"></span>Vollmond</li></ul>'))
+    return (f'<table class="monat"><caption>Mondkalender {name} {jahr}: Tagestyp für jeden Tag</caption>'
+            f'<thead><tr>{kopf}</tr></thead><tbody>{zeilen}</tbody></table>\n{legende}\n')
+
+
 SEITEN = [
     {
         "pfad": "mondkalender-wurzeltag-blatttag",
@@ -232,6 +290,93 @@ SEITEN = [
 ]
 
 
+J, F = (2027, 1), (2027, 2)
+SEITEN += [
+    {
+        "pfad": "mondkalender-jaenner-2027",
+        "kurz": "Mondkalender Jänner 2027",
+        "monat": J, "naechster": ("mondkalender-februar-2027", "Februar 2027"),
+        "titel": "Mondkalender Jänner 2027: Aussaattage im Garten | Gärtnermond",
+        "beschreibung": "Mondkalender für den Garten im Jänner 2027: Neumond am 7., Vollmond am 22. Jänner, alle Wurzel-, Blatt-, Blüten- und Fruchttage auf einen Blick, mit Tipps für Fensterbank und Garten.",
+        "h1": "Mondkalender Jänner 2027: Aussaattage nach dem Mond",
+        "einstieg": f"Im Jänner 2027 ist Neumond am Donnerstag, 7. Jänner, und Vollmond am Freitag, 22. Jänner. "
+                    f"Blatttage für Kresse und Kräuter auf der Fensterbank sind der {tage_text(tage_von(*J, 'B'), 'Jänner')}. "
+                    f"Fruchttage sind der {tage_text(tage_von(*J, 'F'), 'Jänner')}.",
+        "bild": ("02_kalender.webp", "Mondkalender in der App Gärtnermond mit Wochenübersicht und Tagestyp"),
+        "abschnitte": [
+            ("Die besten Tage im Jänner", [
+                f'<ul><li><strong>Blatttage</strong> ({tage_text(tage_von(*J, "B"))}): Kresse auf feuchter Erde oder Watte säen, nach einer Woche ernten. Feldsalat ernten, er verträgt auch Frost. Zimmer- und Kübelpflanzen gießen.</li>'
+                f'<li><strong>Fruchttage</strong> ({tage_text(tage_von(*J, "F"))}): Obstbäume an frostfreien Tagen auf Schädlinge und Frostrisse ansehen.</li>'
+                f'<li><strong>Wurzeltage</strong> ({tage_text(tage_von(*J, "W"))}): Draußen ist wenig zu tun. Gute Tage, um Saatgut zu sichten und das Gartenjahr zu planen.</li>'
+                f'<li><strong>Blütentage</strong> ({tage_text(tage_von(*J, "L"))}): Blumen im Topf pflegen und Blumensamen für das Frühjahr aussuchen.</li></ul>',
+                "Paprika, Chili und Auberginen werden ab Februar vorgezogen. Im Jänner fehlt ihnen meist noch das Licht.",
+            ]),
+            ("Neumond und Vollmond im Jänner 2027", [
+                "Neumond ist am <strong>Donnerstag, 7. Jänner</strong>, Vollmond am <strong>Freitag, 22. Jänner</strong>. "
+                "Vom 8. bis 21. Jänner nimmt der Mond zu, vom 1. bis 6. und vom 23. bis 31. Jänner nimmt er ab.",
+                "Nach der Überlieferung wächst bei zunehmendem Mond alles Oberirdische besonders gut. Der abnehmende Mond gilt als gute Zeit für Rückschnitt und Unkrautjäten.",
+            ]),
+            ("Was im Jänner im Garten dran ist", [
+                "<strong>Im Garten:</strong> Obstbäume an frostfreien Tagen auf Schädlinge und Frostrisse ansehen. Feldsalat, Grünkohl und Wintergemüse wie Lauch nach Bedarf ernten. Grünkohl schmeckt nach dem ersten Frost milder.",
+                "<strong>Auf Balkon und Terrasse:</strong> Kübelpflanzen im Winterquartier nur wenig gießen, damit die Wurzeln nicht faulen.",
+            ]),
+            ("So rechnet Gärtnermond", [
+                "Der Tagestyp hängt davon ab, in welchem Tierkreiszeichen der Mond steht. Gärtnermond rechnet mit den zwölf Tierkreiszeichen, wie viele Mondkalender im deutschsprachigen Raum. Der Mondkalender ist überliefertes Gärtnerwissen und keine wissenschaftliche Regel. Wenn das Wetter nicht passt, geht das Wetter vor.",
+                'Mehr dazu: <a href="../mondkalender-wurzeltag-blatttag/">Wurzeltag, Blatttag, Blütentag und Fruchttag einfach erklärt</a>.',
+            ]),
+        ],
+        "fragen": [
+            ("Wann ist Vollmond im Jänner 2027?", "Vollmond ist am Freitag, 22. Jänner 2027. Neumond ist am Donnerstag, 7. Jänner 2027."),
+            ("Was kann man im Jänner nach dem Mond säen?", f"Draußen ist im Jänner fast nichts zu säen. Auf der Fensterbank können Sie Kresse säen, am besten an Blatttagen: {tage_text(tage_von(*J, 'B'), 'Jänner')}. Paprika und Chili folgen ab Februar."),
+            ("Welche Fruchttage gibt es im Jänner 2027?", f"Fruchttage sind der {tage_text(tage_von(*J, 'F'), 'Jänner 2027')}. An diesen Tagen steht der Mond in Widder, Löwe oder Schütze."),
+        ],
+    },
+    {
+        "pfad": "mondkalender-februar-2027",
+        "kurz": "Mondkalender Februar 2027",
+        "monat": F, "voriger": ("mondkalender-jaenner-2027", "Jänner 2027"),
+        "titel": "Mondkalender Februar 2027: Aussaattage im Garten | Gärtnermond",
+        "beschreibung": "Mondkalender für den Garten im Februar 2027: Neumond am 6., Vollmond am 20. Februar, gute Tage zum Vorziehen von Paprika und Chili und für den Obstbaumschnitt.",
+        "h1": "Mondkalender Februar 2027: Aussaattage nach dem Mond",
+        "einstieg": f"Im Februar 2027 ist Neumond am Samstag, 6. Februar, und Vollmond am Samstag, 20. Februar. "
+                    f"Fruchttage zum Vorziehen von Paprika, Chili und Auberginen auf der warmen Fensterbank sind der {tage_text(tage_von(*F, 'F'), 'Februar')}. "
+                    f"Obstbäume schneidet man nach der Überlieferung bei abnehmendem Mond, also vom 1. bis 5. und vom 21. bis 28. Februar.",
+        "bild": ("02_kalender.webp", "Mondkalender in der App Gärtnermond mit Wochenübersicht und Tagestyp"),
+        "abschnitte": [
+            ("Die besten Tage im Februar", [
+                f'<ul><li><strong>Fruchttage</strong> ({tage_text(tage_von(*F, "F"))}): Paprika, Chili und Auberginen auf dem warmen Fensterbrett vorziehen. Paprika keimen langsam, darum früh anfangen. An frostfreien Fruchttagen Apfel- und Birnbaum auslichten.</li>'
+                f'<li><strong>Wurzeltage</strong> ({tage_text(tage_von(*F, "W"))}): Sellerie vorziehen. Er ist ein Lichtkeimer, die Samen nur andrücken.</li>'
+                f'<li><strong>Blatttage</strong> ({tage_text(tage_von(*F, "B"))}): Kresse säen, Feldsalat und Grünkohl ernten.</li>'
+                f'<li><strong>Blütentage</strong> ({tage_text(tage_von(*F, "L"))}): Clematis je nach Sorte zurückschneiden, Blumen fürs Frühjahr planen.</li></ul>',
+            ]),
+            ("Neumond und Vollmond im Februar 2027", [
+                "Neumond ist am <strong>Samstag, 6. Februar</strong>, Vollmond am <strong>Samstag, 20. Februar</strong>. "
+                "Vom 7. bis 19. Februar nimmt der Mond zu, vom 1. bis 5. und vom 21. bis 28. Februar nimmt er ab.",
+                "Für den Rückschnitt gilt der abnehmende Mond als gute Zeit: Obstbäume an frostfreien Tagen auslichten, Weinreben zurückschneiden, bevor der Saft steigt, und bei Herbsthimbeeren alle Ruten bodennah abschneiden.",
+            ]),
+            ("Lichtmess am 2. Februar", [
+                '<p class="zitat">„Ist’s an Lichtmess hell und rein, wird ein langer Winter sein.“</p>',
+                "Mariä Lichtmess war früher ein wichtiger Lostag. Die Tage werden spürbar länger. Zeit, Saatgut zu sichten und Paprika und Chili vorzuziehen.",
+                'Mehr Bauernregeln: <a href="../bauernregeln/">Bauernregeln und Lostage im Gartenjahr</a>.',
+            ]),
+            ("Was im Februar im Garten dran ist", [
+                "<strong>Im Garten:</strong> Saatgut sichten und einen Plan machen, was dieses Jahr wo wachsen soll. Obstbäume und Weinreben an frostfreien Tagen schneiden.",
+                "<strong>Auf Balkon und Terrasse:</strong> Paprika und Chili auf dem hellen Fensterbrett vorziehen.",
+            ]),
+            ("So rechnet Gärtnermond", [
+                "Der Tagestyp hängt davon ab, in welchem Tierkreiszeichen der Mond steht. Gärtnermond rechnet mit den zwölf Tierkreiszeichen, wie viele Mondkalender im deutschsprachigen Raum. Der Mondkalender ist überliefertes Gärtnerwissen und keine wissenschaftliche Regel. Wenn das Wetter nicht passt, geht das Wetter vor.",
+                'Mehr dazu: <a href="../mondkalender-wurzeltag-blatttag/">Wurzeltag, Blatttag, Blütentag und Fruchttag einfach erklärt</a>.',
+            ]),
+        ],
+        "fragen": [
+            ("Wann ist Vollmond im Februar 2027?", "Vollmond ist am Samstag, 20. Februar 2027. Neumond ist am Samstag, 6. Februar 2027."),
+            ("Wann soll ich 2027 Paprika und Chili vorziehen?", f"Paprika und Chili zieht man ab Februar auf dem warmen, hellen Fensterbrett vor. Nach dem Mondkalender passen die Fruchttage: {tage_text(tage_von(*F, 'F'), 'Februar 2027')}."),
+            ("Wann schneide ich im Februar 2027 die Obstbäume nach dem Mond?", "Bei abnehmendem Mond, also vom 1. bis 5. und vom 21. bis 28. Februar 2027, und nur an frostfreien Tagen. Besonders gut passen dabei die Fruchttage 1., 2., 27. und 28. Februar."),
+        ],
+    },
+]
+
+
 def e(t):
     return html.escape(t, quote=True)
 
@@ -269,7 +414,7 @@ def kopf(s):
 <meta name="twitter:card" content="summary_large_image">
 {ld_txt}<link rel="icon" href="../../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../favicon.png">
-<link rel="stylesheet" href="../gaertnermond.css?v=7">
+<link rel="stylesheet" href="../gaertnermond.css?v=8">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -309,14 +454,25 @@ def seite(s):
              f'Stand: <time datetime="{STAND.isoformat()}">{MONATE[STAND.month - 1]} {STAND.year}</time></p>\n')
     t.append(f'<p class="einstieg">{e(s["einstieg"])}</p>\n')
     t.append(store_teil() + "\n")
+    if "monat" in s:
+        jahr, monat = s["monat"]
+        t.append(f'<h2>Der {MONATE[monat - 1]} {jahr} auf einen Blick</h2>\n' + kalender(jahr, monat))
     datei, alt = s["bild"]
-    t.append(f'<div class="buehne artikel-bild"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span><img src="../bilder/handy/{datei}" alt="{e(alt)}" width="600" height="1414"></div></div></div>\n')
+    if "monat" not in s:
+        t.append(f'<div class="buehne artikel-bild"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span><img src="../bilder/handy/{datei}" alt="{e(alt)}" width="600" height="1414"></div></div></div>\n')
     for ueber, absaetze in s["abschnitte"]:
         t.append(f'<h2>{e(ueber)}</h2>\n' + "\n".join(absatz(a) for a in absaetze) + "\n")
     t.append('<section class="faq" aria-labelledby="fragen-titel"><h2 id="fragen-titel">Häufige Fragen</h2>\n')
     for f, a in s["fragen"]:
         t.append(f'<details><summary>{e(f)}</summary><p>{e(a)}</p></details>\n')
     t.append('</section>\n')
+    if "monat" in s:
+        links = []
+        if "voriger" in s:
+            links.append(f'<a href="../{s["voriger"][0]}/">‹ {e(s["voriger"][1])}</a>')
+        if "naechster" in s:
+            links.append(f'<a class="rechts" href="../{s["naechster"][0]}/">{e(s["naechster"][1])} ›</a>')
+        t.append(f'<nav class="monate" aria-label="Andere Monate">{"".join(links)}</nav>\n')
     t.append(f'<div class="schluss"><h2>Gärtnermond: jeden Tag wissen, was im Garten dran ist</h2>'
              f'<p>Mondkalender, Bauernregeln, Frostwarnung und Ihre Pflanzen in einer App. Große Schrift, ohne Anmeldung.</p>{store_teil(True)}</div>\n')
     t.append(f'<nav class="mehr-themen" aria-label="Mehr Gartenwissen"><h2>Mehr Gartenwissen</h2>{themen_liste(s["pfad"])}</nav>\n')
@@ -372,7 +528,7 @@ def presse():
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="icon" href="../../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../favicon.png">
-<link rel="stylesheet" href="../gaertnermond.css?v=7">
+<link rel="stylesheet" href="../gaertnermond.css?v=8">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>

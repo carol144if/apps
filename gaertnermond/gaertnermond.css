@@ -139,3 +139,29 @@ header.top nav{flex-wrap:wrap;justify-content:flex-end}
 .artikel-bild{margin:40px 0 70px}
 .artikel-bild:before{width:min(440px,100%);top:8%}
 header.top nav a.immer:last-child{border:2px solid var(--text);border-radius:40px;padding:0 16px}
+/* Monatsseiten (Mondkalender <Monat> 2027): Monatsraster mit Tagestyp */
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.monat{width:100%;border-collapse:separate;border-spacing:6px;margin:8px -6px 6px;table-layout:fixed}
+.monat caption{text-align:left;font-weight:600;font-size:16px;color:var(--leise);padding:0 6px 6px}
+.monat th{font-size:16px;color:var(--leise);font-weight:600;padding-bottom:2px}
+.monat abbr{text-decoration:none}
+.monat td{position:relative;border-radius:12px;background:#fff;border:2px solid var(--linie);padding:8px 8px 10px;vertical-align:top;height:84px}
+.monat td b{display:block;font-size:22px;line-height:1.2}
+.monat td:empty{background:none;border:0}
+.monat .typ{display:block;font-size:16px;font-weight:700;line-height:1.3;color:var(--leise)}
+.mond{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--text);vertical-align:middle}
+.mond.neu{background:var(--text)}.mond.voll{background:var(--sonne)}
+.monat .mond{position:absolute;top:9px;right:8px}
+.legende{list-style:none;padding:0!important;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:16px;margin:6px 0 10px}
+.legende li{display:flex;align-items:center;gap:8px}
+.legende li span:not(.mond){display:inline-block;width:20px;height:20px;border-radius:6px}
+.monate{display:flex;justify-content:space-between;gap:16px;margin:10px 0 0;font-weight:700}
+.monate a{display:inline-flex;align-items:center;min-height:48px}
+.monate .rechts{margin-left:auto}
+@media (max-width:600px){
+ .monat{border-spacing:3px;margin:8px -3px 6px}
+ .monat td{padding:5px 3px 6px;height:70px;border-radius:9px}
+ .monat td b{font-size:19px}
+ .monat .typ{font-size:13.5px;letter-spacing:-.01em}
+ .monat .mond{width:13px;height:13px;top:6px;right:4px;border-width:1.5px}
+}
