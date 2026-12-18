@@ -8,7 +8,7 @@ export async function onRequest({ request, next, env }) {
   const url = new URL(request.url);
   if (url.hostname !== WALDA_HOST) return next();
 
-  const kurz = storeLink(request, url);
+  const kurz = storeLink(request, url, env);
   if (kurz) return kurz;
 
   const original = url.pathname;
@@ -27,7 +27,7 @@ export async function onRequest({ request, next, env }) {
     neu.headers.set('Location', ziel.slice('/walda'.length));
     return neu;
   }
-  return geraetMarkieren(request, res);
+  return besucheZaehlen(geraetMarkieren(request, res), env);
 }
 
 // Store-Knöpfe: Auf iPhone/iPad rückt „Fürs iPhone vorbestellen“ nach vorn, auf Android „Für Android“.
@@ -45,22 +45,44 @@ function geraetMarkieren(request, res) {
     .transform(neu);
 }
 
+// Besuche zählen mit Cloudflare Web Analytics: ohne Cookies, ohne Profile, nur auf walda.lupenapps.com.
+// Der Token steht in der Pages-Umgebungsvariable WALDA_BEACON_TOKEN (Web Analytics › Seite hinzufügen › walda.lupenapps.com).
+// Ohne Token bleibt die Seite wie bisher: kein Skript, strenge CSP aus _headers.
+const BEACON_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
+const WALDA_CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'";
+
+function besucheZaehlen(res, env) {
+  const token = (env.WALDA_BEACON_TOKEN || '').trim();
+  const typ = res.headers.get('Content-Type') || '';
+  if (!/^[a-f0-9]{32}$/i.test(token) || !typ.includes('text/html')) return res;
+  const neu = new Response(res.body, res);
+  neu.headers.set('Content-Security-Policy', WALDA_CSP);
+  const tag = `<script defer src="${BEACON_SRC}" data-cf-beacon='{"token":"${token}"}'></script>`;
+  return new HTMLRewriter()
+    .on('body', { element(el) { el.append(tag, { html: true }); } })
+    .transform(neu);
+}
+
 // Kurzer Store-Link für Bios und Kanal-Links: walda.lupenapps.com/app/<quelle> (z. B. /app/tiktok).
 // iPhone/iPad -> App Store, Android -> Google Play, sonst -> Startseite mit beiden Knöpfen.
 // Die Quelle geht als Kampagnen-Angabe an die Stores (Google Play: utm_source, App Store: ct).
-// So zählen Play Console und App Store Connect, woher Besucher kommen. Die Webseite selbst zählt nichts.
+// So zählen Play Console und App Store Connect, woher Besucher kommen.
+// Zusätzlich zählt die Seite jeden Klick ohne Cookies in Workers Analytics Engine (Bindung KLICKS):
+// nur Quelle, Gerätetyp (ios/android/andere) und Land, keine IP, keine Kennung. Ohne Bindung wird nichts gezählt.
 const IOS_LINK = 'https://apps.apple.com/app/id6844600222';
 const PLAY_LINK = 'https://play.google.com/store/apps/details?id=at.walda.app';
 
-function storeLink(request, url) {
+function storeLink(request, url, env) {
   const m = url.pathname.match(/^\/app(?:\/([a-z0-9-]{1,20}))?\/?$/i);
   if (!m) return null;
   const quelle = (m[1] || 'direkt').toLowerCase();
   const ua = request.headers.get('User-Agent') || '';
+  const geraet = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : 'andere';
+  klickZaehlen(env, quelle, geraet, request.cf && request.cf.country);
   let ziel;
-  if (/iPhone|iPad|iPod/.test(ua)) {
+  if (geraet === 'ios') {
     ziel = IOS_LINK + '?ct=' + encodeURIComponent(quelle);
-  } else if (/Android/.test(ua)) {
+  } else if (geraet === 'android') {
     const ref = 'utm_source=' + quelle + '&utm_medium=social&utm_campaign=walda-link';
     ziel = PLAY_LINK + '&referrer=' + encodeURIComponent(ref);
   } else {
@@ -70,4 +92,11 @@ function storeLink(request, url) {
     status: 302,
     headers: { Location: ziel, 'Cache-Control': 'no-store', Vary: 'User-Agent' },
   });
+}
+
+function klickZaehlen(env, quelle, geraet, land) {
+  if (!env.KLICKS || typeof env.KLICKS.writeDataPoint !== 'function') return;
+  try {
+    env.KLICKS.writeDataPoint({ indexes: [quelle], blobs: [quelle, geraet, land || ''], doubles: [1] });
+  } catch (_) { /* Zählen darf den Link nie kaputt machen */ }
 }
