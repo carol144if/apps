@@ -97,9 +97,7 @@ def kalender(jahr, monat):
         zellen.append("<td></td>")
     zeilen = "".join("<tr>" + "".join(zellen[i:i + 7]) + "</tr>" for i in range(0, len(zellen), 7))
     kopf = "".join(f'<th scope="col"><abbr title="{w}">{w[:2]}</abbr></th>' for w in WOCHENTAGE)
-    legende = ('<ul class="legende"><li><span class="t-wurzel"></span>Wurzeltag</li><li><span class="t-blatt"></span>Blatttag</li>'
-               '<li><span class="t-bluete"></span>Blütentag</li><li><span class="t-frucht"></span>Fruchttag</li>'
-               '<li><span class="mond neu"></span>Neumond</li><li><span class="mond voll"></span>Vollmond</li></ul>')
+    legende = (('<ul class="legende"><li><span class="mond neu"></span>Neumond</li><li><span class="mond voll"></span>Vollmond</li></ul>'))
     return (f'<table class="monat"><caption>Mondkalender {name} {jahr}: Tagestyp für jeden Tag</caption>'
             f'<thead><tr>{kopf}</tr></thead><tbody>{zeilen}</tbody></table>\n{legende}\n')
 
