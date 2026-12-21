@@ -349,7 +349,14 @@ def json_ld(daten):
 
 
 def url_von(pfad):
-    return DOMAIN + "/" + (pfad[:-10] if pfad.endswith("index.html") else pfad)
+    # Cloudflare Pages leitet /seite.html auf /seite und /ordner/index.html auf /ordner/ weiter (308).
+    # canonical, hreflang, og:url und Sitemap müssen auf die Endadresse zeigen, sonst meldet die
+    # Search Console „Duplikat – vom Nutzer nicht als kanonisch festgelegt“ bzw. „Seite mit Weiterleitung“.
+    if pfad.endswith("index.html"):
+        pfad = pfad[:-10]
+    elif pfad.endswith(".html"):
+        pfad = pfad[:-5]
+    return DOMAIN + "/" + pfad
 
 
 # ---------------------------------------------------------------------------
@@ -408,7 +415,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
     alt = ""
     if andere:
         a_spr, a_pfad = andere
-        a_url = DOMAIN + "/" + (a_pfad[:-10] if a_pfad.endswith("index.html") else a_pfad)
+        a_url = url_von(a_pfad)
         alt = (f'<link rel="alternate" hreflang="{sprache}" href="{kanon}">\n'
                f'<link rel="alternate" hreflang="{a_spr}" href="{a_url}">\n')
     meta_b = f'<meta name="description" content="{beschreibung}">\n' if beschreibung else ""
