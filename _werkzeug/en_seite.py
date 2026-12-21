@@ -358,7 +358,7 @@ def presse():
 # ---------------------------------------------------------------------------
 KENNZAHLEN = [
     ("5", "Apps für Rätsel, Wohlbefinden und Garten"),
-    ("0", "Konten oder Anmeldungen nötig"),
+    ("Ohne Konto", "Keine Anmeldung, Daten bleiben am Handy"),
     ("3", "Plattformen: iPhone, iPad und Android"),
     ("1.1.2027", "Start bei Google Play und im App Store"),
 ]
