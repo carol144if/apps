@@ -208,7 +208,9 @@ APPS_DE = [
 
 
 def app_reihen(de, hoch):
-    reihe = APPS_DE if de else [APPS_DE[-1]] + APPS_DE[:-1]
+    # Deutsch: Walda zuerst (als einzige schon vorbestellbar, Caroline 21.12.2026). Englisch: Word Loupe zuerst.
+    walda = [a for a in APPS_DE if a["name"] == "Walda"]
+    reihe = (walda + [a for a in APPS_DE if a["name"] != "Walda"]) if de else [APPS_DE[-1]] + APPS_DE[:-1]
     teile = []
     for i, a in enumerate(reihe):
         titel, text, punkte = a["de"] if de else a["en"]
