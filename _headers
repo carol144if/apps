@@ -8,3 +8,8 @@
 /app-ads.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
+
+# Walda-Vorlagen (PDF/PNG) sind unter lupenapps.com/walda/vorlagen/ und walda.lupenapps.com/vorlagen/ erreichbar.
+# PDFs haben kein <link rel="canonical">, daher als HTTP-Header (sonst „Duplikat“ in der Search Console).
+/walda/vorlagen/:datei
+  Link: <https://walda.lupenapps.com/vorlagen/:datei>; rel="canonical"
