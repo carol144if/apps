@@ -6,6 +6,12 @@ const WALDA_HOST = 'walda.lupenapps.com';
 
 export async function onRequest({ request, next, env }) {
   const url = new URL(request.url);
+  // www.lupenapps.com zeigte die ganze Seite ein zweites Mal (Duplikate in der Search Console).
+  // Dauerhaft auf die Adresse ohne www umleiten, Pfad und Parameter bleiben erhalten.
+  if (url.hostname === 'www.lupenapps.com') {
+    url.hostname = 'lupenapps.com';
+    return Response.redirect(url.toString(), 301);
+  }
   if (url.hostname !== WALDA_HOST) return next();
 
   const kurz = storeLink(request, url, env);
