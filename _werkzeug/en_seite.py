@@ -33,7 +33,8 @@ LADEN = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 
 def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=False):
     if de:
-        nav = [("Apps", "#apps"), ("Über uns", "#ueber-uns"), ("Presse", "#presse")]
+        start = "" if not hoch else f"{hoch}index.html"
+        nav = [("Apps", f"{start}#apps"), ("Über uns", f"{start}#ueber-uns"), ("Presse", f"{hoch}presse/")]
     else:
         nav = [("Apps", f"{hoch}en/index.html#apps"), ("About", f"{hoch}en/index.html#about"),
                ("Press", f"{hoch}wordloupe/press/")]
@@ -63,7 +64,7 @@ def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=Fals
 <link rel="icon" href="{hoch}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{hoch}favicon.png">
 <link rel="preload" href="{hoch}schrift/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{hoch}wordloupe/wordloupe.css?v=9">
+<link rel="stylesheet" href="{hoch}wordloupe/wordloupe.css?v=10">
 </head><body{' class="gruen"' if de else ''}>
 <!--email_off-->
 <a class="skip" href="#inhalt">{'Zum Inhalt springen' if de else 'Skip to content'}</a>
@@ -83,6 +84,25 @@ def fuss(hoch):
 <li><a href="{hoch}en/legal.html">Legal notice</a></li>
 <li><a href="{hoch}en/accessibility.html">Accessibility</a></li>
 <li><a href="{hoch}index.html" lang="de" hreflang="de">Deutsch</a></li>
+</ul>
+</div></footer>
+<!--/email_off-->
+</body></html>
+"""
+
+
+def deutscher_fuss(hoch):
+    return f"""<footer class="fuss"><div class="huelle">
+<p>Lupen-Apps · Caroline Tomanik, Entwicklerin aus Österreich.<br>Fragen? <a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
+<ul>
+<li><a href="{hoch}wortlupe/">Wortlupe</a></li>
+<li><a href="{hoch}zahlenlupe/">Zahlenlupe</a></li>
+<li><a href="https://walda.lupenapps.com/">Walda</a></li>
+<li><a href="{hoch}gaertnermond/">Gärtnermond</a></li>
+<li><a href="{hoch}presse/">Presse</a></li>
+<li><a href="{hoch}impressum.html">Impressum</a></li>
+<li><a href="{hoch}barrierefreiheit.html">Barrierefreiheit</a></li>
+<li><a href="{hoch}en/index.html" lang="en" hreflang="en">English</a></li>
 </ul>
 </div></footer>
 <!--/email_off-->
@@ -330,6 +350,166 @@ def presse():
     (WURZEL / "wordloupe" / "press" / "index.html").write_text(inhalt, encoding="utf-8")
 
 
+
+# ---------------------------------------------------------------------------
+# Zahlen und Belege (Caroline 21.12.2026: Auftritt aufwerten). Nur echte, prüfbare Angaben.
+# Nach dem Store-Start: die Start-Kachel gegen Bewertung tauschen (z. B. ("4,8 ★", "Bewertung bei Google Play")),
+# sobald es genug echte Bewertungen gibt, und STIMMEN mit echten Rezensionen füllen (nur mit Erlaubnis/öffentlich).
+# ---------------------------------------------------------------------------
+KENNZAHLEN = [
+    ("5", "Apps für Rätsel, Wohlbefinden und Garten"),
+    ("0", "Konten oder Anmeldungen nötig"),
+    ("3", "Plattformen: iPhone, iPad und Android"),
+    ("1.1.2027", "Start bei Google Play und im App Store"),
+]
+
+# Echte Stimmen aus den Stores oder von Testerinnen: (Zitat, Name/Herkunft, App). Leer = Abschnitt wird nicht gezeigt.
+STIMMEN = []
+
+
+def kennzahlen_html():
+    lis = "".join(f'<li><strong>{z}</strong><span>{t}</span></li>' for z, t in KENNZAHLEN)
+    return f"""<section class="kennzahlen" aria-label="Lupen-Apps in Zahlen"><div class="huelle">
+<ul>{lis}</ul>
+</div></section>"""
+
+
+def stimmen_html():
+    if not STIMMEN:
+        return ""
+    lis = "".join(f'<li><blockquote><p>„{z}“</p></blockquote><p class="leise">{wer} · {app}</p></li>'
+                  for z, wer, app in STIMMEN)
+    return f"""<section class="abschnitt" aria-labelledby="titel-stimmen"><div class="huelle">
+<h2 id="titel-stimmen">Das sagen unsere Nutzerinnen und Nutzer</h2>
+<ul class="stimmen">{lis}</ul>
+</div></section>"""
+
+
+# ---------------------------------------------------------------------------
+# Zentrale Presseseite (lupenapps.com/presse/) für das Studio und alle Apps.
+# ---------------------------------------------------------------------------
+PRESSE_KURZ = ("Lupen-Apps ist das unabhängige App-Studio der österreichischen Entwicklerin Caroline Tomanik. "
+               "Es macht ruhige Apps in großer Schrift, vor allem für Menschen ab 50: die Rätsel-Apps Wortlupe, "
+               "Zahlenlupe und Word Loupe, den Begleiter Walda und den Gartenkalender Gärtnermond. "
+               "Alle Apps erscheinen im Jänner 2027 für iPhone, iPad und Android.")
+PRESSE_LANG = [
+    "Viele Apps sind schwer zu lesen und voller Druck: kleine Schrift, Zeitlimits, blinkende Werbung und Konten, "
+    "die man anlegen muss. Lupen-Apps geht den anderen Weg. Die Apps des österreichischen Studios haben große "
+    "Buchstaben, starke Kontraste und große Tasten, folgen der Schriftgröße des Handys und funktionieren mit "
+    "VoiceOver und TalkBack. Es gibt keinen Zeitdruck und keine Anmeldung, und was man in den Apps tut, bleibt auf dem Gerät.",
+    "Zum Start im Jänner 2027 gehören fünf Apps dazu: Wortlupe (Wortsuche) und Zahlenlupe (Sudoku) bringen jeden Tag "
+    "ein neues Rätsel, Word Loupe ist die englische Schwester der Wortlupe. Walda ist ein kleiner Igel für gute und "
+    "schwere Tage, mit Stimmungstagebuch, kleinen Zielen und Abendfragen. Gärtnermond sagt jeden Morgen, was im Garten "
+    "oder auf dem Balkon zu tun ist. Alle Apps sind kostenlos nutzbar. Bei den Rätsel-Apps entfernt ein einmaliger "
+    "Kauf die Werbung, Walda bietet ein freiwilliges Abo.",
+    "Hinter Lupen-Apps steht Caroline Tomanik, Entwicklerin aus Österreich. Das Studio gehört zur Immografik e.U.",
+]
+
+PRESSE_APPS = [
+    ("Walda", "walda/symbol.png", "Igel-Begleiter: Stimmungstagebuch, kleine Ziele, Abendfragen",
+     "Deutsch · DE, AT, CH · Start 1. Jänner 2027", "https://walda.lupenapps.com/presse/", "Pressebereich Walda", ""),
+    ("Gärtnermond", "bilder/weitere/gaertnermond.png", "Garten- und Mondkalender mit Frostwarnung",
+     "Deutsch · DE, AT, CH, LU · Start Jänner 2027", "gaertnermond/presse/", "Pressebereich Gärtnermond", ""),
+    ("Word Loupe", "wordloupe/symbol.png", "Tägliche Wortsuche in großer Schrift, auf Englisch",
+     "Englisch · weltweit · Start 1. Jänner 2027", "wordloupe/press/", "Press kit Word Loupe", "en"),
+    ("Wortlupe", "wortlupe/symbol.png", "Tägliche Wortsuche in großer Schrift",
+     "Deutsch · Start 1. Jänner 2027", "wortlupe/", "Zur App-Seite", ""),
+    ("Zahlenlupe", "zahlenlupe/symbol.png", "Tägliches Sudoku mit großen Zahlen und Tasten",
+     "Deutsch · Start 1. Jänner 2027", "zahlenlupe/", "Zur App-Seite", ""),
+]
+
+
+def presse_zip():
+    """Studio-Paket: Foto, Texte, App-Symbole in 1024 px. Feste Zeitstempel, damit sich die Datei nur bei echten Änderungen ändert."""
+    import zipfile
+    ziel = WURZEL / "presse" / "lupen-apps-presse.zip"
+    text = ("Lupen-Apps – Pressetexte\n\nKurz:\n" + PRESSE_KURZ + "\n\nLang:\n" + "\n\n".join(PRESSE_LANG)
+            + "\n\nKontakt: Caroline Tomanik, hallo@lupenapps.com\nWeb: https://lupenapps.com/presse/\n"
+            "Alle Texte und Bilder dürfen für Berichte über Lupen-Apps frei verwendet werden.\n")
+    dateien = [("caroline-tomanik.jpg", "wordloupe/press/caroline-tomanik.jpg"),
+               ("app-symbole/walda-1024.png", "walda/presse/walda-icon-1024.png"),
+               ("app-symbole/gaertnermond-1024.png", "gaertnermond/presse/gaertnermond-icon-1024.png"),
+               ("app-symbole/word-loupe-1024.png", "wordloupe/press/word-loupe-icon-1024.png")]
+    with zipfile.ZipFile(ziel, "w", zipfile.ZIP_DEFLATED) as z:
+        def rein(name, daten):
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 21, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, daten)
+        rein("pressetexte-lupen-apps.txt", text.encode("utf-8"))
+        for name, quelle in dateien:
+            rein(name, (WURZEL / quelle).read_bytes())
+    return max(1, round(ziel.stat().st_size / 1_000_000))
+
+
+def deutsche_presse():
+    (WURZEL / "presse").mkdir(exist_ok=True)
+    mb = presse_zip()
+    url = DOMAIN + "/presse/"
+    besch = ("Pressebereich von Lupen-Apps: Fakten zum Studio, fertige Pressetexte, Foto der Entwicklerin Caroline "
+             "Tomanik und alle Apps auf einen Blick, frei verwendbar.")
+    seite_daten = {"@context": "https://schema.org", "@type": "WebPage", "name": "Presse | Lupen-Apps", "url": url,
+                   "inLanguage": "de", "dateModified": "2026-12-21", "about": {"@id": "https://lupenapps.com/#organisation"},
+                   "publisher": {"@id": "https://lupenapps.com/#organisation"}}
+    fakten = [
+        ("Name", "Lupen-Apps (englisch: Loupe Apps)"),
+        ("Was wir machen", "Ruhige Apps in großer Schrift: Rätsel, ein Begleiter für jeden Tag und ein Gartenkalender"),
+        ("Für wen", "Vor allem Menschen ab 50 und alle, die große Schrift schätzen"),
+        ("Gegründet von", "Caroline Tomanik, Entwicklerin"),
+        ("Sitz", "Österreich, gehört zur Immografik e.U."),
+        ("Apps", "Wortlupe, Zahlenlupe, Word Loupe, Walda, Gärtnermond"),
+        ("Plattformen", "iPhone, iPad und Android"),
+        ("Start", "Jänner 2027 bei Google Play und im App Store"),
+        ("Preise", "Alle Apps kostenlos nutzbar. Rätsel-Apps: einmaliger Kauf ohne Werbung. Walda: freiwilliges Abo Walda Plus."),
+        ("Grundsätze", "Kein Konto, Daten bleiben auf dem Gerät, kein Zeitdruck, große Schrift und starke Kontraste"),
+    ]
+    fakten_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in fakten)
+    apps_html = "".join(
+        f'<li class="app-karte"><img src="../{sym}" alt="" width="72" height="72"><div><h3>{n}</h3>'
+        f'<p>{t}</p><p class="leise">{info}</p><p><a href="{l if l.startswith("http") else "../" + l}"'
+        f'{" lang=\"en\" hreflang=\"en\"" if spr else ""}>{lt}</a></p></div></li>'
+        for n, sym, t, info, l, lt, spr in PRESSE_APPS)
+    lang_html = "".join(f"<p>{a}</p>" for a in PRESSE_LANG)
+    inhalt = kopf("Presse | Lupen-Apps: ruhige Apps in großer Schrift", besch, url, "../",
+                  DOMAIN + "/wordloupe/bilder/teilen.png", (seite_daten,), aktiv="Presse", de=True) + f"""
+<main id="inhalt"><div class="huelle presse">
+<section class="presse-kopf" aria-labelledby="titel">
+<p class="abzeichen">Für Presse, Blogs und Partner</p>
+<h1 id="titel">Presse</h1>
+<p class="einstieg">Alles über Lupen-Apps auf einen Blick: Fakten, fertige Texte, ein Foto der Entwicklerin und die Pressebereiche der einzelnen Apps. Sie dürfen alles frei für Berichte verwenden.</p>
+<p><a class="knopf" href="lupen-apps-presse.zip" download>{LADEN}Alles herunterladen (ZIP, {mb} MB)</a></p>
+</section>
+
+<section class="presse-block" aria-labelledby="fakten"><h2 id="fakten">Fakten</h2>
+<dl class="fakten">{fakten_html}</dl>
+</section>
+
+<section class="presse-block" aria-labelledby="texte"><h2 id="texte">Pressetexte zum Übernehmen</h2>
+<h3>Kurz (ein Absatz)</h3>
+<div class="textbox"><p>{PRESSE_KURZ}</p></div>
+<h3>Lang</h3>
+<div class="textbox">{lang_html}</div>
+</section>
+
+<section class="presse-block" aria-labelledby="apps-presse"><h2 id="apps-presse">Die Apps</h2>
+<p>Zu Walda, Gärtnermond und Word Loupe gibt es eigene Pressebereiche mit Bildern in Druckqualität. Bilder zu Wortlupe und Zahlenlupe schicken wir gerne auf Anfrage.</p>
+<ul class="app-karten">{apps_html}</ul>
+</section>
+
+<section class="presse-block entwicklerin" aria-labelledby="caroline">
+<figure><a href="../wordloupe/press/caroline-tomanik.jpg" download><img src="../wordloupe/press/preview/caroline-tomanik.webp" alt="Porträt von Caroline Tomanik, schwarz-weiß" width="480" height="480" loading="lazy"></a><figcaption class="leise">Foto zum Herunterladen anklicken</figcaption></figure>
+<div><h2 id="caroline">Die Entwicklerin</h2>
+<p>Caroline Tomanik ist unabhängige App-Entwicklerin aus Österreich. Unter dem Namen Lupen-Apps entwickelt sie ruhige, gut lesbare Apps, vor allem für Menschen ab 50, und für alle, die eine App wollen, die einfach gut zu lesen ist.</p>
+<p>Barrierefreiheit steht an erster Stelle: große Schrift, dunkle Ansicht, erhöhter Kontrast, weniger Bewegung und nie nur Farbe. Genauso wichtig ist der Datenschutz: kein Konto, und alles bleibt auf dem Gerät.</p>
+</div></section>
+
+<section class="presse-block" aria-labelledby="kontakt"><h2 id="kontakt">Kontakt</h2>
+<p>Caroline Tomanik<br><a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
+<p class="leise">Interviews, Testzugänge und weitere Bilder gerne auf Anfrage. English: <a href="../wordloupe/press/" lang="en" hreflang="en">press kit Word Loupe</a>.</p>
+</section>
+</div></main>
+""" + deutscher_fuss("../")
+    (WURZEL / "presse" / "index.html").write_text(inhalt, encoding="utf-8")
+
 # ---------------------------------------------------------------------------
 # Deutsche Startseite (lupenapps.com/) – Caroline 17.12.2026: alle Apps + kurz, was die Firma macht. Grün.
 # ---------------------------------------------------------------------------
@@ -382,6 +562,7 @@ def deutsche_startseite():
 <div class="held-bild"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
 <img src="bilder/handy/wortlupe-start.webp" alt="Wortlupe am Handy: Startseite mit Guten Morgen, Schwierigkeit wählen und dem Tagesrätsel Pferde" width="900" height="2116" fetchpriority="high"></div></div></div>
 </div></section>
+{kennzahlen_html()}
 
 <section class="apps-kopf" id="apps" aria-labelledby="titel-apps"><div class="huelle">
 <h2 id="titel-apps">Unsere Apps</h2>
@@ -394,6 +575,7 @@ def deutsche_startseite():
 <ul class="versprechen vier">{werte_html}</ul>
 </div></section>
 
+{stimmen_html()}
 <section class="abschnitt" id="ueber-uns" aria-labelledby="titel-ueber"><div class="huelle ueber">
 <figure><img src="wordloupe/press/preview/caroline-tomanik.webp" alt="Caroline Tomanik, Entwicklerin von Lupen-Apps" width="480" height="480" loading="lazy"></figure>
 <div>
@@ -411,25 +593,11 @@ def deutsche_startseite():
 
 <section class="schluss" id="presse" aria-labelledby="titel-presse"><div class="huelle">
 <h2 id="titel-presse">Für Presse und Blogs</h2>
-<p>Fakten, Texte, App-Symbole, Bilder und ein Foto der Entwicklerin, frei verwendbar für Berichte.</p>
-<div class="store-knoepfe"><a class="knopf" href="https://walda.lupenapps.com/presse/">Presse Walda {PFEIL}</a><a class="knopf knopf-android" href="gaertnermond/presse/">Presse Gärtnermond</a><a class="knopf knopf-android" href="wordloupe/press/" lang="en">Press kit Word Loupe (English)</a></div>
+<p>Fakten zum Studio, fertige Pressetexte, ein Foto der Entwicklerin und alle Apps auf einen Blick, frei verwendbar für Berichte.</p>
+<div class="store-knoepfe"><a class="knopf" href="presse/">Zum Pressebereich {PFEIL}</a><a class="knopf knopf-android" href="presse/lupen-apps-presse.zip" download>Alles als ZIP</a></div>
 </div></section>
 </main>
-<footer class="fuss"><div class="huelle">
-<p>Lupen-Apps · Caroline Tomanik, Entwicklerin aus Österreich.<br>Fragen? <a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
-<ul>
-<li><a href="wortlupe/">Wortlupe</a></li>
-<li><a href="zahlenlupe/">Zahlenlupe</a></li>
-<li><a href="https://walda.lupenapps.com/">Walda</a></li>
-<li><a href="gaertnermond/">Gärtnermond</a></li>
-<li><a href="impressum.html">Impressum</a></li>
-<li><a href="barrierefreiheit.html">Barrierefreiheit</a></li>
-<li><a href="en/index.html" lang="en" hreflang="en">English</a></li>
-</ul>
-</div></footer>
-<!--/email_off-->
-</body></html>
-"""
+""" + deutscher_fuss("")
     (WURZEL / "index.html").write_text(inhalt, encoding="utf-8")
 
 
@@ -437,4 +605,5 @@ if __name__ == "__main__":
     startseite()
     presse()
     deutsche_startseite()
-    print("fertig: en/index.html, wordloupe/press/index.html, index.html")
+    deutsche_presse()
+    print("fertig: en/index.html, wordloupe/press/index.html, index.html, presse/index.html")
