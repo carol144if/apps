@@ -313,3 +313,23 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
 .store-link svg,.store-hinweis svg{width:1.25rem;height:1.25rem;flex:none}
 .store-hinweis{display:flex;align-items:center;gap:.35rem;color:var(--leise);font-weight:600;font-size:1rem;margin:.25rem 0 0}
 .store-hinweis span{margin-left:.3rem}
+/* Kopfbereich mit drei Handys (Walda vorne, Wortlupe und Gärtnermond dahinter). Fächert sich beim Laden einmal sanft auf. */
+.held-trio{max-width:34rem;min-height:30rem}
+.held-trio .geraet{width:min(15.5rem,44vw)}
+.held-trio .geraet.mitte{z-index:3;transform:rotate(0deg)}
+.held-trio .geraet.links,.held-trio .geraet.rechts{position:absolute;z-index:2;top:50%;left:50%;width:min(13rem,36vw);filter:saturate(.92)}
+.held-trio .geraet.links{transform:translate(-112%,-46%) rotate(-9deg)}
+.held-trio .geraet.rechts{transform:translate(12%,-46%) rotate(9deg)}
+.held-trio .geraet.links .geraet-rand,.held-trio .geraet.rechts .geraet-rand{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 20px 40px rgba(10,20,40,.28)}
+@media (prefers-reduced-motion: no-preference){
+  .held-trio .geraet.links{animation:faecher-links .9s cubic-bezier(.2,.7,.2,1) both .15s}
+  .held-trio .geraet.rechts{animation:faecher-rechts .9s cubic-bezier(.2,.7,.2,1) both .15s}
+  .held-trio .geraet.mitte{animation:auftauchen .7s ease-out both}}
+@keyframes faecher-links{from{transform:translate(-50%,-48%) rotate(0deg);opacity:0}}
+@keyframes faecher-rechts{from{transform:translate(-50%,-48%) rotate(0deg);opacity:0}}
+@keyframes auftauchen{from{transform:translateY(1.2rem);opacity:0}}
+@media (prefers-contrast: more){.held-trio .geraet.links,.held-trio .geraet.rechts{filter:none}}
+/* Bedienvideo im Handy */
+.geraet-rand video{position:relative;display:block;width:100%;height:auto;border-radius:2.4rem;border:.3rem solid #0B0D10;background:#fff}
+.geraet-rand .standbild{display:none}
+@media (prefers-reduced-motion: reduce){.geraet-rand video{display:none}.geraet-rand .standbild{display:block}}

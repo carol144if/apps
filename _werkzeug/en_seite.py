@@ -199,6 +199,7 @@ APPS_DE = [
          sprache_en="In German"),
     dict(name="Word Loupe", farbe="blau", symbol="wordloupe/symbol.png", link="wordloupe/",
          bild=("bilder/wordloupe-hell.webp", 540, 1282, "Word Loupe on a phone: a word search in large letters, two words already found"),
+         clip=("bilder/handy/wordloupe-clip.mp4", 540, 1288, "bilder/handy/wordloupe-clip-start.webp"),
          de=("Wortsuche auf Englisch", "Die englische Schwester der Wortlupe, für alle, die Englisch rätseln möchten.",
              ["Widget am Startbildschirm", "Feiertags-Rätsel je Land", "iPhone, iPad und Android"]),
          en=("A calm daily word search in large print", "Tap the first and the last letter of a word, and it is found. No timer, no account.",
@@ -223,6 +224,13 @@ def app_reihen(de, hoch):
             pass
         if a.get("illustration"):
             bild = f'<img class="illustration" src="{hoch}{src}" alt="{alt}" width="{b}" height="{h}" loading="lazy">'
+        elif a.get("clip"):
+            # Kurzes echtes Bedienvideo (höchstens 5 s, spielt einmal, ohne Ton). Bei „Bewegung reduzieren“ nur das Standbild.
+            clip, vb, vh, poster = a["clip"]
+            bild = (f'<div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>'
+                    f'<video class="clip" src="{hoch}{clip}" poster="{hoch}{poster}" width="{vb}" height="{vh}" autoplay muted playsinline '
+                    f'preload="metadata" aria-label="{alt}"></video>'
+                    f'<img class="standbild" src="{hoch}{src}" alt="{alt}" width="{b}" height="{h}" loading="lazy"></div></div>')
         else:
             bild = (f'<div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>'
                     f'<img src="{hoch}{src}" alt="{alt}" width="{b}" height="{h}" loading="lazy"></div></div>')
@@ -652,8 +660,14 @@ def deutsche_startseite():
 <p class="einstieg">Wir machen Apps, die gut lesbar und einfach zu bedienen sind: tägliche Rätsel, einen freundlichen Begleiter für gute und schwere Tage und einen Gartenkalender. Gemacht für alle, besonders für Menschen, die große Schrift schätzen.</p>
 <div class="store-knoepfe"><a class="knopf" href="#apps">Unsere Apps {PFEIL}</a><a class="knopf knopf-android" href="#ueber-uns">Über uns</a></div>
 </div>
-<div class="held-bild"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
-<img src="bilder/handy/wortlupe-start.webp" alt="Wortlupe am Handy: Startseite mit Guten Morgen, Schwierigkeit wählen und dem Tagesrätsel Pferde" width="900" height="2116" fetchpriority="high"></div></div></div>
+<div class="held-bild held-trio">
+<div class="geraet links"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
+<img src="bilder/handy/wortlupe-start.webp" alt="Wortlupe am Handy: Tagesrätsel Pferde in großer Schrift" width="900" height="2116"></div></div>
+<div class="geraet rechts"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
+<img src="gaertnermond/bilder/handy/01_heute.webp" alt="Gärtnermond am Handy: heute ein Fruchttag, Wetter und Aufgaben im Garten" width="600" height="1414"></div></div>
+<div class="geraet mitte"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
+<img src="walda/bilder/walda-handy.webp" alt="Walda am Handy: Wie fühlst du dich gerade? Der Igel Walda und die Antwort Ganz gut" width="600" height="1366" fetchpriority="high"></div></div>
+</div>
 </div></section>
 {kennzahlen_html()}
 
