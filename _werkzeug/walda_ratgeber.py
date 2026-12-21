@@ -245,7 +245,7 @@ SEITEN = [
         "pfad": "vorlagen",
         "kurz": "Gratis-Vorlagen zum Ausdrucken",
         "titel": "Selbstfürsorge-Vorlagen gratis zum Ausdrucken | Walda",
-        "beschreibung": "Kostenlose Vorlagen zum Ausdrucken: Mutglas zum Ausmalen, 30 kleine Schritte für dich als Kalender, Winter-Checkliste und Handy-Hintergründe mit Walda.",
+        "beschreibung": "Kostenlose Vorlagen zum Ausdrucken: Stimmungskalender Jänner 2027, Jänner-Bingo, Wellness-Woche, Mutglas, 30 kleine Schritte, Winter-Checkliste und Handy-Hintergründe mit Walda.",
         "h1": "Gratis-Vorlagen zum Ausdrucken",
         "einstieg": "Hier findest du kostenlose Vorlagen mit Walda zum Ausdrucken und für dein Handy. Alle sind für den privaten Gebrauch frei, ohne Anmeldung und ohne E-Mail-Adresse.",
         "bild": None,
@@ -269,11 +269,22 @@ VORLAGEN = [
     ("walda-winter-checkliste.pdf", "winter-vorschau.webp", "Winter-Checkliste: gut durch dunkle Tage",
      "Kleine Dinge für kurze Tage, zum Aufhängen am Kühlschrank. A4, PDF.",
      "Vorschau der Winter-Checkliste mit Walda in Mütze"),
+    ("walda-stimmungskalender-jaenner-2027.pdf", "stimmung-jaenner-vorschau.webp", "Stimmungskalender Jänner 2027",
+     "Mein Jänner in Farben: Jeden Abend den Tag in der passenden Farbe ausmalen. A4, PDF.",
+     "Vorschau des Stimmungskalenders Jänner 2027 mit 31 Kreisen zum Ausmalen"),
+    ("walda-wellness-woche.pdf", "wellness-vorschau.webp", "Wellness-Woche zuhause",
+     "Sieben kleine Rituale von Montag bis Sonntag zum Abhaken. A4, PDF.",
+     "Vorschau der Wellness-Woche mit sieben Ritualen von Montag bis Sonntag"),
+    ("walda-jaenner-bingo.pdf", "bingo-vorschau.webp", "Jänner-Bingo der kleinen Dinge",
+     "Neun kleine Dinge zum Abstreichen, auch schön für die ganze Familie. A4, PDF.",
+     "Vorschau des Jänner-Bingos mit neun Feldern"),
 ]
 HINTERGRUENDE = [
     ("walda-hintergrund-pastell.png", "hintergrund-pastell-vorschau.webp", "Pastell", "Handy-Hintergrund Pastell: Walda auf zartem Grün mit dem Satz Pausen sind okay"),
     ("walda-hintergrund-winter.png", "hintergrund-winter-vorschau.webp", "Winter", "Handy-Hintergrund Winter: Walda mit Mütze auf dunklem Blau mit dem Satz Kleine Schritte zählen"),
     ("walda-hintergrund-fjord.png", "hintergrund-fjord-vorschau.webp", "Fjord", "Handy-Hintergrund Fjord: Walda auf Blaugrau mit dem Satz Du darfst langsam sein"),
+    ("walda-hintergrund-langsam.png", "hintergrund-langsam-vorschau.webp", "Langsam", "Handy-Hintergrund dunkelblau: Walda mit dem Satz Langsam ist auch ein Tempo"),
+    ("walda-hintergrund-eine-sache.png", "hintergrund-eine-sache-vorschau.webp", "Eine Sache", "Handy-Hintergrund hell: Walda mit Mütze und dem Satz Eine Sache reicht"),
 ]
 
 
