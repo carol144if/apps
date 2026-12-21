@@ -12,6 +12,7 @@ import pathlib
 
 WURZEL = pathlib.Path(__file__).resolve().parent.parent
 DOMAIN = "https://lupenapps.com"
+TEILEN_DE = DOMAIN + "/bilder/teilen-lupenapps.png"  # Vorschaubild beim Teilen (1200 × 630), aus _werkzeug/teilen-bild.html
 
 
 def json_ld(d):
@@ -101,6 +102,7 @@ def deutscher_fuss(hoch):
 <li><a href="{hoch}gaertnermond/">Gärtnermond</a></li>
 <li><a href="{hoch}presse/">Presse</a></li>
 <li><a href="{hoch}impressum.html">Impressum</a></li>
+<li><a href="{hoch}datenschutz.html">Datenschutz</a></li>
 <li><a href="{hoch}barrierefreiheit.html">Barrierefreiheit</a></li>
 <li><a href="{hoch}en/index.html" lang="en" hreflang="en">English</a></li>
 </ul>
@@ -108,6 +110,45 @@ def deutscher_fuss(hoch):
 <!--/email_off-->
 </body></html>
 """
+
+
+# ---------------------------------------------------------------------------
+# Store-Links je App auf der deutschen Startseite (Caroline 21.12.2026).
+# Am Store-Start: STORE_LIVE = True, fehlende Links eintragen, neu bauen (en_seite.py, dann bauen.py).
+# Walda ist schon jetzt vorbestellbar und zeigt deshalb immer die Knöpfe.
+# ---------------------------------------------------------------------------
+STORE_LIVE = False
+STORE = {
+    # name: (Google Play, App Store, schon vor dem Start verlinken?, Hinweis vor dem Start)
+    "Wortlupe": ("https://play.google.com/store/apps/details?id=at.wortlupe.app", "", False, "Ab 1. Jänner 2027"),
+    "Zahlenlupe": ("", "", False, "Ab 1. Jänner 2027"),
+    "Walda": ("https://play.google.com/store/apps/details?id=at.walda.app", "https://apps.apple.com/app/id6844600222", True,
+              "Ab 1. Jänner 2027"),
+    "Gärtnermond": ("", "https://apps.apple.com/app/id6842170813", False, "Ab Jänner 2027"),
+    "Word Loupe": ("https://play.google.com/store/apps/details?id=at.wordloupe.app", "https://apps.apple.com/app/id6841494961",
+                   False, "Ab 1. Jänner 2027"),
+}
+SVG_IOS = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
+           'stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/>'
+           '<path d="M10.5 18.5h3"/></svg>')
+SVG_PLAY = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" '
+            'aria-hidden="true" focusable="false"><path d="M5 3.5v17l14-8.5z"/></svg>')
+
+
+def store_zeile(name):
+    if name not in STORE:
+        return ""
+    play, appstore, vorab, hinweis = STORE[name]
+    if STORE_LIVE or vorab:
+        vor = not STORE_LIVE
+        teile = []
+        if appstore:
+            teile.append(f'<a class="store-link" href="{appstore}">{SVG_IOS}{"Fürs iPhone vorbestellen" if vor else "Im App Store laden"}</a>')
+        if play:
+            teile.append(f'<a class="store-link" href="{play}">{SVG_PLAY}{"Für Android vorbestellen" if vor else "Bei Google Play laden"}</a>')
+        if teile:
+            return '<p class="store-zeile">' + "".join(teile) + "</p>"
+    return f'<p class="store-hinweis">{SVG_IOS}{SVG_PLAY}<span>{hinweis} gratis bei Google Play und im App Store</span></p>'
 
 
 # Deutsche Apps, auf Englisch beschrieben. Sprache steht immer dabei.
@@ -191,6 +232,7 @@ def app_reihen(de, hoch):
 <p>{text}</p>
 <ul class="haekchen">{lis}</ul>
 <p><a class="knopf" href="{link}">{mehr} {PFEIL}</a></p>
+{store_zeile(a["name"]) if de else ""}
 </div>
 <div class="app-reihe-bild"><span class="kreis" aria-hidden="true"></span>{bild}</div>
 </div></section>""")
@@ -362,13 +404,16 @@ KENNZAHLEN = [
     ("3", "Plattformen: iPhone, iPad und Android"),
     ("1.1.2027", "Start bei Google Play und im App Store"),
 ]
+# Nach dem Start (STORE_LIVE) ersetzt diese Kachel die Datums-Kachel. Später gern gegen die echte Sterne-Bewertung tauschen.
+KENNZAHL_NACH_START = ("Gratis", "bei Google Play und im App Store")
 
 # Echte Stimmen aus den Stores oder von Testerinnen: (Zitat, Name/Herkunft, App). Leer = Abschnitt wird nicht gezeigt.
 STIMMEN = []
 
 
 def kennzahlen_html():
-    lis = "".join(f'<li><strong>{z}</strong><span>{t}</span></li>' for z, t in KENNZAHLEN)
+    zahlen = KENNZAHLEN[:-1] + [KENNZAHL_NACH_START] if STORE_LIVE else KENNZAHLEN
+    lis = "".join(f'<li><strong>{z}</strong><span>{t}</span></li>' for z, t in zahlen)
     return f"""<section class="kennzahlen" aria-label="Lupen-Apps in Zahlen"><div class="huelle">
 <ul>{lis}</ul>
 </div></section>"""
@@ -441,6 +486,52 @@ def presse_zip():
     return max(1, round(ziel.stat().st_size / 1_000_000))
 
 
+# ---------------------------------------------------------------------------
+# Datenschutz für die Webseite lupenapps.com (die Apps haben eigene Erklärungen).
+# ---------------------------------------------------------------------------
+APP_DATENSCHUTZ = [("Wortlupe", "wortlupe/datenschutz.html"), ("Zahlenlupe", "zahlenlupe/datenschutz.html"),
+                   ("Walda", "walda/datenschutz.html"), ("Gärtnermond", "gaertnermond/datenschutz.html"),
+                   ("Word Loupe", "wordloupe/privacy.html")]
+
+
+def deutscher_datenschutz():
+    url = DOMAIN + "/datenschutz"
+    besch = "Datenschutzerklärung der Webseite lupenapps.com: welche Daten beim Besuch verarbeitet werden und welche Rechte Sie haben."
+    links = "".join(f'<li><a href="{l}"{" lang=\"en\"" if n == "Word Loupe" else ""}>{n}</a></li>'
+                    for n, l in APP_DATENSCHUTZ if (WURZEL / l).exists())
+    inhalt = kopf("Datenschutz | Lupen-Apps", besch, url, "", TEILEN_DE, (), de=True) + f"""
+<main id="inhalt"><div class="huelle presse">
+<section class="presse-kopf" aria-labelledby="titel">
+<h1 id="titel">Datenschutz</h1>
+<p class="einstieg">Diese Erklärung gilt für die Webseite lupenapps.com. Für die Apps gibt es eigene Datenschutzerklärungen, die Links stehen unten.</p>
+</section>
+<section class="presse-block" aria-labelledby="d1"><h2 id="d1">1. Wer verantwortlich ist</h2>
+<p>Caroline Tomanik, Immografik e.U., Österreich. Die vollständige Anschrift steht im <a href="impressum.html">Impressum</a>. E-Mail: <a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
+</section>
+<section class="presse-block" aria-labelledby="d2"><h2 id="d2">2. Hosting</h2>
+<p>Die Webseite liegt bei Cloudflare Pages (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). Beim Aufruf verarbeitet Cloudflare technisch nötige Daten wie Ihre IP-Adresse, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert. Mehr in <a href="https://www.cloudflare.com/de-de/privacypolicy/">Cloudflares Datenschutzerklärung</a>.</p>
+</section>
+<section class="presse-block" aria-labelledby="d3"><h2 id="d3">3. Besucherstatistik</h2>
+<p>Wir nutzen Cloudflare Web Analytics, um zu sehen, wie viele Menschen welche Seiten aufrufen. Dafür lädt die Seite ein kleines Skript von Cloudflare. Es setzt keine Cookies, speichert nichts auf Ihrem Gerät und erstellt keine Profile. Ausgewertet werden nur zusammengefasste Angaben wie aufgerufene Seite, verweisende Seite, Browser, Gerätetyp, Land und Ladezeit (Art. 6 Abs. 1 lit. f DSGVO, unser Interesse: die Seite verbessern).</p>
+</section>
+<section class="presse-block" aria-labelledby="d4"><h2 id="d4">4. Keine Cookies, keine Werbung, keine fremden Schriften</h2>
+<p>Die Webseite setzt keine Cookies, zeigt keine Werbung und lädt Schriften von unserem eigenen Server. Es gibt kein Kontaktformular und kein Konto.</p>
+</section>
+<section class="presse-block" aria-labelledby="d5"><h2 id="d5">5. Wenn Sie uns schreiben</h2>
+<p>Schreiben Sie an hallo@lupenapps.com, verwenden wir Ihre Nachricht und Adresse nur, um zu antworten (Art. 6 Abs. 1 lit. b und f DSGVO), und löschen sie, wenn sie nicht mehr gebraucht wird.</p>
+</section>
+<section class="presse-block" aria-labelledby="d6"><h2 id="d6">6. Ihre Rechte</h2>
+<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Schreiben Sie dazu an hallo@lupenapps.com. Sie können sich auch bei der Österreichischen Datenschutzbehörde beschweren (<a href="https://www.dsb.gv.at/">dsb.gv.at</a>).</p>
+</section>
+<section class="presse-block" aria-labelledby="d7"><h2 id="d7">7. Datenschutz in den Apps</h2>
+<ul>{links}</ul>
+<p class="leise">Stand: 21. Dezember 2026</p>
+</section>
+</div></main>
+""" + deutscher_fuss("")
+    (WURZEL / "datenschutz.html").write_text(inhalt, encoding="utf-8")
+
+
 def deutsche_presse():
     (WURZEL / "presse").mkdir(exist_ok=True)
     mb = presse_zip()
@@ -470,7 +561,7 @@ def deutsche_presse():
         for n, sym, t, info, l, lt, spr in PRESSE_APPS)
     lang_html = "".join(f"<p>{a}</p>" for a in PRESSE_LANG)
     inhalt = kopf("Presse | Lupen-Apps: ruhige Apps in großer Schrift", besch, url, "../",
-                  DOMAIN + "/wordloupe/bilder/teilen.png", (seite_daten,), aktiv="Presse", de=True) + f"""
+                  TEILEN_DE, (seite_daten,), aktiv="Presse", de=True) + f"""
 <main id="inhalt"><div class="huelle presse">
 <section class="presse-kopf" aria-labelledby="titel">
 <p class="abzeichen">Für Presse, Blogs und Partner</p>
@@ -550,7 +641,7 @@ def deutsche_startseite():
         f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{p}</svg></span>'
         f'<h3>{h}</h3><p>{t}</p></li>' for p, h, t in werte)
     inhalt = kopf("Lupen-Apps: Apps in großer Schrift – Wortsuche, Sudoku & mehr", besch, url, "",
-                  DOMAIN + "/wordloupe/bilder/teilen.png", (website,), de=True) + f"""
+                  TEILEN_DE, (website,), de=True) + f"""
 <main id="inhalt">
 <section class="held"><div class="huelle held-raster">
 <div class="held-text">
@@ -587,7 +678,7 @@ def deutsche_startseite():
 </div></section>
 
 <section class="abschnitt zart" aria-labelledby="titel-buch"><div class="huelle zwei-karten">
-<div class="karte-einfach"><h2 id="titel-buch">Aus dem Rätselbuch?</h2><p>Schön, dass Sie da sind. In der App Wortlupe wartet jeden Tag ein neues Rätsel in derselben großen Schrift. Ab 1. Jänner 2027 finden Sie sie bei Google Play und im App Store, suchen Sie einfach nach „Wortlupe“.</p></div>
+<div class="karte-einfach"><h2 id="titel-buch">Aus dem Rätselbuch?</h2><p>Schön, dass Sie da sind. In der App Wortlupe wartet jeden Tag ein neues Rätsel in derselben großen Schrift. {"Sie finden sie" if STORE_LIVE else "Ab 1. Jänner 2027 finden Sie sie"} bei Google Play und im App Store, suchen Sie einfach nach „Wortlupe“.</p></div>
 <div class="karte-einfach"><h2>Fragen oder Ideen?</h2><p>Schreiben Sie an <a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a>. Wir antworten meist innerhalb weniger Tage.</p></div>
 </div></section>
 
@@ -606,4 +697,5 @@ if __name__ == "__main__":
     presse()
     deutsche_startseite()
     deutsche_presse()
+    deutscher_datenschutz()
     print("fertig: en/index.html, wordloupe/press/index.html, index.html, presse/index.html")
