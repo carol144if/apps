@@ -42,10 +42,49 @@ STORE_KNOEPFE = (
 # Reihenfolge = Reihenfolge der Links auf der Startseite und unter jeder Seite.
 SEITEN = [
     {
+        "pfad": "kostenlose-selbsthilfe",
+        "erschienen": "2026-12-22",
+        "hilfe_zuerst": True,  # Hilfe-Nummern stehen vor den Store-Knöpfen
+        "kurz": "Kostenlose Selbsthilfe: Übungen, Vorlagen, Hilfe",
+        "titel": "Kostenlose Selbsthilfe: Apps, Übungen, Hilfe | Walda",
+        "beschreibung": "Kostenlose Selbsthilfe für die Psyche: 5 einfache Übungen, Vorlagen zum Ausdrucken, Selbsthilfe-Apps, Gruppen und Hilfe-Nummern für AT, DE und CH.",
+        "h1": "Kostenlose Selbsthilfe: Was du heute für dich tun kannst",
+        "einstieg": "Gute Selbsthilfe muss nichts kosten. Kleine Übungen für den Alltag, Vorlagen zum Ausdrucken, Selbsthilfe-Apps, Gruppen und Telefonnummern: Hier findest du, was es gratis gibt, und woran du merkst, dass du dir Unterstützung holen solltest.",
+        "bild": ("app-heute.webp", "Walda am Handy: Startseite mit Guten Morgen, Walda auf einer Wiese und drei kleinen Zielen für heute", "gruen"),
+        "abschnitte": [
+            ("Wenn es dir gerade sehr schlecht geht",
+             ["Dann musst du nicht erst weiterlesen. Hier hört dir sofort jemand zu, kostenlos und rund um die Uhr:",
+              '<ul><li><strong>Österreich:</strong> Telefonseelsorge, <a href="tel:142">142</a></li><li><strong>Deutschland:</strong> Telefonseelsorge, <a href="tel:08001110111">0800 111 0 111</a></li><li><strong>Schweiz:</strong> Die Dargebotene Hand, <a href="tel:143">143</a></li></ul>',
+              "Bei akuter Gefahr ruf bitte den Notruf 112."]),
+            ("5 Selbsthilfe-Übungen, die nichts kosten",
+             ['<ol><li><strong>Ruhig atmen.</strong> 4 Sekunden ein, 6 Sekunden aus, ein paar Minuten lang. So geht die <a href="../atemuebung/">Atemübung Schritt für Schritt</a>.</li><li><strong>Stimmung aufschreiben.</strong> Ein Wort oder eine Farbe am Tag genügt. Nach ein paar Wochen siehst du, was dir guttut. Mehr dazu beim <a href="../stimmungstagebuch/">Stimmungstagebuch</a>.</li><li><strong>Einen kleinen Schritt machen.</strong> Ein Glas Wasser, fünf Minuten raus, jemandem schreiben. Hier sind <a href="../selbstfuersorge-ideen/">30 kleine Ideen</a>.</li><li><strong>Etwas Schönes festhalten.</strong> Ein Satz am Abend reicht für ein <a href="../dankbarkeitstagebuch/">Dankbarkeitstagebuch</a>.</li><li><strong>Mut sammeln.</strong> Für jeden mutigen Moment kommt eine Murmel ins <a href="../mutglas/">Mutglas</a>.</li></ol>',
+              "Such dir eine Sache aus. Du musst nicht alles machen, und Pausen sind erlaubt."]),
+            ("Selbsthilfe-Vorlagen gratis zum Ausdrucken",
+             ['Lieber auf Papier? Stimmungskalender, Mutglas zum Ausmalen und 30 kleine Schritte gibt es als <a href="../vorlagen/">kostenlose Vorlagen</a>, ohne Anmeldung und ohne E-Mail-Adresse.']),
+            ("Kostenlose Selbsthilfe-Apps: Was ist wirklich gratis?",
+             ["Viele Apps lassen sich gratis laden, kosten aber bald etwas. Schau vorher auf diese Punkte:",
+              "<ul><li>Bleibt das Wichtigste gratis, auch nach der Probezeit?</li><li>Brauchst du ein Konto?</li><li>Bleiben deine Einträge auf deinem Handy?</li><li>Gibt es Werbung?</li><li>Sagt die App klar, dass sie keine Therapie ersetzt?</li></ul>",
+              'Ausführlich steht das in der <a href="../gute-selbstfuersorge-app/">Checkliste für gute Selbstfürsorge-Apps</a>.',
+              "<strong>Und Walda?</strong> Stimmungstagebuch, kleine Ziele, Abendfrage, Mutglas und erste Ruheübungen bleiben gratis, ohne Konto und ohne Werbung. Deine Einträge bleiben auf deinem Handy. Zusätzliche Inhalte gibt es im freiwilligen Abo Walda Plus."]),
+            ("Selbsthilfegruppen in deiner Nähe",
+             ["In einer Selbsthilfegruppe triffst du Menschen, die Ähnliches erleben. Hier kannst du suchen:",
+              '<ul><li><strong>Österreich:</strong> <a href="https://oekuss.at/verzeichnisse">Verzeichnisse bei ÖKUSS</a></li><li><strong>Deutschland:</strong> <a href="https://www.nakos.de/adressen/">Adressen bei NAKOS</a></li><li><strong>Schweiz:</strong> <a href="https://www.selbsthilfeschweiz.ch/shch/de.html">Selbsthilfe Schweiz</a></li></ul>']),
+            ("Wann Selbsthilfe nicht reicht",
+             ["Wenn es dir über zwei Wochen oder länger schlecht geht, du dich kaum noch freuen kannst oder der Alltag schwer zu schaffen ist, sprich mit deiner Hausärztin oder deinem Hausarzt. Hilfe zu holen ist kein Scheitern.",
+              "Walda und die Übungen auf dieser Seite sind für dein Wohlbefinden im Alltag gedacht. Walda ist kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe."]),
+        ],
+        "fragen": [
+            ("Welche Selbsthilfe-App ist kostenlos?", "Es gibt mehrere. Walda ist zum Beispiel kostenlos nutzbar, ohne Konto und ohne Werbung: mit Stimmungstagebuch, kleinen Zielen, Abendfrage und ersten Ruheübungen. Ab 1. Januar 2027 für Android und iPhone. Walda Plus mit zusätzlichen Inhalten ist freiwillig."),
+            ("Was kann ich selbst für meine Psyche tun?", "Fang klein an: ruhig atmen, kurz rausgehen, mit jemandem reden, die Stimmung aufschreiben und abends etwas Schönes festhalten. Eine Sache am Tag genügt."),
+            ("Ersetzt Selbsthilfe eine Therapie?", "Nein. Selbsthilfe kann dich im Alltag begleiten. Wenn es dir länger schlecht geht, sprich mit deiner Hausärztin oder deinem Hausarzt."),
+            ("Wo bekomme ich sofort kostenlos Hilfe?", "In Österreich bei der Telefonseelsorge unter 142, in Deutschland bei der Telefonseelsorge unter 0800 111 0 111 und in der Schweiz bei der Dargebotenen Hand unter 143, rund um die Uhr."),
+        ],
+    },
+    {
         "pfad": "stimmungstagebuch",
         "kurz": "Stimmungstagebuch ohne Druck",
-        "titel": "Stimmungstagebuch-App ohne Druck | Walda",
-        "beschreibung": "Ein Stimmungstagebuch für dein Wohlbefinden, das mit einem Tipp erledigt ist: Walda zeigt dir in Farben, was dir guttut. Ohne Konto, ohne Werbung, ohne Serien, die abreißen.",
+        "titel": "Stimmungstagebuch-App: kostenlos und ohne Druck | Walda",
+        "beschreibung": "Kostenloses Stimmungstagebuch, mit einem Tipp erledigt: Walda zeigt dir in Farben, was dir guttut. Ohne Konto, ohne Werbung, ohne Druck.",
         "h1": "Ein Stimmungstagebuch, das keinen Druck macht",
         "einstieg": "Ein Stimmungstagebuch hilft dir zu sehen, wie es dir über Wochen geht und was dir guttut. Bei Walda dauert ein Eintrag ein paar Sekunden: ein Tipp auf die Stimmung, auf Wunsch ein, zwei Dinge, die dazu beigetragen haben. Fertig.",
         "bild": ("app-stimmung.webp", "Walda am Handy: Stimmung eintragen mit einem Regler von sehr schwer bis richtig gut, darunter Schlaf, Draußen, Freunde", "gruen"),
@@ -71,7 +110,7 @@ SEITEN = [
     {
         "pfad": "mutglas",
         "kurz": "Was ist ein Mutglas?",
-        "titel": "Mutglas: mutige Momente sammeln | Walda",
+        "titel": "Mutglas: Anleitung, Ideen und Vorlage gratis | Walda",
         "beschreibung": "Ein Mutglas ist ein Glas, in das du für jeden mutigen Moment eine Murmel legst. So funktioniert es, mit Ideen für mutige Momente und einer Vorlage zum Ausdrucken.",
         "h1": "Was ist ein Mutglas?",
         "einstieg": "Ein Mutglas ist ein Glas, in das du für jeden mutigen Moment eine Murmel, einen Zettel oder einen Knopf legst. Mit der Zeit füllt es sich, und du siehst, wie oft du schon mutig warst, auch an Tagen, die sich nicht so angefühlt haben.",
@@ -95,7 +134,7 @@ SEITEN = [
     {
         "pfad": "atemuebung",
         "kurz": "Atemübung für zwischendurch",
-        "titel": "Atemübung für zwischendurch: ruhig atmen in 3 Minuten | Walda",
+        "titel": "Atemübung zur Beruhigung: 3 Minuten, einfach | Walda",
         "beschreibung": "Eine einfache Atemübung zum Mitmachen: 4 Sekunden ein, 6 Sekunden aus, 3 Minuten lang. Dazu Atmen 4-7-8 und eine Übung zum Einschlafen. Kostenlos in der App Walda.",
         "h1": "Atemübung für zwischendurch: ruhig atmen in 3 Minuten",
         "einstieg": "Eine einfache Atemübung, die du gleich hier machen kannst: 4 Sekunden durch die Nase einatmen, 6 Sekunden langsam ausatmen. Wiederhol das etwa 18 Mal, das sind ungefähr 3 Minuten. Das längere Ausatmen ist dabei das Wichtigste.",
@@ -121,8 +160,8 @@ SEITEN = [
     {
         "pfad": "selbstfuersorge-app",
         "kurz": "Selbstfürsorge-App ohne Werbung",
-        "titel": "Selbstfürsorge-App für deine mentale Gesundheit, ohne Werbung | Walda",
-        "beschreibung": "Walda ist eine Selbstfürsorge-App auf Deutsch aus Österreich, für dein Wohlbefinden und deine mentale Gesundheit: kleine Ziele, Stimmungstagebuch, Atemübungen. Ohne Werbung, ohne Konto, ohne Druck.",
+        "titel": "Selbstfürsorge-App: kostenlos, ohne Werbung | Walda",
+        "beschreibung": "Selbstfürsorge-App auf Deutsch für deine mentale Gesundheit: Stimmungstagebuch, kleine Ziele, Atemübungen. Kostenlos, ohne Werbung, ohne Konto.",
         "h1": "Selbstfürsorge-App für deine mentale Gesundheit",
         "einstieg": "Walda ist eine Selbstfürsorge-App auf Deutsch, entwickelt in Österreich. Sie hilft dir, dir jeden Tag etwas Gutes zu tun, für dein Wohlbefinden und deine mentale Gesundheit: mit kleinen Zielen, einem Stimmungstagebuch und ruhigen Übungen. Walda ist kostenlos, zeigt keine Werbung und braucht kein Konto.",
         "bild": ("app-heute.webp", "Walda am Handy: Startseite mit Guten Morgen, Walda auf einer Wiese und drei kleinen Zielen für heute", "pfirsich"),
@@ -222,7 +261,7 @@ SEITEN = [
     {
         "pfad": "gute-selbstfuersorge-app",
         "kurz": "Woran du eine gute Selbstfürsorge-App erkennst",
-        "titel": "Selbstfürsorge-App finden: 7 Dinge, auf die du achten solltest | Walda",
+        "titel": "Gute Selbstfürsorge-App finden: 7 Punkte | Walda",
         "beschreibung": "Abo-Zwang, Konto, Datenschutz, Druck durch Serien: Woran du eine gute App für Selbstfürsorge und Stimmungstagebuch erkennst, mit einer Checkliste.",
         "h1": "Woran du eine gute Selbstfürsorge-App erkennst",
         "einstieg": "Es gibt viele Apps für Selbstfürsorge, Stimmungstagebuch und mentale Gesundheit. Sie unterscheiden sich stark: beim Preis, beim Datenschutz und darin, wie viel Druck sie machen. Diese sieben Punkte helfen dir bei der Wahl.",
@@ -245,7 +284,7 @@ SEITEN = [
         "pfad": "vorlagen",
         "kurz": "Gratis-Vorlagen zum Ausdrucken",
         "titel": "Selbstfürsorge-Vorlagen gratis zum Ausdrucken | Walda",
-        "beschreibung": "Kostenlose Vorlagen zum Ausdrucken: Stimmungskalender Jänner 2027, Jänner-Bingo, Wellness-Woche, Mutglas, 30 kleine Schritte, Winter-Checkliste und Handy-Hintergründe mit Walda.",
+        "beschreibung": "Kostenlose Vorlagen zum Ausdrucken: Stimmungskalender Jänner 2027, Wellness-Woche, Mutglas, 30 kleine Schritte, Winter-Checkliste und mehr.",
         "h1": "Gratis-Vorlagen zum Ausdrucken",
         "einstieg": "Hier findest du kostenlose Vorlagen mit Walda zum Ausdrucken und für dein Handy. Alle sind für den privaten Gebrauch frei, ohne Anmeldung und ohne E-Mail-Adresse.",
         "bild": None,
@@ -327,7 +366,7 @@ def kopf(s):
 {ld_txt}<link rel="icon" href="../bilder/symbol-192.png?v=2" type="image/png">
 <link rel="apple-touch-icon" href="../bilder/apple-touch-icon.png?v=2">
 <link rel="preload" href="../schrift/nunito-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../walda.css?v=10">
+<link rel="stylesheet" href="../walda.css?v=11">
 </head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -365,6 +404,10 @@ def absatz(t):
     return t if t.startswith(("<ul", "<ol")) else f"<p>{t}</p>"
 
 
+def abschnitt_html(ueber, absaetze):
+    return f'<h2>{e(ueber)}</h2>\n' + "\n".join(absatz(a) for a in absaetze) + "\n"
+
+
 def vorlagen_html():
     karten = "".join(
         f'<li><a href="{datei}?v=2" download><img src="{bild}?v=2" alt="{e(alt)}" width="420" height="594" loading="lazy">'
@@ -386,14 +429,17 @@ def seite(s):
     teile.append(f'<p class="leise autorin">Von <a href="../presse/">Caroline Tomanik</a>, Entwicklerin aus Österreich · '
                  f'Stand: <time datetime="{STAND.isoformat()}">{MONATE[STAND.month - 1]} {STAND.year}</time></p>\n')
     teile.append(f'<p class="einstieg">{e(s["einstieg"])}</p>\n')
+    abschnitte = s["abschnitte"]
+    if s.get("hilfe_zuerst"):
+        teile.append(abschnitt_html(*abschnitte[0]))
+        abschnitte = abschnitte[1:]
     teile.append(f'<div class="vorbestellen-kurz"><p><strong>Jetzt vorbestellen.</strong> Walda kommt am 1. Januar 2027, kostenlos und ohne Werbung.</p>{STORE_KNOEPFE}</div>\n')
     if s.get("bild"):
         datei, alt, farbe = s["bild"]
         teile.append(f'<div class="buehne {farbe} ratgeber-bild"><img src="../bilder/{datei}" alt="{e(alt)}" width="480" height="860" loading="eager"></div>\n')
     if s.get("vorlagen"):
         teile.append(vorlagen_html())
-    for ueber, absaetze in s["abschnitte"]:
-        teile.append(f'<h2>{e(ueber)}</h2>\n' + "\n".join(absatz(a) for a in absaetze) + "\n")
+    teile += [abschnitt_html(ueber, absaetze) for ueber, absaetze in abschnitte]
     teile.append('<h2>Häufige Fragen</h2>\n<div class="fragen">\n')
     for f, a in s["fragen"]:
         teile.append(f'<details><summary>{e(f)}</summary><p>{e(a)}</p></details>\n')
