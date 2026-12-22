@@ -359,13 +359,15 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
   .app-reihe .geraet{width:min(13.5rem,58vw)}
   .apps-kopf{padding:3rem 0 .5rem}
 }
-/* Zahlen-Leiste am Handy: Zahl links, Text rechts, eine Spalte */
+/* Zahlen-Leiste: am Computer Zahl + Text, am Handy kurze Kärtchen mit Häkchen (Caroline 22.12.2026) */
+.kennzahlen .kurz{display:none}
 @media (max-width:37.5rem){
-  .kennzahlen{padding:1.25rem 0}
-  .kennzahlen ul{grid-template-columns:1fr;gap:.9rem}
-  .kennzahlen li{display:grid;grid-template-columns:7.25rem 1fr;align-items:start;gap:.75rem}
-  .kennzahlen strong{font-size:1.45rem;line-height:1.15}
-  .kennzahlen span{margin-top:0;font-size:1rem}
+  .kennzahlen{padding:1.1rem 0}
+  .kennzahlen ul{display:flex;flex-wrap:wrap;gap:.55rem}
+  .kennzahlen li{display:flex;align-items:center;gap:.4rem;background:var(--grund,#fff);border:1px solid var(--linie);border-radius:999px;padding:.45rem .95rem}
+  .kennzahlen li::before{content:"✓";content:"✓"/"";color:var(--akzent);font-weight:700}
+  .kennzahlen strong,.kennzahlen span{display:none}
+  .kennzahlen .kurz{display:inline;font-size:1.05rem;font-weight:700;color:var(--akzent)}
 }
 /* Kopfleiste am Handy: Menü in einer Zeile, nicht umbrechen lassen solange es passt */
 @media (max-width:30rem){
