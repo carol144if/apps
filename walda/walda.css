@@ -206,3 +206,33 @@ a:hover{text-decoration-thickness:3px}
 [data-geraet="ios"] .knopf-ios,[data-geraet="android"] .knopf-android{order:-1}
 [data-geraet="ios"] .knopf-android,[data-geraet="android"] .knopf-ios{background:transparent;color:var(--akzent);box-shadow:inset 0 0 0 2px var(--akzent)}
 .abzeichen.gratis{background:var(--pfirsich-zart);border-color:var(--pfirsich)}
+
+/* Stimmungs-Check (wie-gehts/): Auswahl als flache Pillen, Schritte erscheinen per :has, ohne JavaScript. */
+.check{border:2px solid var(--lila);border-radius:32px;padding:1.8rem 1.6rem;margin:2rem 0;background:var(--lila-zart)}
+.check h2{margin-top:0}
+.check fieldset{border:0;padding:0;margin:0 0 1.6rem}
+.check legend{font:700 1.25rem/1.35 "Nunito",sans-serif;margin-bottom:.7rem;padding:0;display:flex;gap:.6rem;align-items:baseline}
+.check .nr{display:inline-grid;place-items:center;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--akzent);color:#fff;font-size:1rem}
+.check .wahl{display:flex;flex-wrap:wrap;gap:.6rem}
+.check input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.check label{min-height:48px;display:inline-flex;align-items:center;padding:.5rem 1.2rem;border:2px solid var(--akzent);border-radius:999px;background:#fff;color:var(--akzent);font-weight:500;cursor:pointer}
+.check input:checked+label{background:var(--akzent);color:#fff}
+.check input:focus-visible+label{outline:3px solid var(--fokus);outline-offset:3px}
+.check-ergebnis{background:#fff;border-radius:24px;padding:1.4rem 1.5rem;margin-top:.4rem}
+.check-ergebnis h3{font-size:1.4rem;margin:0 0 .6rem}
+.check-ergebnis ol{margin:0 0 .8rem;padding-left:1.4rem}
+.check-ergebnis li{padding:.35rem 0}
+.check-ergebnis .offen{color:var(--leise)}
+.check-ergebnis .schritt{display:none;font-weight:500}
+.knopf-zart{min-height:48px;padding:.5rem 1.2rem;border:2px solid var(--akzent);border-radius:999px;background:transparent;color:var(--akzent);font:500 1rem "DM Sans",sans-serif;cursor:pointer}
+.knopf-zart:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+.hilfe-ratgeber{margin:2rem 0}
+.hilfe-ratgeber h2{font-size:1.6rem;margin-top:0}
+/* check-regeln: von walda_ratgeber.py erzeugt */
+.check:has(#energie-wenig:checked) [data-fuer="energie-wenig"],.check:has(#energie-mittel:checked) [data-fuer="energie-mittel"],.check:has(#energie-viel:checked) [data-fuer="energie-viel"]{display:block}
+.check:has(#energie-wenig:checked) li:nth-child(1) .offen,.check:has(#energie-mittel:checked) li:nth-child(1) .offen,.check:has(#energie-viel:checked) li:nth-child(1) .offen{display:none}
+.check:has(#kopf-voll:checked) [data-fuer="kopf-voll"],.check:has(#kopf-ruhig:checked) [data-fuer="kopf-ruhig"],.check:has(#kopf-schwer:checked) [data-fuer="kopf-schwer"]{display:block}
+.check:has(#kopf-voll:checked) li:nth-child(2) .offen,.check:has(#kopf-ruhig:checked) li:nth-child(2) .offen,.check:has(#kopf-schwer:checked) li:nth-child(2) .offen{display:none}
+.check:has(#brauche-ruhe:checked) [data-fuer="brauche-ruhe"],.check:has(#brauche-kontakt:checked) [data-fuer="brauche-kontakt"],.check:has(#brauche-bewegung:checked) [data-fuer="brauche-bewegung"]{display:block}
+.check:has(#brauche-ruhe:checked) li:nth-child(3) .offen,.check:has(#brauche-kontakt:checked) li:nth-child(3) .offen,.check:has(#brauche-bewegung:checked) li:nth-child(3) .offen{display:none}
+/* check-regeln ende */
