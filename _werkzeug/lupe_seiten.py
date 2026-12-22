@@ -212,7 +212,7 @@ def seite(ordner, a):
 <section class="faq" id="fragen" aria-labelledby="fragen-titel">
  <h2 id="fragen-titel">Häufige Fragen</h2>
  {fragen}
- <p class="mehr"><a href="{app}hilfe.html">Hilfe und alle Fragen</a><a href="mailto:hallo@lupenapps.com?subject={a['name']}">E-Mail an uns</a><a href="{tiefe}{andere}/">Auch von uns: {andere_name}</a></p>
+ <p class="mehr"><a href="{app}hilfe.html">Hilfe und alle Fragen</a><!--email_off--><a href="mailto:hallo@lupenapps.com?subject={a['name']}">E-Mail an uns</a><!--/email_off--><a href="{tiefe}{andere}/">Auch von uns: {andere_name}</a></p>
 </section>
 </div>
 

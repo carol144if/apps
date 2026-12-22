@@ -579,7 +579,7 @@ def presse():
 </section>
 
 <h2>Kontakt</h2>
-<p>Caroline Tomanik<br><a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
+<p>Caroline Tomanik<br><!--email_off--><a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a><!--/email_off--></p>
 </main>
 </div>
 {fuss()}"""
