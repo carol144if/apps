@@ -165,3 +165,4 @@ header.top nav a.immer:last-child{border:2px solid var(--text);border-radius:40p
  .monat .typ{font-size:13.5px;letter-spacing:-.01em}
  .monat .mond{width:13px;height:13px;top:6px;right:4px;border-width:1.5px}
 }
+@media (max-width:480px){.punkte{grid-template-columns:1fr;gap:14px;padding:24px 0}}

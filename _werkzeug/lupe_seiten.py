@@ -172,7 +172,7 @@ def seite(ordner, a):
 {ld}
 <link rel="icon" href="{tiefe}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{tiefe}favicon.png">
-<link rel="stylesheet" href="{tiefe}lupe-seite.css?v=3">
+<link rel="stylesheet" href="{tiefe}lupe-seite.css?v=4">
 </head>
 <body class="{a['thema']}">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -212,7 +212,7 @@ def seite(ordner, a):
 <section class="faq" id="fragen" aria-labelledby="fragen-titel">
  <h2 id="fragen-titel">Häufige Fragen</h2>
  {fragen}
- <p class="mehr"><a href="{app}hilfe.html">Hilfe und alle Fragen</a><!--email_off--><a href="mailto:support@lupenapps.com?subject={a['name']}">E-Mail an uns</a><!--/email_off--><a href="{tiefe}{andere}/">Auch von uns: {andere_name}</a></p>
+ <p class="mehr"><a href="{app}hilfe.html">Hilfe und alle Fragen</a><!--email_off--><a href="mailto:hallo@lupenapps.com?subject={a['name']}">E-Mail an uns</a><!--/email_off--><a href="{tiefe}{andere}/">Auch von uns: {andere_name}</a></p>
 </section>
 </div>
 

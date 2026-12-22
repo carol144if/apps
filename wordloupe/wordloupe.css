@@ -280,7 +280,7 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
   .app-reihe.gespiegelt .geraet{animation-name:reinDrehenGespiegelt}
   .app-reihe-bild .kreis{animation:kreisWachsen linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
   .app-reihe-text{animation:reinSchieben linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
-  .held-bild .geraet{animation:heldDrehen linear both;animation-timeline:scroll(root);animation-range:0 60vh}
+  .held-bild:not(.held-trio) .geraet{animation:heldDrehen linear both;animation-timeline:scroll(root);animation-range:0 60vh}
   .versprechen li{animation:reinSchieben linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
 }}
 @keyframes reinDrehen{from{opacity:0;transform:translateY(6rem) rotateY(-40deg) rotateX(12deg) rotateZ(8deg) scale(.9)}
@@ -333,3 +333,53 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
 .geraet-rand video{position:relative;display:block;width:100%;height:auto;border-radius:2.4rem;border:.3rem solid #0B0D10;background:#fff}
 .geraet-rand .standbild{display:none}
 @media (prefers-reduced-motion: reduce){.geraet-rand video{display:none}.geraet-rand .standbild{display:block}}
+
+/* Handy-Ansicht (Caroline 22.12.2026): weniger Weißraum, nichts abgeschnitten, auch mit vergrößerter Schrift */
+.app-karte > div{min-width:0}
+.app-karte p,.app-karte h3{hyphens:auto;-webkit-hyphens:auto}
+.store-hinweis{display:block}
+.store-hinweis svg{display:inline-block;vertical-align:-.2em;margin-right:.15rem}
+.store-hinweis span{margin-left:.25rem}
+@media (max-width:55.99rem){
+  .held{padding:1.5rem 0 1rem}
+  .held-raster{gap:1rem}
+  .held-trio{min-height:0;padding:1.5rem 0 2.5rem;max-width:24rem}
+  .held-trio::before{width:72%}
+  .held-trio .geraet.mitte{width:min(12.5rem,48vw)}
+  .held-trio .geraet.links,.held-trio .geraet.rechts{width:min(10.5rem,40vw)}
+  .held-trio .geraet.links{transform:translate(-104%,-46%) rotate(-8deg)}
+  .held-trio .geraet.rechts{transform:translate(4%,-46%) rotate(8deg)}
+  .held-trio .geraet-rand{padding:.4rem;border-radius:2.1rem}
+  .held-trio .geraet-rand::before{border-radius:1.9rem}
+  .held-trio .geraet-rand img{border-radius:1.6rem;border-width:.2rem}
+  .held-trio .insel{top:.95rem;height:1rem}
+  .app-reihe{padding:3rem 0}
+  .app-reihe-raster{gap:1.5rem}
+  .app-reihe-bild{min-height:0}
+  .app-reihe .geraet{width:min(13.5rem,58vw)}
+  .apps-kopf{padding:3rem 0 .5rem}
+}
+/* Zahlen-Leiste: am Computer Zahl + Text, am Handy kurze Kärtchen mit Häkchen (Caroline 22.12.2026) */
+.kennzahlen .kurz{display:none}
+@media (max-width:37.5rem){
+  .kennzahlen{padding:1.1rem 0}
+  .kennzahlen ul{display:flex;flex-wrap:wrap;gap:.55rem}
+  .kennzahlen li{display:flex;align-items:center;gap:.4rem;background:var(--grund,#fff);border:1px solid var(--linie);border-radius:999px;padding:.45rem .95rem}
+  .kennzahlen li::before{content:"✓";content:"✓"/"";color:var(--akzent);font-weight:700}
+  .kennzahlen strong,.kennzahlen span{display:none}
+  .kennzahlen .kurz{display:inline;font-size:1.05rem;font-weight:700;color:var(--akzent)}
+}
+/* Kopfleiste am Handy: Menü in einer Zeile, nicht umbrechen lassen solange es passt */
+@media (max-width:30rem){
+  .kopf .huelle{min-height:0;padding-top:.4rem;padding-bottom:.2rem}
+  .kopf ul{gap:0 .9rem}
+  .kopf nav a{font-size:1rem}
+  .marke{font-size:1.15rem}
+  .marke img{width:36px;height:36px}
+}
+@media (max-width:30rem){
+  .app-karte{grid-template-columns:1fr;gap:.75rem;padding:1.25rem}
+  .app-karte img{width:56px;height:56px}
+  .textbox{padding:1rem 1.1rem}
+  .presse-kopf{padding-top:1.75rem}
+}
