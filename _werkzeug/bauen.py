@@ -13,7 +13,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 DOMAIN = "https://lupenapps.com"
 MAIL = "hallo@lupenapps.com"
-SUPPORT = "support@lupenapps.com"
+SUPPORT = "hallo@lupenapps.com"
 TELEFON = "+43 681 81816131"
 TELEFON_LINK = "+4368181816131"
 ALT_MAIL = "michcar.tom@gmail.com"
@@ -888,7 +888,7 @@ def datenschutz_techniklupe():
 <p>Die {n} zeigt keine Werbung, verwendet keine Werbe-ID und zählt nicht mit, wie Sie die App benutzen.</p>
 
 <h2>6. Wenn Sie uns schreiben</h2>
-<p>Schreiben Sie uns eine E-Mail, verwenden wir Ihre Adresse und Ihre Nachricht nur, um Ihnen zu antworten (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen die E-Mail, wenn die Sache erledigt ist, spätestens nach 2 Jahren.</p>
+<p>Schreiben Sie uns eine E-Mail, verwenden wir Ihre Adresse und Ihre Nachricht nur, um Ihnen zu antworten und unsere Apps zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen die E-Mail, wenn die Sache erledigt ist, spätestens nach 2 Jahren.</p>
 
 {WEBSEITE_DE.format(nr=7)}
 

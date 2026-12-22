@@ -335,7 +335,7 @@ def seite():
 </main>
 
 <footer class="fuss"><div class="huelle">
-<p>Word Loupe is an app by <a href="../en/index.html">Loupe Apps</a>, made in Austria.<br>Questions? <a href="mailto:support@lupenapps.com?subject=Word%20Loupe">support@lupenapps.com</a></p>
+<p>Word Loupe is an app by <a href="../en/index.html">Loupe Apps</a>, made in Austria.<br>Questions? <a href="mailto:hallo@lupenapps.com?subject=Word%20Loupe">hallo@lupenapps.com</a></p>
 <ul>
 <li><a href="help.html">Help</a></li>
 <li><a href="press/">Press</a></li>
@@ -382,7 +382,7 @@ def llms():
 - Google Play: {PLAY_URL} (from 1 January 2027)
 
 ## Contact
-- support@lupenapps.com
+- hallo@lupenapps.com
 """
 
 
