@@ -1099,6 +1099,7 @@ def rechtliches():
     seiten = sorted(p.relative_to(WURZEL).as_posix() for p in WURZEL.rglob("*.html")
                     if p.name != "404.html" and not p.name.startswith("google")
                     and p.relative_to(WURZEL).parts[0] not in VERSTECKT
+                    and p.relative_to(WURZEL).parts[0] != "walda-merkt"  # noindex, bis die App im Store ist
                     and not p.relative_to(WURZEL).as_posix().startswith(("_", "."))
                     and "/neu/" not in p.relative_to(WURZEL).as_posix()  # Vorschauseiten (lupe_seiten.py, noindex)
                     # Walda hat eigene Adresse + Sitemap (walda.lupenapps.com/sitemap.xml). Die Kopien unter
