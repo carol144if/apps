@@ -26,7 +26,7 @@ SVG_IPHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 # Wer schreibt, seit wann, Stand: Google und KI-Suchen werten Autorin und Aktualität aus (sichtbar + schema.org).
 ERSCHIENEN = "2026-12-11"
 STAND = datetime.date.today()
-MONATE = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 AUTORIN = {"@type": "Person", "name": "Caroline Tomanik", "jobTitle": "App-Entwicklerin",
            "url": BASIS + "presse/", "address": {"@type": "PostalAddress", "addressCountry": "AT"}}
 VERLAG = {"@type": "Organization", "@id": "https://lupenapps.com/#organisation", "name": "Lupen-Apps",
@@ -242,6 +242,29 @@ SEITEN = [
         ],
     },
     {
+        "pfad": "wie-gehts",
+        "kurz": "Wie geht es dir? Kurzer Check",
+        "titel": "Wie geht es dir? Kurzer Stimmungs-Check mit 3 kleinen Schritten | Walda",
+        "beschreibung": "Drei kurze Fragen, drei kleine Schritte für heute: Der kostenlose Stimmungs-Check von Walda. Ohne Anmeldung, deine Antworten bleiben in deinem Browser. Kein Test, keine Diagnose.",
+        "h1": "Wie geht es dir heute?",
+        "einstieg": "Drei kurze Fragen, dann bekommst du drei kleine Schritte für heute. Es gibt keine falschen Antworten, und deine Antworten bleiben in deinem Browser: Diese Seite speichert nichts und schickt nichts weg.",
+        "erschienen": "2026-12-22",
+        "check": True,
+        "abschnitte": [
+            ("Warum kleine Schritte?",
+             ["An schweren Tagen wirken große Vorsätze oft wie ein Berg. Ein kleiner Schritt ist machbar: ein Glas Wasser, zehn Minuten draußen, eine kurze Nachricht. Wer einen kleinen Schritt geschafft hat, traut sich oft auch den nächsten zu.",
+              "Die Vorschläge hier sind Ideen, keine Aufgaben. Nimm, was passt, und lass den Rest weg."]),
+            ("Jeden Tag ein kurzer Check, in der App",
+             ["In der App Walda trägst du deine Stimmung mit einem Tipp ein und suchst dir kleine Ziele aus über 150 Vorschlägen aus. Nach ein paar Wochen siehst du in Farben, was dir guttut. Ohne Konto, ohne Werbung, ohne Serien, die abreißen."]),
+        ],
+        "fragen": [
+            ("Ist das ein Test?", "Nein. Der Check ist kein Test und keine Diagnose. Er gibt dir nur ein paar Ideen, was dir heute guttun könnte."),
+            ("Werden meine Antworten gespeichert?", "Nein. Die Seite hat kein Formular, das etwas abschickt, und setzt keine Cookies. Deine Auswahl bleibt in deinem Browser und ist weg, sobald du die Seite schließt."),
+            ("Was mache ich, wenn es mir sehr schlecht geht?", "Dann sprich bitte mit jemandem. Rund um die Uhr und kostenlos erreichst du in Deutschland die Telefonseelsorge unter 0800 111 0 111, in Österreich die Telefonseelsorge unter 142 und in der Schweiz Die Dargebotene Hand unter 143. Walda ist kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe."),
+            ("Kann ich den Check öfter machen?", "Ja, so oft du willst. Mit „Neu wählen“ fängst du von vorn an."),
+        ],
+    },
+    {
         "pfad": "vorlagen",
         "kurz": "Gratis-Vorlagen zum Ausdrucken",
         "titel": "Selbstfürsorge-Vorlagen gratis zum Ausdrucken | Walda",
@@ -288,6 +311,66 @@ HINTERGRUENDE = [
 ]
 
 
+# Stimmungs-Check (wie-gehts): ohne JavaScript, nur Auswahlknöpfe und CSS (:has). Nichts wird abgeschickt.
+CHECK = [
+    ("energie", "Wie viel Energie hast du gerade?", [
+        ("wenig", "Wenig", "Trink ein Glas Wasser und setz dich zwei Minuten ans Fenster. Mehr muss heute nicht sein."),
+        ("mittel", "Geht so", "Such dir eine Sache aus, die du vor dir herschiebst, und mach nur die ersten fünf Minuten."),
+        ("viel", "Viel", "Nutz den Schwung für etwas, das dir Freude macht, nicht nur für die To-do-Liste."),
+    ]),
+    ("kopf", "Wie fühlt sich dein Kopf an?", [
+        ("voll", "Voll, viele Gedanken", "Schreib drei Gedanken auf einen Zettel. Was auf dem Papier steht, musst du nicht mehr festhalten."),
+        ("ruhig", "Ruhig", "Merk dir einen Moment von heute, der gut war. Am Abend kannst du ihn aufschreiben."),
+        ("schwer", "Schwer, alles grau", "Atme drei Minuten ruhig: 4 Sekunden ein, 6 Sekunden aus. Und sei heute besonders freundlich zu dir. Wenn es sehr schwer ist: Weiter unten stehen Nummern, bei denen sofort jemand zuhört."),
+    ]),
+    ("brauche", "Was würde dir heute guttun?", [
+        ("ruhe", "Ruhe", "Plan dir 15 Minuten ohne Handy ein, nur für dich."),
+        ("kontakt", "Ein bisschen Kontakt", "Schreib einem Menschen eine kurze Nachricht. Ein „Ich denk an dich“ reicht."),
+        ("bewegung", "Bewegung", "Geh zehn Minuten raus, egal bei welchem Wetter. Langsam zählt auch."),
+    ]),
+]
+
+
+def check_html():
+    teile = ['<form class="check" aria-labelledby="check-titel">\n<h2 id="check-titel">Dein kurzer Check</h2>\n']
+    for nr, (name, frage, antworten) in enumerate(CHECK, 1):
+        teile.append(f'<fieldset><legend><span class="nr">{nr}</span>{e(frage)}</legend><div class="wahl">')
+        for wert, text, _ in antworten:
+            teile.append(f'<input type="radio" name="{name}" id="{name}-{wert}" value="{wert}"><label for="{name}-{wert}">{e(text)}</label>')
+        teile.append('</div></fieldset>\n')
+    teile.append('<div class="check-ergebnis" aria-live="polite"><h3>Deine 3 kleinen Schritte für heute</h3><ol>')
+    for nr, (name, _, antworten) in enumerate(CHECK, 1):
+        teile.append(f'<li><span class="offen">Wähle oben bei Frage {nr} eine Antwort.</span>')
+        for wert, _, schritt in antworten:
+            teile.append(f'<span class="schritt" data-fuer="{name}-{wert}">{e(schritt)}</span>')
+        teile.append('</li>')
+    teile.append('</ol><p class="leise">Das sind Ideen, keine Aufgaben. Wenn nur einer davon heute klappt, ist das genug.</p>'
+                 '<button type="reset" class="knopf-zart">Neu wählen</button></div>\n</form>\n')
+    return "".join(teile)
+
+
+def check_css():
+    """Zeigt zu jeder gewählten Antwort ihren Schritt. Steht zwischen den Markierungen in walda.css."""
+    regeln = []
+    for nr, (name, _, antworten) in enumerate(CHECK, 1):
+        ids = [f"#{name}-{w}:checked" for w, _, _ in antworten]
+        regeln.append(",".join(f'.check:has({i}) [data-fuer="{i[1:-8]}"]' for i in ids) + "{display:block}")
+        regeln.append(",".join(f".check:has({i}) li:nth-child({nr}) .offen" for i in ids) + "{display:none}")
+    return "\n".join(regeln)
+
+
+HILFE = """<div class="hilfe hilfe-ratgeber"><div>
+<h2>Wenn es dir gerade sehr schlecht geht</h2>
+<p>Walda begleitet dich im Alltag, ist aber kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe. Hier hört dir sofort jemand zu, kostenlos und rund um die Uhr:</p>
+<ul>
+<li>Deutschland: Telefonseelsorge <a href="tel:08001110111">0800 111 0 111</a></li>
+<li>Österreich: Telefonseelsorge <a href="tel:142">142</a></li>
+<li>Schweiz: Die Dargebotene Hand <a href="tel:143">143</a></li>
+</ul>
+</div></div>
+"""
+
+
 def e(t):
     return html.escape(t, quote=True)
 
@@ -327,7 +410,7 @@ def kopf(s):
 {ld_txt}<link rel="icon" href="../bilder/symbol-192.png?v=2" type="image/png">
 <link rel="apple-touch-icon" href="../bilder/apple-touch-icon.png?v=2">
 <link rel="preload" href="../schrift/nunito-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../walda.css?v=10">
+<link rel="stylesheet" href="../walda.css?v=11">
 </head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -386,12 +469,16 @@ def seite(s):
     teile.append(f'<p class="leise autorin">Von <a href="../presse/">Caroline Tomanik</a>, Entwicklerin aus Österreich · '
                  f'Stand: <time datetime="{STAND.isoformat()}">{MONATE[STAND.month - 1]} {STAND.year}</time></p>\n')
     teile.append(f'<p class="einstieg">{e(s["einstieg"])}</p>\n')
-    teile.append(f'<div class="vorbestellen-kurz"><p><strong>Jetzt vorbestellen.</strong> Walda kommt am 1. Januar 2027, kostenlos und ohne Werbung.</p>{STORE_KNOEPFE}</div>\n')
+    if not s.get("check"):
+        teile.append(f'<div class="vorbestellen-kurz"><p><strong>Jetzt vorbestellen.</strong> Walda kommt am 1. Januar 2027, kostenlos und ohne Werbung.</p>{STORE_KNOEPFE}</div>\n')
     if s.get("bild"):
         datei, alt, farbe = s["bild"]
         teile.append(f'<div class="buehne {farbe} ratgeber-bild"><img src="../bilder/{datei}" alt="{e(alt)}" width="480" height="860" loading="eager"></div>\n')
     if s.get("vorlagen"):
         teile.append(vorlagen_html())
+    if s.get("check"):
+        teile.append(check_html())
+        teile.append(HILFE)
     for ueber, absaetze in s["abschnitte"]:
         teile.append(f'<h2>{e(ueber)}</h2>\n' + "\n".join(absatz(a) for a in absaetze) + "\n")
     teile.append('<h2>Häufige Fragen</h2>\n<div class="fragen">\n')
@@ -420,4 +507,13 @@ if __name__ == "__main__":
         (ordner / "index.html").write_text(seite(s), encoding="utf-8")
         print("geschrieben:", ordner / "index.html")
     (WURZEL / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
+    css = WURZEL / "walda.css"
+    alt = css.read_text(encoding="utf-8")
+    anf, ende = "/* check-regeln: von walda_ratgeber.py erzeugt */", "/* check-regeln ende */"
+    block = anf + "\n" + check_css() + "\n" + ende
+    if anf in alt:
+        alt = alt[:alt.index(anf)] + block + alt[alt.index(ende) + len(ende):]
+    else:
+        alt = alt.rstrip("\n") + "\n" + block + "\n"
+    css.write_text(alt, encoding="utf-8")
     print("Startseiten-Liste:", themen_liste(praefix=""))
