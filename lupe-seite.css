@@ -100,3 +100,4 @@ footer a{display:inline-flex;align-items:center;min-height:48px}
 .pro{align-items:center}
 .pro .preis{margin-top:22px;line-height:1.1}
 .pro .buehne:before{background:rgba(255,255,255,.12)}
+@media (max-width:480px){.punkte{grid-template-columns:1fr;gap:14px;padding:24px 0}}

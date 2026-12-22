@@ -65,7 +65,7 @@ def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=Fals
 <link rel="icon" href="{hoch}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{hoch}favicon.png">
 <link rel="preload" href="{hoch}schrift/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{hoch}wordloupe/wordloupe.css?v=10">
+<link rel="stylesheet" href="{hoch}wordloupe/wordloupe.css?v=12">
 </head><body{' class="gruen"' if de else ''}>
 <!--email_off-->
 <a class="skip" href="#inhalt">{'Zum Inhalt springen' if de else 'Skip to content'}</a>
@@ -409,13 +409,14 @@ def presse():
 # sobald es genug echte Bewertungen gibt, und STIMMEN mit echten Rezensionen füllen (nur mit Erlaubnis/öffentlich).
 # ---------------------------------------------------------------------------
 KENNZAHLEN = [
-    ("5", "Apps für Rätsel, Wohlbefinden und Garten"),
-    ("Ohne Konto", "Keine Anmeldung, Daten bleiben am Handy"),
-    ("3", "Plattformen: iPhone, iPad und Android"),
-    ("1.1.2027", "Start bei Google Play und im App Store"),
+    # (Zahl, Text am Computer, Kurzform am Handy)
+    ("5", "Apps für Rätsel, Wohlbefinden und Garten", "5 Apps"),
+    ("Ohne Konto", "Keine Anmeldung, Daten bleiben am Handy", "Ohne Konto"),
+    ("3", "Plattformen: iPhone, iPad und Android", "iPhone, iPad, Android"),
+    ("1.1.2027", "Start bei Google Play und im App Store", "Start 1.1.2027"),
 ]
 # Nach dem Start (STORE_LIVE) ersetzt diese Kachel die Datums-Kachel. Später gern gegen die echte Sterne-Bewertung tauschen.
-KENNZAHL_NACH_START = ("Gratis", "bei Google Play und im App Store")
+KENNZAHL_NACH_START = ("Gratis", "bei Google Play und im App Store", "Gratis im Store")
 
 # Echte Stimmen aus den Stores oder von Testerinnen: (Zitat, Name/Herkunft, App). Leer = Abschnitt wird nicht gezeigt.
 STIMMEN = []
@@ -423,7 +424,7 @@ STIMMEN = []
 
 def kennzahlen_html():
     zahlen = KENNZAHLEN[:-1] + [KENNZAHL_NACH_START] if STORE_LIVE else KENNZAHLEN
-    lis = "".join(f'<li><strong>{z}</strong><span>{t}</span></li>' for z, t in zahlen)
+    lis = "".join(f'<li><strong>{z}</strong><span>{t}</span><b class="kurz">{k}</b></li>' for z, t, k in zahlen)
     return f"""<section class="kennzahlen" aria-label="Lupen-Apps in Zahlen"><div class="huelle">
 <ul>{lis}</ul>
 </div></section>"""
