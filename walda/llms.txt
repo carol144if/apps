@@ -14,6 +14,7 @@ Walda ist kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische H
 
 ## Seiten
 - [Startseite mit häufigen Fragen](https://walda.lupenapps.com/): Überblick, Preise, Hilfe-Nummern
+- [Kostenlose Selbsthilfe: Übungen, Vorlagen, Gruppen und Hilfe-Nummern](https://walda.lupenapps.com/kostenlose-selbsthilfe/)
 - [Stimmungstagebuch ohne Druck](https://walda.lupenapps.com/stimmungstagebuch/)
 - [Was ist ein Mutglas?](https://walda.lupenapps.com/mutglas/)
 - [Atemübung für zwischendurch](https://walda.lupenapps.com/atemuebung/)
