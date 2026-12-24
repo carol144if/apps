@@ -42,6 +42,12 @@ def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=Fals
     links = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if n == aktiv else ""}>{n}</a></li>' for n, h in nav)
     sprache = (f'<li><a href="{hoch}en/index.html" lang="en" hreflang="en">English</a></li>' if de
                else f'<li><a href="{hoch}index.html" lang="de" hreflang="de">Deutsch</a></li>')
+    liste = f"<ul>{links}{sprache}</ul>"
+    if de:  # am Handy hinter „Menü“ (ohne JavaScript, <details>), am Computer nebeneinander
+        menue = (f'<nav class="nur-breit" aria-label="Hauptmenü">{liste}</nav>'
+                 f'<details class="menue nur-schmal"><summary>Menü</summary><nav aria-label="Hauptmenü">{liste}</nav></details>')
+    else:
+        menue = f'<nav aria-label="Main menu">{liste}</nav>'
     marke = f"{hoch}index.html" if de else f"{hoch}en/index.html"
     return f"""<!doctype html>
 <html lang="{'de' if de else 'en'}"><head><meta charset="utf-8">
@@ -65,13 +71,13 @@ def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=Fals
 <link rel="icon" href="{hoch}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{hoch}favicon.png">
 <link rel="preload" href="{hoch}schrift/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{hoch}wordloupe/wordloupe.css?v=12">
+<link rel="stylesheet" href="{hoch}wordloupe/wordloupe.css?v=14">
 </head><body{' class="gruen"' if de else ''}>
 <!--email_off-->
 <a class="skip" href="#inhalt">{'Zum Inhalt springen' if de else 'Skip to content'}</a>
 <header class="kopf"><div class="huelle">
 <a class="marke" href="{marke}"><img src="{hoch}favicon.png" alt="" width="44" height="44">{'Lupen-Apps' if de else 'Loupe Apps'}</a>
-<nav aria-label="{'Hauptmenü' if de else 'Main menu'}"><ul>{links}{sprache}</ul></nav>
+{menue}
 </div></header>
 """
 
@@ -621,21 +627,19 @@ def deutsche_startseite():
              "Walda für Wohlbefinden, Gärtnermond für den Garten und Word Loupe auf Englisch.")
     website = {"@context": "https://schema.org", "@type": "WebSite", "name": "Lupen-Apps", "alternateName": "Loupe Apps",
                "url": url, "inLanguage": "de", "publisher": {"@id": "https://lupenapps.com/#organisation"}}
-    def karte(name, symbol, link, text, marke="", links=""):
-        m = f' <span class="sprache">{marke}</span>' if marke else ""
-        return (f'<li class="app-karte"><img src="{symbol}" alt="" width="72" height="72"><div><h3>{name}{m}</h3>'
-                f'<p>{text}</p><p><a href="{link}">Mehr über {name}</a>{links}</p></div></li>')
-    karten = "".join([
-        karte("Walda", "walda/symbol.png", "https://walda.lupenapps.com/",
-              "Ein kleiner Igel für gute und schwere Tage: Stimmungstagebuch, kleine Ziele und Abendfragen. "
-              "Ohne Druck, ohne Konto, ohne Werbung."),
-        karte("Gärtnermond", "bilder/weitere/gaertnermond.png", "gaertnermond/",
-              "Garten- und Mondkalender: Jeden Tag sehen, was im Garten oder auf dem Balkon zu tun ist, "
-              "mit Frostwarnung, Mond- und Bauernkalender."),
-        karte("Word Loupe", "wordloupe/symbol.png", "wordloupe/",
-              "Die englische Schwester der Wortlupe: täglich ein ruhiges Wortsuchrätsel in großer Schrift, für "
-              "alle, die Englisch spielen möchten.", marke="Auf Englisch"),
-    ])
+    # Start (Caroline 24.12.2026): schlicht, viel Weißraum, ein Motiv, sanfte Kacheln, kein langer Text
+    def kachel(farbe, name, was, symbol, link):
+        return (f'<li><a class="kachel {farbe}" href="{link}"><img src="{symbol}" alt="" width="64" height="64">'
+                f'<strong>{name}</strong><span>{was}</span></a></li>')
+    kacheln = (
+        '<li class="gross"><a class="kachel creme" href="https://walda.lupenapps.com/">'
+        '<span class="kachel-text"><strong>Walda</strong><span>Für gute und schwere Tage</span></span>'
+        '<span class="start-handy"><img src="walda/bilder/walda-handy.webp" alt="Walda am Handy: Wie fühlst du dich gerade? '
+        'Der Igel Walda und die Antwort Ganz gut" width="600" height="1366" fetchpriority="high"></span></a></li>'
+        + kachel("pfirsich", "Wortlupe", "Wortsuche", "wortlupe/symbol.png", "wortlupe/")
+        + kachel("himmel", "Zahlenlupe", "Sudoku", "zahlenlupe/symbol.png", "zahlenlupe/")
+        + kachel("salbei", "Gärtnermond", "Gartenkalender", "bilder/weitere/gaertnermond.png", "gaertnermond/")
+        + kachel("vanille", "Word Loupe", "Auf Englisch", "wordloupe/symbol.png", "wordloupe/"))
     werte = [
         ('<path d="M4 19 9.5 5h1L16 19M6.3 14h7.4"/><path d="M17 11h4M19 9v4"/>', "Große Schrift, wirklich",
          "Große Buchstaben, starke Kontraste und große Tasten. Jede App folgt der Schriftgröße Ihres Handys und funktioniert mit Vorlese-Funktionen."),
@@ -654,27 +658,15 @@ def deutsche_startseite():
     inhalt = kopf("Lupen-Apps: Apps in großer Schrift – Wortsuche, Sudoku & mehr", besch, url, "",
                   TEILEN_DE, (website,), de=True) + f"""
 <main id="inhalt">
-<section class="held"><div class="huelle held-raster">
-<div class="held-text">
-<p class="abzeichen">Unabhängiges App-Studio aus Österreich</p>
-<h1><span class="wortmarke">Lupen-Apps</span> Ruhige Apps in großer Schrift</h1>
-<p class="einstieg">Wir machen Apps, die gut lesbar und einfach zu bedienen sind: tägliche Rätsel, einen freundlichen Begleiter für gute und schwere Tage und einen Gartenkalender. Gemacht für alle, besonders für Menschen, die große Schrift schätzen.</p>
-<div class="store-knoepfe"><a class="knopf" href="#apps">Unsere Apps {PFEIL}</a><a class="knopf knopf-android" href="#ueber-uns">Über uns</a></div>
-</div>
-<div class="held-bild held-trio">
-<div class="geraet links"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
-<img src="bilder/handy/wortlupe-start.webp" alt="Wortlupe am Handy: Tagesrätsel Pferde in großer Schrift" width="900" height="2116"></div></div>
-<div class="geraet rechts"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
-<img src="gaertnermond/bilder/handy/01_heute.webp" alt="Gärtnermond am Handy: heute ein Fruchttag, Wetter und Aufgaben im Garten" width="600" height="1414"></div></div>
-<div class="geraet mitte"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
-<img src="walda/bilder/walda-handy.webp" alt="Walda am Handy: Wie fühlst du dich gerade? Der Igel Walda und die Antwort Ganz gut" width="600" height="1366" fetchpriority="high"></div></div>
-</div>
+<section class="start" aria-labelledby="titel-start"><div class="huelle">
+<h1 id="titel-start">Ruhige Apps <span>in großer Schrift</span></h1>
+<ul class="start-kacheln">{kacheln}</ul>
 </div></section>
 {kennzahlen_html()}
 
 <section class="apps-kopf" id="apps" aria-labelledby="titel-apps"><div class="huelle">
 <h2 id="titel-apps">Unsere Apps</h2>
-<p class="einleitung">Rätsel, ein Begleiter für jeden Tag und ein Gartenkalender. Alle gut lesbar und einfach zu bedienen.</p>
+<p class="einleitung">Tägliche Rätsel, ein freundlicher Begleiter für gute und schwere Tage und ein Gartenkalender. Gut lesbar und einfach zu bedienen, für alle, die große Schrift schätzen.</p>
 </div></section>
 {app_reihen(True, "")}
 
