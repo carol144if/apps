@@ -55,12 +55,12 @@ for ort, ding in [("w0", "karotten"), ("w1", "tee"), ("w2", "schokolade"), ("w3"
     ausschnitt(ort, ding, f"wohnung-{ort}")
     ausschnitt(ort, None, f"wohnung-{ort}-leer")
 
-for name in ["memo-gross-tag", "memo-froh-tag", "memo-froh-nacht"]:
+for name in ["memo-gross-tag", "memo-froh-nacht"]:
     Image.open(APP / f"assets/szenen/{name}.webp").resize((900, 900), Image.LANCZOS).save(BILDER / f"{name}.webp", quality=88, method=6)
 Image.open(APP / "assets/szenen/gartenfeld-tag.webp").save(BILDER / "gartenfeld.webp", quality=86, method=6)
-for k in "einkauf namen telefon termine wo vergessen arzt lesen pin vortrag unterwegs einmaleins palast".split():
+for k in "einkauf namen telefon wo vergessen arzt palast".split():
     Image.open(APP / f"assets/szenen/kap-{k}.webp").save(BILDER / f"kap-{k}.webp", quality=90, method=6)
-for quelle, ziel in [("1-heute", "app-heute"), ("9-meine-namen", "app-namen"), ("7-garten", "app-garten"), ("4-erledigt", "app-erledigt")]:
+for quelle, ziel in [("1-heute", "app-heute"), ("9-meine-namen", "app-namen"), ("7-garten", "app-garten")]:
     Image.open(APP / f"test/vorschau/bilder/{quelle}.png").convert("RGB").save(BILDER / f"{ziel}.webp", quality=88, method=6)
 
 icon = Image.open(ICON).convert("RGB")
