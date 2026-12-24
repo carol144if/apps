@@ -4,6 +4,22 @@
 // Alle anderen Adressen (lupenapps.com) laufen unverändert durch.
 const WALDA_HOST = 'walda.lupenapps.com';
 
+// Memoloupe genauso: memoloupe.lupenapps.com zeigt den Ordner /memoloupe/. Ohne Skripte, ohne Zählung.
+const MEMO_HOST = 'memoloupe.lupenapps.com';
+const MEMO_CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'";
+
+async function memoloupe(request, url, env) {
+  const original = url.pathname;
+  if (!original.startsWith('/memoloupe/')) url.pathname = '/memoloupe' + original;
+  const res = await env.ASSETS.fetch(new Request(url.toString(), request));
+  const neu = new Response(res.body, res);
+  neu.headers.set('Content-Security-Policy', MEMO_CSP);
+  // Weiterleitungen von Cloudflare (/memoloupe/hilfe.html -> /memoloupe/hilfe) ohne den Ordner zeigen.
+  const ziel = res.headers.get('Location');
+  if (ziel && ziel.startsWith('/memoloupe/')) neu.headers.set('Location', ziel.slice('/memoloupe'.length));
+  return neu;
+}
+
 export async function onRequest({ request, next, env }) {
   const url = new URL(request.url);
   // www.lupenapps.com zeigte die ganze Seite ein zweites Mal (Duplikate in der Search Console).
@@ -12,6 +28,7 @@ export async function onRequest({ request, next, env }) {
     url.hostname = 'lupenapps.com';
     return Response.redirect(url.toString(), 301);
   }
+  if (url.hostname === MEMO_HOST) return memoloupe(request, url, env);
   if (url.hostname !== WALDA_HOST) return next();
 
   const kurz = storeLink(request, url, env);

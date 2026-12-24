@@ -1,0 +1,27 @@
+# Memoloupe
+
+> Memoloupe ist eine deutschsprachige App für Gedächtnistraining auf iPhone und Android. Man übt damit Merktricks für den Alltag: für Einkaufslisten, Namen, Telefonnummern, Termine und verlegte Dinge. Gratis nutzbar, Plus als Einmalkauf, ohne Abo, ohne Konto, ohne Werbung. Noch nicht erschienen, bald im App Store und bei Google Play.
+
+Memoloupe ist eine App zum Lernen und kein Medizinprodukt. Entwickelt von Caroline Tomanik, Entwicklerin aus Österreich (Lupen-Apps, Immografik e.U.).
+
+## Fakten
+- Figur: der Rabe Memo mit gelber Lupe
+- Inhalte: 21 Kapitel mit über 100 Lektionen, dazu jeden Tag eine neue Übung mit 5, 7 oder 10 Dingen (mit Plus auch 15 und 20)
+- Eigene Inhalte: eigene Einkaufsliste, eigene Namen, eigener Merkweg
+- Ohne Druck: kein Zeitlimit, keine Punkte, keine Strafe bei Pausen
+- Datenschutz: kein Konto, eigene Listen und Namen werden auf dem Gerät gespeichert, keine Werbung, keine Statistik
+- Barrierefreiheit: große Schrift, starker Kontrast, breite Knöpfe
+- Preis: gratis nutzbar; Plus als Einmalkauf, kein Abo; Probewoche 7 Tage, es wird nichts abgebucht
+- Sprache: Deutsch
+
+## Seiten
+- [Startseite mit Übung zum Ausprobieren und häufigen Fragen](https://memoloupe.lupenapps.com/)
+- [Merktricks für den Alltag](https://memoloupe.lupenapps.com/ratgeber)
+- [Wie merke ich mir Namen?](https://memoloupe.lupenapps.com/namen-merken)
+- [Einkaufsliste im Kopf merken](https://memoloupe.lupenapps.com/einkaufsliste-merken)
+- [Wo habe ich den Schlüssel hingelegt?](https://memoloupe.lupenapps.com/schluessel-finden)
+- [Telefonnummern merken](https://memoloupe.lupenapps.com/telefonnummern-merken)
+- [Was ist ein Merkpalast?](https://memoloupe.lupenapps.com/merkpalast)
+- [Gratis-Übungsblatt zum Ausdrucken](https://memoloupe.lupenapps.com/uebungsblatt)
+- [Hilfe](https://memoloupe.lupenapps.com/hilfe)
+- [Datenschutzerklärung](https://memoloupe.lupenapps.com/datenschutz)

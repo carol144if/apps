@@ -53,3 +53,10 @@ Links ≥ 48 px hoch, keine Animationen, kein seitliches Scrollen bis 400 % Zoom
 - Am Store-Start in `wordloupe_seite.py` `PLAY` und `APPSTORE` auf `True` setzen und neu bauen.
 - Deutsche Startseite `index.html` (grün, alle Apps + Über uns) entsteht ebenfalls aus `_werkzeug/en_seite.py`.
 - Englische Startseite `en/index.html` und Word-Loupe-Pressebereich `wordloupe/press/` entstehen aus `_werkzeug/en_seite.py` (alle Apps, Englisch zuerst; Caroline 17.12.2026). `bauen.py` lässt `en/index.html` aus (`EIGENE_PFADE`). Nach `en_seite.py` noch einmal `bauen.py` laufen lassen (Sitemap).
+
+## Memoloupe (memoloupe.lupenapps.com)
+- Alle Seiten in `memoloupe/` entstehen aus `_werkzeug/memoloupe_seite.py`, das Aussehen steht in `memoloupe/memoloupe.css` (Farben und Schriften wie in der App). Kein JavaScript.
+- Bilder und Schriften aus dem App-Projekt: `_werkzeug/memoloupe_bilder.py`. Übungsblatt (PDF) und Vorschaubild: `node _werkzeug/memoloupe_rendern.js`.
+- `ENTWURF = True` setzt `noindex`. Am Store-Start `PLAY` und `APPSTORE` eintragen, `ENTWURF = False`, neu bauen, dann auf der Startseite lupenapps.com und im Impressum ergänzen.
+- Eigene Adresse: in Cloudflare Pages unter „Custom domains“ `memoloupe.lupenapps.com` hinzufügen. Die Zuordnung zum Ordner macht `functions/_middleware.js`.
+- Auf dieser Adresse gibt es keine Besucherzählung (so steht es in der Datenschutzerklärung). Wer sie später einschaltet, muss den Text ändern.
