@@ -22,7 +22,11 @@ PLAY = ""      # https://play.google.com/store/apps/details?id=at.memoloupe.app
 APPSTORE = ""  # https://apps.apple.com/app/id…
 STAND, STAND_ISO = "Dezember 2026", "2026-12-24"
 MAIL = "hallo@lupenapps.com"
-PREIS = "14,99\u00a0€"
+# Leer, solange der Starttermin offen ist (geplant: Start 9,99 €, danach 14,99 €).
+# Mit Preis, z. B. "14,99\u00a0€", steht er überall auf der Seite.
+PREIS = ""
+PLUS_IST = f"Plus kostet einmal {PREIS}" if PREIS else "Plus kaufen Sie nur einmal"
+PREIS_SATZ = f"Plus kostet einmal {PREIS}." if PREIS else "Den Preis sehen Sie vor dem Kauf in der App."
 ORG = {"@type": "Organization", "@id": "https://lupenapps.com/#organisation", "name": "Lupen-Apps", "legalName": "Immografik e.U.",
        "url": "https://lupenapps.com/", "email": MAIL, "address": {"@type": "PostalAddress", "addressCountry": "AT"},
        "founder": {"@type": "Person", "name": "Caroline Tomanik"}}
@@ -129,9 +133,9 @@ KAPITEL = [
     ("arzt", "Beim Arzt", "Drei Fragen mitnehmen und die Antworten behalten, auch wenn es schnell gehen muss."),
 ]
 FAQ = [
-    ("Was ist Memoloupe?", f"Memoloupe ist eine deutschsprachige App für iPhone und Android, mit der Sie Merktricks für den Alltag üben: für Einkaufslisten, Namen, Telefonnummern, Termine und mehr. Der Rabe Memo zeigt jeden Trick an einem Beispiel. Die tägliche Übung ist gratis. Plus kostet einmal {PREIS}, es gibt kein Abo, kein Konto und keine Werbung."),
+    ("Was ist Memoloupe?", f"Memoloupe ist eine deutschsprachige App für iPhone und Android, mit der Sie Merktricks für den Alltag üben: für Einkaufslisten, Namen, Telefonnummern, Termine und mehr. Der Rabe Memo zeigt jeden Trick an einem Beispiel. Die tägliche Übung ist gratis. {PLUS_IST}, es gibt kein Abo, kein Konto und keine Werbung."),
     ("Ab wann gibt es Memoloupe?", "Bald im App Store und bei Google Play. Die App ist fast fertig und wird gerade getestet. Den Starttermin geben wir auf dieser Seite bekannt."),
-    ("Was kostet Memoloupe?", f"Die tägliche Übung, mehrere ganze Kapitel, zwei Spiele und die erste Lektion jedes weiteren Kapitels sind gratis. Plus schaltet alle Lektionen frei und kostet einmal {PREIS}. In der Schweiz zeigt der Store den Preis in Franken. Ein Abo gibt es nicht."),
+    ("Was kostet Memoloupe?", f"Die tägliche Übung, mehrere ganze Kapitel, zwei Spiele und die erste Lektion jedes weiteren Kapitels sind gratis. Plus schaltet alle Lektionen frei. Sie zahlen einmal, ein Abo gibt es nicht. {PREIS_SATZ} In der Schweiz steht er in Franken."),
     ("Brauche ich ein Konto oder Internet?", "Nein. Sie laden die App und fangen an. Alle Übungen laufen ohne Internet. Nur für den Kauf von Plus verbindet sich die App mit dem Store."),
     ("Wo liegen meine Listen und Namen?", 'Die App speichert sie auf Ihrem Gerät. Wir bekommen sie nicht zu sehen. Mehr dazu steht im <a href="datenschutz.html">Datenschutz</a>.'),
     ("Für wen ist Memoloupe?", "Für alle, die sich im Alltag oder im Beruf mehr merken möchten. Die Schrift ist groß, die Knöpfe sind breit und nichts läuft auf Zeit. Für Kinder ab 7 Jahren gibt es ein Kapitel mit Merkhilfen für das Einmaleins."),
@@ -231,14 +235,14 @@ start = f"""
 <div class="nacht"><div class="huelle plus-kopf"><div>
 <h2 id="titel-preis">Einmal zahlen. Immer behalten.</h2>
 <p class="vor">Für jeden Tag reicht die Gratis-Version. Wer alle Kapitel möchte, kauft Plus.</p>
-<p class="preis">{PREIS} <span>einmalig, kein Abo</span></p>
+{f'<p class="preis">{PREIS} <span>einmalig, kein Abo</span></p>' if PREIS else '<p class="vor">Plus ist kein Abo. Den Preis sehen Sie vor dem Kauf in der App.</p>'}
 </div><img src="bilder/memo-froh-nacht.webp" alt="" width="900" height="900" loading="lazy"></div></div>
 <div class="plus-blatt"><div class="huelle">
 <div class="vergleich">
 <div><h3>Gratis</h3><ul class="haken"><li>Jeden Tag eine neue Übung mit fünf, sieben oder zehn Dingen</li><li>Meine Liste für Ihren echten Einkauf</li><li>Meine Namen für fünf Personen</li><li>Das ganze Kapitel Telefonnummern</li><li>Die erste Lektion in jedem weiteren Kapitel</li><li>Zwei Spiele: Paare finden und Koffer packen</li><li>Große Schrift, starker Kontrast und Sicherung als Datei</li></ul></div>
 <div><h3>Mit Plus</h3><ul class="haken"><li>Alle Kapitel mit allen Lektionen</li><li>Ihr eigener Merkweg, zum Beispiel durch Ihre Wohnung</li><li>Mischrunde mit Fragen aus allen Kapiteln</li><li>Meine Namen für beliebig viele Personen</li><li>Alle Lektionen, die später dazukommen</li></ul></div>
 </div>
-<p class="klein">Sie möchten Plus erst ausprobieren? In der App können Sie sieben Tage lang alles testen. Dafür geben Sie keine Zahlungsdaten ein, und die Probewoche endet von selbst.</p>
+<p class="klein">Sie möchten Plus erst ausprobieren? In der App können Sie sieben Tage lang alles testen. Es wird nichts abgebucht, und die Probewoche endet von selbst.</p>
 </div></div>
 </section>
 
@@ -262,7 +266,7 @@ start = f"""
 """
 app_ld = {"@type": "MobileApplication", "name": "Memoloupe", "operatingSystem": "Android, iOS", "applicationCategory": "EducationalApplication", "inLanguage": "de",
           "url": DOMAIN + "/", "image": DOMAIN + "/bilder/teilen.png", "description": "Merktricks für den Alltag: Einkaufsliste, Namen, Telefonnummern und Termine. Ohne Abo, ohne Konto, ohne Werbung.",
-          "offers": [{"@type": "Offer", "name": "Memoloupe", "price": "0", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Plus, Einmalkauf", "price": "14.99", "priceCurrency": "EUR"}],
+          "offers": [{"@type": "Offer", "name": "Memoloupe", "price": "0", "priceCurrency": "EUR"}] + ([{"@type": "Offer", "name": "Plus, Einmalkauf", "price": PREIS.split("\u00a0")[0].replace(",", "."), "priceCurrency": "EUR"}] if PREIS else []),
           "publisher": {"@id": ORG["@id"]}, "author": AUTORIN}
 if PLAY or APPSTORE:
     app_ld["sameAs"] = [x for x in (PLAY, APPSTORE) if x]
@@ -469,9 +473,9 @@ HILFE = [
         ("Was passiert mit den Daten auf dem neuen Handy?", "Beim Laden ersetzt die Sicherung alles, was dort schon in Memoloupe gespeichert ist. Die App fragt vorher nach."),
     ]),
     ("Plus", [
-        ("Wie kaufe ich Plus?", f"Tippen Sie auf eine Lektion mit dem Hinweis „Plus“ und dann auf „Plus freischalten“. Nach einer kurzen Rechenfrage für Erwachsene bezahlen Sie über Ihr Konto im App Store oder bei Google Play. Plus kostet einmal {PREIS}."),
-        ("Ich habe Plus gekauft, aber es ist nicht freigeschaltet.", "Prüfen Sie, ob Sie im Store mit demselben Konto angemeldet sind wie beim Kauf. Dann tippen Sie auf der Plus-Seite der App auf „Kauf wiederherstellen“. Hilft das nicht, schreiben Sie uns."),
-        ("Kann ich Plus vorher testen?", "Ja, sieben Tage lang. Tippen Sie auf der Plus-Seite auf „Probewoche starten“. Es wird nichts abgebucht, und die Probewoche endet von selbst. Was Sie gespeichert haben, bleibt erhalten."),
+        ("Wie kaufe ich Plus?", f"Tippen Sie auf eine Lektion mit dem Hinweis „Plus“ und dann auf „Plus freischalten“. Nach einer kurzen Rechenfrage für Erwachsene bezahlen Sie über Ihr Konto im App Store oder bei Google Play. {PREIS_SATZ}"),
+        ("Ich habe Plus gekauft, aber es ist nicht freigeschaltet.", "Normalerweise erkennt die App Ihren Kauf beim Öffnen von selbst, auch auf einem neuen Handy. Prüfen Sie sonst, ob Sie im Store mit demselben Konto angemeldet sind wie beim Kauf. Dann tippen Sie auf der Plus-Seite der App auf „Kauf wiederherstellen“. Hilft das nicht, schreiben Sie uns."),
+        ("Kann ich Plus vorher testen?", "Ja, sieben Tage lang. Tippen Sie auf der Plus-Seite auf „Probewoche starten“. Auf dem iPhone bestätigen Sie die Probewoche im App Store, dort steht ein Preis von 0 €. Es wird nichts abgebucht, und die Probewoche endet von selbst. Was Sie gespeichert haben, bleibt erhalten."),
         ("Wie bekomme ich mein Geld zurück?", "Die Zahlung läuft über Apple oder Google. Eine Rückerstattung beantragen Sie direkt dort. Bei Fragen helfen wir gerne."),
     ]),
 ]
@@ -498,7 +502,7 @@ textseite("datenschutz.html", "Datenschutz: App und Webseite Memoloupe",
 <li>welche Übungen und Lektionen Sie gemacht haben, Ihre Ergebnisse und wann etwas zum Auffrischen dran ist,</li>
 <li>was Sie unter „Meine Liste“, „Meine Namen“ und „Mein Merkpalast“ eintragen,</li>
 <li>Ihre Einstellungen, zum Beispiel hell oder dunkel und die Anzahl der Dinge,</li>
-<li>ob Sie die Probewoche gestartet oder Plus gekauft haben,</li>
+<li>wann Sie die Probewoche gestartet haben und ob Sie Plus gekauft haben,</li>
 <li>wann die App Sie zuletzt um eine Rückmeldung oder eine Bewertung gebeten hat.</li>
 </ul>
 <p>Die App sendet diese Daten nicht an uns und nicht an andere Firmen. Sie enthält keine Analyse-Werkzeuge, keine Werbung und kein Werkzeug für Absturzberichte. Wenn Sie die App löschen, werden die Daten auf dem Gerät mitgelöscht.</p>
@@ -518,7 +522,7 @@ textseite("datenschutz.html", "Datenschutz: App und Webseite Memoloupe",
 <p>Memoloupe verlangt keinen Zugriff auf Kamera, Mikrofon, Kontakte, Fotos oder Standort. Unter Android kann die App nach der Erlaubnis für Mitteilungen fragen, vibrieren und Ihre Erinnerung nach einem Neustart des Handys wieder einplanen.</p>
 
 <h2>7. Kauf von Plus</h2>
-<p>Plus kaufen Sie über Google Play oder den App Store. Die Zahlung läuft ganz über Google oder Apple. Wir erhalten von dort keine Zahlungsdaten wie Ihre Kartennummer. Die App fragt beim Store nach, ob Plus gekauft wurde, und merkt sich das auf Ihrem Gerät. Der Store zeigt uns Verkäufe in Abrechnungen und Übersichten an, damit wir sie verbuchen und bei Fragen helfen können. Rechtsgrundlagen sind der Vertrag mit Ihnen und unsere Pflichten bei der Buchhaltung (Art. 6 Abs. 1 lit. b und c DSGVO). Für die Zahlung gelten die Datenschutzerklärungen von <a href="https://policies.google.com/privacy?hl=de">Google</a> und <a href="https://www.apple.com/legal/privacy/de-ww/">Apple</a>.</p>
+<p>Plus kaufen Sie über Google Play oder den App Store. Die Zahlung läuft ganz über Google oder Apple. Wir erhalten von dort keine Zahlungsdaten wie Ihre Kartennummer. Beim Öffnen fragt die App den Store, ob es schon einen Kauf gibt, und merkt sich das auf Ihrem Gerät. So ist Plus auch auf einem neuen Handy wieder offen. Auf dem iPhone läuft auch die Probewoche über den App Store, als Gratis-Angebot für 0 €. Auf Android zählt die App die sieben Tage selbst. Der Store zeigt uns Verkäufe in Abrechnungen und Übersichten an, damit wir sie verbuchen und bei Fragen helfen können. Rechtsgrundlagen sind der Vertrag mit Ihnen und unsere Pflichten bei der Buchhaltung (Art. 6 Abs. 1 lit. b und c DSGVO). Für die Zahlung gelten die Datenschutzerklärungen von <a href="https://policies.google.com/privacy?hl=de">Google</a> und <a href="https://www.apple.com/legal/privacy/de-ww/">Apple</a>.</p>
 
 <h2 id="post-an-memo">8. Nachrichten an uns („Post an Memo“)</h2>
 <p>In Memoloupe können Sie uns eine Idee, ein Problem oder ein Lob schreiben. Die App verschickt dabei nichts selbst. Sie öffnet Ihr eigenes E-Mail-Programm mit einem vorbereiteten Brief an {MAIL}. Dort können Sie ihn ändern, absenden oder verwerfen.</p>
@@ -554,7 +558,7 @@ BOTS = "OAI-SearchBot ChatGPT-User GPTBot PerplexityBot Perplexity-User ClaudeBo
                                  + "".join(f"<url><loc>{adresse(s)}</loc><lastmod>{STAND_ISO}</lastmod></url>\n" for s in SEITEN) + "</urlset>\n")
 (WEB / "llms.txt").write_text(f"""# Memoloupe
 
-> Memoloupe ist eine deutschsprachige App für iPhone und Android, mit der man Merktricks für den Alltag übt: für Einkaufslisten, Namen, Telefonnummern, Termine und verlegte Dinge. Gratis nutzbar, Plus als Einmalkauf für 14,99 €, ohne Abo, ohne Konto, ohne Werbung. {"" if PLAY else "Noch nicht erschienen, bald im App Store und bei Google Play."}
+> Memoloupe ist eine deutschsprachige App für iPhone und Android, mit der man Merktricks für den Alltag übt: für Einkaufslisten, Namen, Telefonnummern, Termine und verlegte Dinge. Gratis nutzbar, Plus als Einmalkauf{f" für {PREIS}" if PREIS else ""}, ohne Abo, ohne Konto, ohne Werbung. {"" if PLAY else "Noch nicht erschienen, bald im App Store und bei Google Play."}
 
 Memoloupe ist eine App zum Lernen und kein Medizinprodukt. Entwickelt von Caroline Tomanik, Entwicklerin aus Österreich (Lupen-Apps, Immografik e.U.).
 
@@ -565,7 +569,7 @@ Memoloupe ist eine App zum Lernen und kein Medizinprodukt. Entwickelt von Caroli
 - Ohne Druck: kein Zeitlimit, keine Punkte, keine Strafe bei Pausen
 - Datenschutz: kein Konto, eigene Listen und Namen werden auf dem Gerät gespeichert, keine Werbung, keine Statistik
 - Barrierefreiheit: große Schrift, starker Kontrast, breite Knöpfe
-- Preis: gratis nutzbar; Plus einmal 14,99 €; Probewoche 7 Tage ohne Zahlungsdaten
+- Preis: gratis nutzbar; Plus als Einmalkauf{f" für {PREIS}" if PREIS else ""}, kein Abo; Probewoche 7 Tage, es wird nichts abgebucht
 - Sprache: Deutsch
 
 ## Seiten

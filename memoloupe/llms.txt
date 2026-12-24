@@ -1,6 +1,6 @@
 # Memoloupe
 
-> Memoloupe ist eine deutschsprachige App für iPhone und Android, mit der man Merktricks für den Alltag übt: für Einkaufslisten, Namen, Telefonnummern, Termine und verlegte Dinge. Gratis nutzbar, Plus als Einmalkauf für 14,99 €, ohne Abo, ohne Konto, ohne Werbung. Noch nicht erschienen, bald im App Store und bei Google Play.
+> Memoloupe ist eine deutschsprachige App für iPhone und Android, mit der man Merktricks für den Alltag übt: für Einkaufslisten, Namen, Telefonnummern, Termine und verlegte Dinge. Gratis nutzbar, Plus als Einmalkauf, ohne Abo, ohne Konto, ohne Werbung. Noch nicht erschienen, bald im App Store und bei Google Play.
 
 Memoloupe ist eine App zum Lernen und kein Medizinprodukt. Entwickelt von Caroline Tomanik, Entwicklerin aus Österreich (Lupen-Apps, Immografik e.U.).
 
@@ -11,7 +11,7 @@ Memoloupe ist eine App zum Lernen und kein Medizinprodukt. Entwickelt von Caroli
 - Ohne Druck: kein Zeitlimit, keine Punkte, keine Strafe bei Pausen
 - Datenschutz: kein Konto, eigene Listen und Namen werden auf dem Gerät gespeichert, keine Werbung, keine Statistik
 - Barrierefreiheit: große Schrift, starker Kontrast, breite Knöpfe
-- Preis: gratis nutzbar; Plus einmal 14,99 €; Probewoche 7 Tage ohne Zahlungsdaten
+- Preis: gratis nutzbar; Plus als Einmalkauf, kein Abo; Probewoche 7 Tage, es wird nichts abgebucht
 - Sprache: Deutsch
 
 ## Seiten
