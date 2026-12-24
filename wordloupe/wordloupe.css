@@ -273,7 +273,8 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
 .app-reihe.gespiegelt .geraet{transform:rotate(-3deg)}
 .app-reihe .illustration{position:relative;width:min(26rem,90%);height:auto}
 
-/* Bewegung beim Scrollen: nur wo der Browser es kann und „Bewegung reduzieren“ aus ist. Ohne das bleibt alles ruhig sichtbar. */
+/* Bewegung beim Scrollen: nur wo der Browser es kann und „Bewegung reduzieren“ aus ist. Ohne das bleibt alles ruhig sichtbar.
+   Nur Bewegung, keine Deckkraft: Die ist an den Scrollweg gebunden, Bilder und Text blieben sonst mitten am Bildschirm blass (Caroline 24.12.2026). */
 @media (prefers-reduced-motion: no-preference){
 @supports (animation-timeline: view()){
   .app-reihe .geraet,.app-reihe .illustration{animation:reinDrehen linear both;animation-timeline:view();animation-range:entry 5% cover 45%}
@@ -283,12 +284,12 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
   .held-bild:not(.held-trio) .geraet{animation:heldDrehen linear both;animation-timeline:scroll(root);animation-range:0 60vh}
   .versprechen li{animation:reinSchieben linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
 }}
-@keyframes reinDrehen{from{opacity:0;transform:translateY(6rem) rotateY(-40deg) rotateX(12deg) rotateZ(8deg) scale(.9)}
-  to{opacity:1;transform:rotate(3deg)}}
-@keyframes reinDrehenGespiegelt{from{opacity:0;transform:translateY(6rem) rotateY(40deg) rotateX(12deg) rotateZ(-8deg) scale(.9)}
-  to{opacity:1;transform:rotate(-3deg)}}
+@keyframes reinDrehen{from{transform:translateY(6rem) rotateY(-40deg) rotateX(12deg) rotateZ(8deg) scale(.9)}
+  to{transform:rotate(3deg)}}
+@keyframes reinDrehenGespiegelt{from{transform:translateY(6rem) rotateY(40deg) rotateX(12deg) rotateZ(-8deg) scale(.9)}
+  to{transform:rotate(-3deg)}}
 @keyframes kreisWachsen{from{transform:translateY(4rem) scale(.7)}to{transform:translateY(-4rem) scale(1.1)}}
-@keyframes reinSchieben{from{opacity:0;transform:translateY(3rem)}to{opacity:1;transform:none}}
+@keyframes reinSchieben{from{transform:translateY(3rem)}to{transform:none}}
 @keyframes heldDrehen{from{transform:rotate(3deg)}to{transform:translateY(3rem) rotate(0deg)}}
 
 /* Zahlen-Leiste unter dem Kopfbereich der Startseite (Caroline 21.12.2026) */
@@ -317,7 +318,7 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
 .held-trio{max-width:34rem;min-height:30rem}
 .held-trio .geraet{width:min(15.5rem,44vw)}
 .held-trio .geraet.mitte{z-index:3;transform:rotate(0deg)}
-.held-trio .geraet.links,.held-trio .geraet.rechts{position:absolute;z-index:2;top:50%;left:50%;width:min(13rem,36vw);filter:saturate(.92)}
+.held-trio .geraet.links,.held-trio .geraet.rechts{position:absolute;z-index:2;top:50%;left:50%;width:min(13rem,36vw)}
 .held-trio .geraet.links{transform:translate(-112%,-46%) rotate(-9deg)}
 .held-trio .geraet.rechts{transform:translate(12%,-46%) rotate(9deg)}
 .held-trio .geraet.links .geraet-rand,.held-trio .geraet.rechts .geraet-rand{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 20px 40px rgba(10,20,40,.28)}
@@ -328,7 +329,6 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
 @keyframes faecher-links{from{transform:translate(-50%,-48%) rotate(0deg);opacity:0}}
 @keyframes faecher-rechts{from{transform:translate(-50%,-48%) rotate(0deg);opacity:0}}
 @keyframes auftauchen{from{transform:translateY(1.2rem);opacity:0}}
-@media (prefers-contrast: more){.held-trio .geraet.links,.held-trio .geraet.rechts{filter:none}}
 /* Bedienvideo im Handy */
 .geraet-rand video{position:relative;display:block;width:100%;height:auto;border-radius:2.4rem;border:.3rem solid #0B0D10;background:#fff}
 .geraet-rand .standbild{display:none}
