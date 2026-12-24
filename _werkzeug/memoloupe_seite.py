@@ -136,7 +136,7 @@ FAQ = [
     ("Was ist Memoloupe?", f"Memoloupe ist eine deutschsprachige App für iPhone und Android, mit der Sie Merktricks für den Alltag üben: für Einkaufslisten, Namen, Telefonnummern, Termine und mehr. Der Rabe Memo zeigt jeden Trick an einem Beispiel. Die tägliche Übung ist gratis. {PLUS_IST}, es gibt kein Abo, kein Konto und keine Werbung."),
     ("Ab wann gibt es Memoloupe?", "Bald im App Store und bei Google Play. Die App ist fast fertig und wird gerade getestet. Den Starttermin geben wir auf dieser Seite bekannt."),
     ("Was kostet Memoloupe?", f"Die tägliche Übung, mehrere ganze Kapitel, zwei Spiele und die erste Lektion jedes weiteren Kapitels sind gratis. Plus schaltet alle Lektionen frei. Sie zahlen einmal, ein Abo gibt es nicht. {PREIS_SATZ} In der Schweiz steht er in Franken."),
-    ("Brauche ich ein Konto oder Internet?", "Nein. Sie laden die App und fangen an. Alle Übungen laufen ohne Internet. Nur für den Kauf von Plus verbindet sich die App mit dem Store."),
+    ("Brauche ich ein Konto oder Internet?", "Nein. Sie laden die App und fangen an. Alle Übungen laufen ohne Internet. Nur beim Öffnen und beim Kauf fragt die App bei Google Play oder im App Store nach, ob Plus gekauft ist."),
     ("Wo liegen meine Listen und Namen?", 'Die App speichert sie auf Ihrem Gerät. Wir bekommen sie nicht zu sehen. Mehr dazu steht im <a href="datenschutz.html">Datenschutz</a>.'),
     ("Für wen ist Memoloupe?", "Für alle, die sich im Alltag oder im Beruf mehr merken möchten. Die Schrift ist groß, die Knöpfe sind breit und nichts läuft auf Zeit. Für Kinder ab 7 Jahren gibt es ein Kapitel mit Merkhilfen für das Einmaleins."),
     ("Was ist an Memoloupe anders als an anderen Gedächtnis-Apps?", "Sie üben mit Dingen, die Sie wirklich brauchen: mit Ihrer Einkaufsliste, mit den Namen Ihrer Bekannten, mit dem Weg durch Ihre Wohnung. Zu jeder Lektion gehört eine kleine Aufgabe für den echten Tag. Punkte, Ranglisten und Zeitlimits gibt es nicht."),
@@ -505,7 +505,7 @@ textseite("datenschutz.html", "Datenschutz: App und Webseite Memoloupe",
 <li>wann Sie die Probewoche gestartet haben und ob Sie Plus gekauft haben,</li>
 <li>wann die App Sie zuletzt um eine Rückmeldung oder eine Bewertung gebeten hat.</li>
 </ul>
-<p>Die App sendet diese Daten nicht an uns und nicht an andere Firmen. Sie enthält keine Analyse-Werkzeuge, keine Werbung und kein Werkzeug für Absturzberichte. Wenn Sie die App löschen, werden die Daten auf dem Gerät mitgelöscht.</p>
+<p>Die App sendet diese Daten nicht an uns und nicht an andere Firmen. Eine Verbindung ins Internet nutzt sie nur beim Öffnen und beim Kauf, um mit Google Play oder dem App Store zu sprechen (siehe Punkt 7). Sonst schickt sie von selbst nichts. Sie enthält keine Analyse-Werkzeuge, keine Werbung und kein Werkzeug für Absturzberichte. Wenn Sie die App löschen, werden die Daten auf dem Gerät mitgelöscht.</p>
 <p>Bitte tragen Sie keine echten PINs, Passwörter oder Kontonummern ein. Alle Zahlen in den Übungen sind ausgedacht.</p>
 
 <h2>3. Sicherung Ihres Handys bei Google oder Apple</h2>
@@ -519,7 +519,7 @@ textseite("datenschutz.html", "Datenschutz: App und Webseite Memoloupe",
 <p>Legen Sie ein Widget auf den Startbildschirm, liest es Daten der App auf Ihrem Gerät. Auch dabei wird nichts an uns gesendet.</p>
 
 <h2>6. Berechtigungen</h2>
-<p>Memoloupe verlangt keinen Zugriff auf Kamera, Mikrofon, Kontakte, Fotos oder Standort. Unter Android kann die App nach der Erlaubnis für Mitteilungen fragen, vibrieren und Ihre Erinnerung nach einem Neustart des Handys wieder einplanen.</p>
+<p>Memoloupe verlangt keinen Zugriff auf Kamera, Mikrofon, Kontakte, Fotos oder Standort. Unter Android kann die App nach der Erlaubnis für Mitteilungen fragen, vibrieren und Ihre Erinnerung nach einem Neustart des Handys wieder einplanen. Für den Kauf von Plus hat sie dort auch die Berechtigungen für Käufe, für das Internet und zum Prüfen der Verbindung.</p>
 
 <h2>7. Kauf von Plus</h2>
 <p>Plus kaufen Sie über Google Play oder den App Store. Die Zahlung läuft ganz über Google oder Apple. Wir erhalten von dort keine Zahlungsdaten wie Ihre Kartennummer. Beim Öffnen fragt die App den Store, ob es schon einen Kauf gibt, und merkt sich das auf Ihrem Gerät. So ist Plus auch auf einem neuen Handy wieder offen. Auf dem iPhone läuft auch die Probewoche über den App Store, als Gratis-Angebot für 0 €. Auf Android zählt die App die sieben Tage selbst. Der Store zeigt uns Verkäufe in Abrechnungen und Übersichten an, damit wir sie verbuchen und bei Fragen helfen können. Rechtsgrundlagen sind der Vertrag mit Ihnen und unsere Pflichten bei der Buchhaltung (Art. 6 Abs. 1 lit. b und c DSGVO). Für die Zahlung gelten die Datenschutzerklärungen von <a href="https://policies.google.com/privacy?hl=de">Google</a> und <a href="https://www.apple.com/legal/privacy/de-ww/">Apple</a>.</p>
