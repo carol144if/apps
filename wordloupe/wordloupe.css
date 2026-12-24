@@ -281,7 +281,7 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
   .app-reihe.gespiegelt .geraet{animation-name:reinDrehenGespiegelt}
   .app-reihe-bild .kreis{animation:kreisWachsen linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
   .app-reihe-text{animation:reinSchieben linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
-  .held-bild:not(.held-trio) .geraet{animation:heldDrehen linear both;animation-timeline:scroll(root);animation-range:0 60vh}
+  .held-bild .geraet{animation:heldDrehen linear both;animation-timeline:scroll(root);animation-range:0 60vh}
   .versprechen li{animation:reinSchieben linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
 }}
 @keyframes reinDrehen{from{transform:translateY(6rem) rotateY(-40deg) rotateX(12deg) rotateZ(8deg) scale(.9)}
@@ -314,21 +314,6 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
 .store-link svg,.store-hinweis svg{width:1.25rem;height:1.25rem;flex:none}
 .store-hinweis{display:flex;align-items:center;gap:.35rem;color:var(--leise);font-weight:600;font-size:1rem;margin:.25rem 0 0}
 .store-hinweis span{margin-left:.3rem}
-/* Kopfbereich mit drei Handys (Walda vorne, Wortlupe und Gärtnermond dahinter). Fächert sich beim Laden einmal sanft auf. */
-.held-trio{max-width:34rem;min-height:30rem}
-.held-trio .geraet{width:min(15.5rem,44vw)}
-.held-trio .geraet.mitte{z-index:3;transform:rotate(0deg)}
-.held-trio .geraet.links,.held-trio .geraet.rechts{position:absolute;z-index:2;top:50%;left:50%;width:min(13rem,36vw)}
-.held-trio .geraet.links{transform:translate(-112%,-46%) rotate(-9deg)}
-.held-trio .geraet.rechts{transform:translate(12%,-46%) rotate(9deg)}
-.held-trio .geraet.links .geraet-rand,.held-trio .geraet.rechts .geraet-rand{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 20px 40px rgba(10,20,40,.28)}
-@media (prefers-reduced-motion: no-preference){
-  .held-trio .geraet.links{animation:faecher-links .9s cubic-bezier(.2,.7,.2,1) both .15s}
-  .held-trio .geraet.rechts{animation:faecher-rechts .9s cubic-bezier(.2,.7,.2,1) both .15s}
-  .held-trio .geraet.mitte{animation:auftauchen .7s ease-out both}}
-@keyframes faecher-links{from{transform:translate(-50%,-48%) rotate(0deg);opacity:0}}
-@keyframes faecher-rechts{from{transform:translate(-50%,-48%) rotate(0deg);opacity:0}}
-@keyframes auftauchen{from{transform:translateY(1.2rem);opacity:0}}
 /* Bedienvideo im Handy */
 .geraet-rand video{position:relative;display:block;width:100%;height:auto;border-radius:2.4rem;border:.3rem solid #0B0D10;background:#fff}
 .geraet-rand .standbild{display:none}
@@ -343,16 +328,6 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
 @media (max-width:55.99rem){
   .held{padding:1.5rem 0 1rem}
   .held-raster{gap:1rem}
-  .held-trio{min-height:0;padding:1.5rem 0 2.5rem;max-width:24rem}
-  .held-trio::before{width:72%}
-  .held-trio .geraet.mitte{width:min(12.5rem,48vw)}
-  .held-trio .geraet.links,.held-trio .geraet.rechts{width:min(10.5rem,40vw)}
-  .held-trio .geraet.links{transform:translate(-104%,-46%) rotate(-8deg)}
-  .held-trio .geraet.rechts{transform:translate(4%,-46%) rotate(8deg)}
-  .held-trio .geraet-rand{padding:.4rem;border-radius:2.1rem}
-  .held-trio .geraet-rand::before{border-radius:1.9rem}
-  .held-trio .geraet-rand img{border-radius:1.6rem;border-width:.2rem}
-  .held-trio .insel{top:.95rem;height:1rem}
   .app-reihe{padding:3rem 0}
   .app-reihe-raster{gap:1.5rem}
   .app-reihe-bild{min-height:0}
@@ -383,3 +358,59 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
   .textbox{padding:1rem 1.1rem}
   .presse-kopf{padding-top:1.75rem}
 }
+
+/* Deutsche Startseite, schlicht (Caroline 24.12.2026): weiß, kurzer Titel, ein Motiv, sanfte Kacheln. Keine Effekte. */
+.start{--dunkel:#1E1E22;--grau:#46464D;background:#FFFFFF;color:#1E1E22;padding:1.6rem 0 2.5rem}
+.start h1{font-size:clamp(1.9rem,9.4vw,2.5rem);font-weight:600;line-height:1.14;letter-spacing:-.025em;text-align:center;margin:0 0 2rem}
+.start h1 span{display:block}
+.start-kacheln{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.start-kacheln .gross{grid-column:1/-1}
+.kachel{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:10.8rem;padding:1.1rem .5rem;
+  border-radius:1.75rem;text-align:center;text-decoration:none;color:inherit;background:var(--ton)}
+.kachel:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.kachel strong{display:block;color:var(--dunkel);font-size:1.25rem;font-weight:600;line-height:1.2}
+.kachel span{color:var(--grau);font-size:1.05rem;line-height:1.35}
+.kachel > img{border-radius:23%;margin-bottom:.85rem}
+.creme{--ton:#F6EEE4}.pfirsich{--ton:#F9E3D7}.kachel.himmel{--ton:#DFEAF8}.salbei{--ton:#E1EED9}.vanille{--ton:#FAEECB}
+.gross .kachel{padding:1.8rem 1rem 0;overflow:hidden}
+.gross strong{font-size:1.6rem}.gross .kachel-text span{font-size:1.15rem}
+.start-handy{display:block;width:13.25rem;height:20.5rem;margin-top:1.5rem;overflow:hidden;border:.38rem solid #1E1E22;border-bottom:0;border-radius:2.25rem 2.25rem 0 0}
+.start-handy img{display:block;width:100%;height:auto}
+@media (min-width:56rem){
+  .start{padding:3rem 0 4rem}
+  .start h1{font-size:clamp(3rem,5vw,4rem);margin-bottom:3.5rem}
+  .start h1 span{display:inline}
+  .start-kacheln{grid-template-columns:3.4fr 1fr 1fr;grid-template-rows:repeat(2,minmax(14rem,auto));gap:1.25rem}
+  .start-kacheln .gross{grid-column:1;grid-row:1/3}
+  .kachel{border-radius:2rem}
+  .gross .kachel{flex-direction:row;justify-content:space-around;align-items:stretch;gap:1.25rem;text-align:left;padding:3rem 2rem 0}
+  .gross .kachel-text{align-self:center;padding-bottom:3rem}
+  .gross strong{font-size:2.6rem;letter-spacing:-.02em;margin-bottom:.4rem}.gross .kachel-text span{font-size:1.3rem}
+  .start-handy{width:min(16.5rem,22vw);height:auto;max-height:27rem;margin-top:0;flex:none}
+  .start-handy img{margin-bottom:-60%}
+}
+@media (prefers-color-scheme: dark){.start{--dunkel:#F2F2F4;--grau:#CBCBD2;background:#121214;color:#F2F2F4}
+  .creme{--ton:#2B2723}.pfirsich{--ton:#33261F}.kachel.himmel{--ton:#1E2836}.salbei{--ton:#212C1D}.vanille{--ton:#302A19}
+  .start-handy{border-color:#000}}
+@media (prefers-contrast: more){.start{--grau:#111111}}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark){.start{--grau:#F0F0F0;background:#000}}
+@media (forced-colors: active){.kachel{border:2px solid LinkText}}
+/* Zahlen-Leiste unter dem Start: ruhig in Textfarbe statt Grün */
+.start + .kennzahlen strong,.start + .kennzahlen .kurz,.start + .kennzahlen li::before{color:var(--text)}
+/* Menü am Handy hinter einem Knopf (Deutsch, <details> ohne JavaScript) */
+.nur-schmal{display:none}
+@media (max-width:47.99rem){
+  .nur-breit{display:none}.nur-schmal{display:block}
+  .gruen .kopf .huelle{position:relative;flex-wrap:nowrap;padding-top:.4rem;padding-bottom:.4rem}
+  .menue{background:none;border:0;border-radius:0}
+  .menue summary{list-style:none;min-height:48px;padding:0 .25rem 0 1rem;font-weight:600}
+  .menue summary::-webkit-details-marker{display:none}
+  .menue[open] summary{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+  .menue nav{position:absolute;z-index:8;right:1rem;top:100%;min-width:13rem;background:var(--flaeche);border:1px solid var(--linie);border-radius:1.25rem;padding:.5rem 1.25rem;box-shadow:var(--schatten)}
+  .menue ul{display:block}
+  .menue nav a{display:flex;font-size:1.15rem;min-height:52px}
+}
+/* Auf der Startseite geht die Kopfleiste ohne Linie in den weißen Start über */
+.kopf:has(+ main > .start){background:#FFFFFF;border-bottom:0}
+@media (prefers-color-scheme: dark){.kopf:has(+ main > .start){background:#121214}}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark){.kopf:has(+ main > .start){background:#000}}
