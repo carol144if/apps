@@ -133,9 +133,9 @@ KAPITEL = [
     ("arzt", "Beim Arzt", "Drei Fragen mitnehmen und die Antworten behalten, auch wenn es schnell gehen muss."),
 ]
 FAQ = [
-    ("Was ist Memoloupe?", f"Memoloupe ist eine deutschsprachige App für iPhone und Android, mit der Sie Merktricks für den Alltag üben: für Einkaufslisten, Namen, Telefonnummern, Termine und mehr. Der Rabe Memo zeigt jeden Trick an einem Beispiel. Die tägliche Übung ist gratis. {PLUS_IST}, es gibt kein Abo, kein Konto und keine Werbung."),
+    ("Was ist Memoloupe?", f"Memoloupe ist eine deutschsprachige App für Gedächtnistraining auf iPhone und Android. Sie üben damit Merktricks für den Alltag: für Einkaufslisten, Namen, Telefonnummern, Termine und mehr. Der Rabe Memo zeigt jeden Trick an einem Beispiel. Die tägliche Übung ist gratis. {PLUS_IST}, es gibt kein Abo, kein Konto und keine Werbung."),
     ("Ab wann gibt es Memoloupe?", "Bald im App Store und bei Google Play. Die App ist fast fertig und wird gerade getestet. Den Starttermin geben wir auf dieser Seite bekannt."),
-    ("Was kostet Memoloupe?", f"Die tägliche Übung, mehrere ganze Kapitel, zwei Spiele und die erste Lektion jedes weiteren Kapitels sind gratis. Plus schaltet alle Lektionen frei. Sie zahlen einmal, ein Abo gibt es nicht. {PREIS_SATZ} In der Schweiz steht er in Franken."),
+    ("Was kostet Memoloupe?", f"Die tägliche Übung, drei ganze Kapitel, zwei Spiele und die erste Lektion jedes weiteren Kapitels sind gratis. Plus schaltet alle Lektionen frei. Sie zahlen einmal, ein Abo gibt es nicht. {PREIS_SATZ} In der Schweiz steht er in Franken."),
     ("Brauche ich ein Konto oder Internet?", "Nein. Sie laden die App und fangen an. Alle Übungen laufen ohne Internet. Nur beim Öffnen und beim Kauf fragt die App bei Google Play oder im App Store nach, ob Plus gekauft ist."),
     ("Wo liegen meine Listen und Namen?", 'Die App speichert sie auf Ihrem Gerät. Wir bekommen sie nicht zu sehen. Mehr dazu steht im <a href="datenschutz.html">Datenschutz</a>.'),
     ("Für wen ist Memoloupe?", "Für alle, die sich im Alltag oder im Beruf mehr merken möchten. Die Schrift ist groß, die Knöpfe sind breit und nichts läuft auf Zeit. Für Kinder ab 7 Jahren gibt es ein Kapitel mit Merkhilfen für das Einmaleins."),
@@ -239,8 +239,8 @@ start = f"""
 </div><img src="bilder/memo-froh-nacht.webp" alt="" width="900" height="900" loading="lazy"></div></div>
 <div class="plus-blatt"><div class="huelle">
 <div class="vergleich">
-<div><h3>Gratis</h3><ul class="haken"><li>Jeden Tag eine neue Übung mit fünf, sieben oder zehn Dingen</li><li>Meine Liste für Ihren echten Einkauf</li><li>Meine Namen für fünf Personen</li><li>Das ganze Kapitel Telefonnummern</li><li>Die erste Lektion in jedem weiteren Kapitel</li><li>Zwei Spiele: Paare finden und Koffer packen</li><li>Große Schrift, starker Kontrast und Sicherung als Datei</li></ul></div>
-<div><h3>Mit Plus</h3><ul class="haken"><li>Alle Kapitel mit allen Lektionen</li><li>Ihr eigener Merkweg, zum Beispiel durch Ihre Wohnung</li><li>Mischrunde mit Fragen aus allen Kapiteln</li><li>Meine Namen für beliebig viele Personen</li><li>Alle Lektionen, die später dazukommen</li></ul></div>
+<div><h3>Gratis</h3><ul class="haken"><li>Jeden Tag eine neue Übung mit fünf, sieben oder zehn Dingen</li><li>Eine eigene Liste mit zehn Dingen, zum Beispiel für den Einkauf</li><li>Meine Namen für fünf Personen</li><li>Die Kapitel Telefon, Notfall und „Was wirkt, was nicht“ ganz</li><li>Die erste Lektion in jedem weiteren Kapitel</li><li>Jede Woche eine Aufgabe für das echte Leben</li><li>Zwei Spiele: Paare finden und Koffer packen</li><li>Große Schrift, starker Kontrast und Sicherung als Datei</li></ul></div>
+<div><h3>Mit Plus</h3><ul class="haken"><li>Alle 21 Kapitel mit allen Lektionen, dazu die Mischrunde</li><li>Ihr eigener Merkpalast, zum Beispiel Ihre Wohnung</li><li>Bis zu zehn eigene Listen mit je 20 Dingen</li><li>Meine Namen für beliebig viele Personen</li><li>Längere Übungen mit 15 und 20 Dingen</li><li>Jeden Tag eine Aufgabe für das echte Leben</li><li>Drei Spiele mehr: Was fehlt?, Wo lag es? und Kategorien</li><li>Bis zu vier Personen auf einem Gerät, jede mit eigenem Bereich</li></ul></div>
 </div>
 <p class="klein">Sie möchten Plus erst ausprobieren? In der App können Sie sieben Tage lang alles testen. Es wird nichts abgebucht, und die Probewoche endet von selbst.</p>
 </div></div>
@@ -264,14 +264,14 @@ start = f"""
 <img src="bilder/gartenfeld.webp" alt="" width="2400" height="480" loading="lazy">
 </section>
 """
-app_ld = {"@type": "MobileApplication", "name": "Memoloupe", "operatingSystem": "Android, iOS", "applicationCategory": "EducationalApplication", "inLanguage": "de",
-          "url": DOMAIN + "/", "image": DOMAIN + "/bilder/teilen.png", "description": "Merktricks für den Alltag: Einkaufsliste, Namen, Telefonnummern und Termine. Ohne Abo, ohne Konto, ohne Werbung.",
+app_ld = {"@type": "MobileApplication", "name": "Memoloupe", "alternateName": "Memoloupe: Gedächtnistraining", "operatingSystem": "Android, iOS", "applicationCategory": "EducationalApplication", "inLanguage": "de",
+          "url": DOMAIN + "/", "image": DOMAIN + "/bilder/teilen.png", "description": "Gedächtnistraining mit Merktricks für den Alltag: Einkaufsliste, Namen, Telefonnummern und Termine. Ohne Abo, ohne Konto, ohne Werbung.",
           "offers": [{"@type": "Offer", "name": "Memoloupe", "price": "0", "priceCurrency": "EUR"}] + ([{"@type": "Offer", "name": "Plus, Einmalkauf", "price": PREIS.split("\u00a0")[0].replace(",", "."), "priceCurrency": "EUR"}] if PREIS else []),
           "publisher": {"@id": ORG["@id"]}, "author": AUTORIN}
 if PLAY or APPSTORE:
     app_ld["sameAs"] = [x for x in (PLAY, APPSTORE) if x]
-seite("index.html", "Memoloupe: Merktricks für den Alltag, App ohne Abo",
-      "Namen, Einkaufslisten und Telefonnummern im Kopf behalten: Memoloupe zeigt Merktricks für den Alltag. In großer Schrift, ohne Konto, ohne Abo, ohne Werbung.",
+seite("index.html", "Memoloupe: Gedächtnistraining für den Alltag",
+      "Namen, Einkaufslisten und Telefonnummern im Kopf behalten: Gedächtnistraining mit Merktricks für den Alltag. In großer Schrift, ohne Abo, ohne Werbung.",
       start, ld(app_ld) + ld(ORG) + ld({"@type": "WebSite", "name": "Memoloupe", "url": DOMAIN + "/", "inLanguage": "de", "publisher": {"@id": ORG["@id"]}}) + faq_ld(FAQ))
 
 
@@ -500,7 +500,7 @@ textseite("datenschutz.html", "Datenschutz: App und Webseite Memoloupe",
 <p>Die App merkt sich auf Ihrem Gerät:</p>
 <ul>
 <li>welche Übungen und Lektionen Sie gemacht haben, Ihre Ergebnisse und wann etwas zum Auffrischen dran ist,</li>
-<li>was Sie unter „Meine Liste“, „Meine Namen“ und „Mein Merkpalast“ eintragen,</li>
+<li>was Sie unter „Meine Liste“, „Meine Namen“ und „Mein Merkpalast“ eintragen, und wie Sie die Bereiche für weitere Personen nennen,</li>
 <li>Ihre Einstellungen, zum Beispiel hell oder dunkel und die Anzahl der Dinge,</li>
 <li>wann Sie die Probewoche gestartet haben und ob Sie Plus gekauft haben,</li>
 <li>wann die App Sie zuletzt um eine Rückmeldung oder eine Bewertung gebeten hat.</li>
@@ -515,7 +515,7 @@ textseite("datenschutz.html", "Datenschutz: App und Webseite Memoloupe",
 <p>Mit „Sicherung als Datei“ können Sie Ihre Daten selbst auf ein neues Handy mitnehmen. Die App erstellt die Datei auf Ihrem Gerät und öffnet das Teilen-Fenster. Sie entscheiden, wohin die Datei geht. Wir bekommen sie nicht. Die Datei ist nicht verschlüsselt, geben Sie sie darum nur an Stellen, denen Sie vertrauen.</p>
 
 <h2>5. Erinnerung und Widget</h2>
-<p>Die tägliche Erinnerung ist ab Werk ausgeschaltet. Wenn Sie sie einschalten, fragt Ihr Handy nach der Erlaubnis für Mitteilungen. Die Erinnerung wird direkt auf dem Gerät geplant, ohne Server. Sie nennt keine Namen und nichts aus Ihrer Liste. Sie können sie jederzeit in der App oder in den Einstellungen des Handys ausschalten.</p>
+<p>Erinnerung und Widgets gibt es zuerst auf Android. Die tägliche Erinnerung ist ab Werk ausgeschaltet. Wenn Sie sie einschalten, fragt Ihr Handy nach der Erlaubnis für Mitteilungen. Die Erinnerung wird direkt auf dem Gerät geplant, ohne Server. Sie nennt keine Namen und nichts aus Ihrer Liste. Sie können sie jederzeit in der App oder in den Einstellungen des Handys ausschalten.</p>
 <p>Legen Sie ein Widget auf den Startbildschirm, liest es Daten der App auf Ihrem Gerät. Auch dabei wird nichts an uns gesendet.</p>
 
 <h2>6. Berechtigungen</h2>
@@ -558,13 +558,13 @@ BOTS = "OAI-SearchBot ChatGPT-User GPTBot PerplexityBot Perplexity-User ClaudeBo
                                  + "".join(f"<url><loc>{adresse(s)}</loc><lastmod>{STAND_ISO}</lastmod></url>\n" for s in SEITEN) + "</urlset>\n")
 (WEB / "llms.txt").write_text(f"""# Memoloupe
 
-> Memoloupe ist eine deutschsprachige App für iPhone und Android, mit der man Merktricks für den Alltag übt: für Einkaufslisten, Namen, Telefonnummern, Termine und verlegte Dinge. Gratis nutzbar, Plus als Einmalkauf{f" für {PREIS}" if PREIS else ""}, ohne Abo, ohne Konto, ohne Werbung. {"" if PLAY else "Noch nicht erschienen, bald im App Store und bei Google Play."}
+> Memoloupe ist eine deutschsprachige App für Gedächtnistraining auf iPhone und Android. Man übt damit Merktricks für den Alltag: für Einkaufslisten, Namen, Telefonnummern, Termine und verlegte Dinge. Gratis nutzbar, Plus als Einmalkauf{f" für {PREIS}" if PREIS else ""}, ohne Abo, ohne Konto, ohne Werbung. {"" if PLAY else "Noch nicht erschienen, bald im App Store und bei Google Play."}
 
 Memoloupe ist eine App zum Lernen und kein Medizinprodukt. Entwickelt von Caroline Tomanik, Entwicklerin aus Österreich (Lupen-Apps, Immografik e.U.).
 
 ## Fakten
 - Figur: der Rabe Memo mit gelber Lupe
-- Inhalte: über 100 Lektionen, dazu jeden Tag eine neue Übung mit 5, 7 oder 10 Dingen
+- Inhalte: 21 Kapitel mit über 100 Lektionen, dazu jeden Tag eine neue Übung mit 5, 7 oder 10 Dingen (mit Plus auch 15 und 20)
 - Eigene Inhalte: eigene Einkaufsliste, eigene Namen, eigener Merkweg
 - Ohne Druck: kein Zeitlimit, keine Punkte, keine Strafe bei Pausen
 - Datenschutz: kein Konto, eigene Listen und Namen werden auf dem Gerät gespeichert, keine Werbung, keine Statistik
