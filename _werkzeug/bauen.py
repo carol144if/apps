@@ -13,7 +13,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 DOMAIN = "https://lupenapps.com"
 MAIL = "hallo@lupenapps.com"
-SUPPORT = "support@lupenapps.com"
+SUPPORT = "hallo@lupenapps.com"
 TELEFON = "+43 681 81816131"
 TELEFON_LINK = "+4368181816131"
 ALT_MAIL = "michcar.tom@gmail.com"
@@ -227,6 +227,14 @@ GALERIE = {
         "Auch dunkel, sanft für die Augen. Angenehm am Abend. Darunter das Rätsel im dunklen Modus.",
         "Mit Kauf auch ohne Internet. Einmal 5,99 Euro, kein Abo. Im Zug, im Garten, im Urlaub. Flugmodus? Kein Problem.",
     ],
+    "wordloupe": [
+        "A new puzzle every day. Same puzzle for everyone. Below, the start screen of the app.",
+        "Large letters. Easy to read. Tap first and last letter. Below, a puzzle with two words found.",
+        "No timer. No rush. Share your result. Below, the solved puzzle with the result to share.",
+        "Text as big as you like. Up to extra large. Below, the choice of three text sizes.",
+        "Easy on the eyes. Light or dark mode. Below, the puzzle in dark mode.",
+        "Collect a picture every day. Your album grows. Below, the album with the first picture.",
+    ],
     "zahlenlupe": [
         "Jeden Tag ein neues Sudoku. Ruhig, ohne Zeitdruck. Leicht, mittel oder knifflig. Darunter die Startseite der App.",
         "Große Zahlen, große Tasten. Feld antippen, Zahl antippen. Fertig.",
@@ -266,7 +274,9 @@ def symbol(name, klasse="symbol"):
 
 
 # Höhe der Handy-Fotos (Breite 540). Neue Fotos mit Statusleiste und Home-Leiste: 1288, Word Loupe noch alt: 1170.
-FOTO_HOEHE = {"wordloupe": 1170}
+THEMA_BLAU = {"wordloupe"}
+
+FOTO_HOEHE = {"wordloupe": 1282}
 
 
 def foto(name, hoch, alt, klasse="", dunkel_erlaubt=True):
@@ -339,7 +349,14 @@ def json_ld(daten):
 
 
 def url_von(pfad):
-    return DOMAIN + "/" + (pfad[:-10] if pfad.endswith("index.html") else pfad)
+    # Cloudflare Pages leitet /seite.html auf /seite und /ordner/index.html auf /ordner/ weiter (308).
+    # canonical, hreflang, og:url und Sitemap müssen auf die Endadresse zeigen, sonst meldet die
+    # Search Console „Duplikat – vom Nutzer nicht als kanonisch festgelegt“ bzw. „Seite mit Weiterleitung“.
+    if pfad.endswith("index.html"):
+        pfad = pfad[:-10]
+    elif pfad.endswith(".html"):
+        pfad = pfad[:-5]
+    return DOMAIN + "/" + pfad
 
 
 # ---------------------------------------------------------------------------
@@ -356,15 +373,20 @@ TEXTE = {
 # email_off: Cloudflare soll E-Mail-Adressen nicht verschleiern (das bräuchte JavaScript, die CSP verbietet Skripte).
 def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=None, daten=None, breit=False):
     versteckt = pfad.split("/")[0] in VERSTECKT
+    if pfad in EIGENE_PFADE:
+        return  # eigene Seite aus eigenem Skript (siehe EIGENE_PFADE)
     """Schreibt eine HTML-Seite. pfad relativ zur Wurzel, z. B. 'wortlupe/index.html'.
 
     andere: (sprache, pfad) der Seite in der anderen Sprache für hreflang.
     """
     tiefe = pfad.count("/")
     hoch = "../" * tiefe
+    # Word Loupe (Englisch) in Blau, damit sie sich klar von der grünen Wortlupe unterscheidet
+    thema = ' class="thema-blau"' if pfad.split("/")[0] in THEMA_BLAU else ""
     t = TEXTE[sprache]
     if sprache == "de":
         fuss = [(t["alle"], f"{hoch}index.html"), (t["impressum"], f"{hoch}impressum.html"),
+                ("Datenschutz", f"{hoch}datenschutz.html"),
                 (t["barriere"], f"{hoch}barrierefreiheit.html"), ("English", f"{hoch}en/index.html")]
     else:
         fuss = [(t["alle"], f"{hoch}en/index.html"), (t["impressum"], f"{hoch}en/legal.html"),
@@ -394,7 +416,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
     alt = ""
     if andere:
         a_spr, a_pfad = andere
-        a_url = DOMAIN + "/" + (a_pfad[:-10] if a_pfad.endswith("index.html") else a_pfad)
+        a_url = url_von(a_pfad)
         alt = (f'<link rel="alternate" hreflang="{sprache}" href="{kanon}">\n'
                f'<link rel="alternate" hreflang="{a_spr}" href="{a_url}">\n')
     meta_b = f'<meta name="description" content="{beschreibung}">\n' if beschreibung else ""
@@ -414,6 +436,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
     html = f"""<!doctype html>
 <html lang="{sprache}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="p:domain_verify" content="8ac6fca6f1a1fc43f9d83e2928c11206">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161B1D" media="(prefers-color-scheme: dark)">
@@ -422,7 +445,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
 {alt}{og}{ld}<link rel="icon" href="{hoch}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{hoch}favicon.png">
 <link rel="stylesheet" href="{hoch}stil.css?v={stil_version()}">
-</head><body>
+</head><body{thema}>
 <!--email_off-->
 <a class="skip" href="#inhalt">{t["skip"]}</a>
 {leiste}
@@ -641,8 +664,17 @@ def fragen_html(a):
     return "".join(f"<h3>{f}</h3><p>{t}</p>\n" for f, t in SEO[a["ordner"]]["fragen"])
 
 
+# Apps mit eigener, ausführlicher Startseite aus einem eigenen Skript (Hilfe/Datenschutz baut weiter dieses Skript):
+# wordloupe -> _werkzeug/wordloupe_seite.py
+EIGENE_SEITE = {"wordloupe"}
+# Einzelne Seiten aus eigenen Skripten: en/index.html -> _werkzeug/en_seite.py, wordloupe/index.html -> wordloupe_seite.py
+EIGENE_PFADE = {"index.html", "en/index.html", "wordloupe/index.html", "wortlupe/index.html", "zahlenlupe/index.html"}
+
+
 def app_seiten():
     for a in APPS:
+        if a["ordner"] in EIGENE_SEITE:
+            continue
         de = a["sprache"] == "de"
         seo = SEO[a["ordner"]]
         punkte = "".join(f"<li>{p}</li>" for p in a["punkte"])
@@ -683,8 +715,9 @@ def app_seiten():
             rest = rest.replace(knoepfe, "", 1)
             extra = ""
             if a["ordner"] in GALERIE:
-                extra = (f'<section class="app-galerie" aria-labelledby="galerie"><h2 id="galerie">So sieht {a["name"]} aus</h2>'
-                         f'{galerie(a["ordner"], "../")}</section>' + ohne_internet(a["ordner"], "../"))
+                ueber = f'So sieht {a["name"]} aus' if de else f'What {a["name"]} looks like'
+                extra = (f'<section class="app-galerie" aria-labelledby="galerie"><h2 id="galerie">{ueber}</h2>'
+                         f'{galerie(a["ordner"], "../")}</section>' + (ohne_internet(a["ordner"], "../") if de else ""))
             inhalt = (f'<div class="app-seite"><div class="app-kopf">{kopfteil}\n{knoepfe}</div>'
                       f'<div class="app-bild">{handy(a["ordner"], "../")}</div>'
                       f'<div class="app-text">{rest}</div></div>{extra}')
@@ -798,10 +831,10 @@ def hilfe_seiten():
 # Datenschutz
 # ---------------------------------------------------------------------------
 WEBSEITE_DE = """<h2>{nr}. Diese Webseite</h2>
-<p>Diese Webseite ist unter lupenapps.com über Cloudflare Pages erreichbar (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA) und unter der älteren Adresse carol144if.github.io/apps über GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeiten diese Anbieter technisch nötige Daten wie Ihre IP-Adresse, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Beide Anbieter sind nach dem EU-US Data Privacy Framework zertifiziert. Die Seite setzt keine Cookies, lädt nichts von fremden Servern und zählt keine Besuche. Mehr unter <a href="https://www.cloudflare.com/de-de/privacypolicy/">Cloudflares Datenschutzerklärung</a> und <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHubs Datenschutzerklärung</a>.</p>"""
+<p>Diese Webseite ist unter lupenapps.com über Cloudflare Pages erreichbar (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA) und unter der älteren Adresse carol144if.github.io/apps über GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeiten diese Anbieter technisch nötige Daten wie Ihre IP-Adresse, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Beide Anbieter sind nach dem EU-US Data Privacy Framework zertifiziert. Die Seite setzt keine Cookies. Für eine Besucherstatistik nutzen wir Cloudflare Web Analytics: ohne Cookies, ohne Speicherung auf Ihrem Gerät und ohne Profile, ausgewertet werden nur zusammengefasste Angaben wie aufgerufene Seite, Browser und Land. Mehr in der <a href="https://lupenapps.com/datenschutz">Datenschutzerklärung der Webseite</a>. Mehr unter <a href="https://www.cloudflare.com/de-de/privacypolicy/">Cloudflares Datenschutzerklärung</a> und <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHubs Datenschutzerklärung</a>.</p>"""
 
 WEBSEITE_EN = """<h2>{nr}. This website</h2>
-<p>This website is served at lupenapps.com by Cloudflare Pages (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA) and at the older address carol144if.github.io/apps by GitHub Pages (GitHub Inc., USA). When you visit, these providers process technically necessary data such as your IP address to deliver the page and protect it from attacks (Art. 6(1)(f) GDPR). Both providers are certified under the EU-US Data Privacy Framework. The site sets no cookies, loads nothing from other servers and does not count visits. More in <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>"""
+<p>This website is served at lupenapps.com by Cloudflare Pages (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA) and at the older address carol144if.github.io/apps by GitHub Pages (GitHub Inc., USA). When you visit, these providers process technically necessary data such as your IP address to deliver the page and protect it from attacks (Art. 6(1)(f) GDPR). Both providers are certified under the EU-US Data Privacy Framework. The site sets no cookies. For visitor statistics we use Cloudflare Web Analytics: no cookies, nothing stored on your device and no profiles; only aggregated data such as page visited, browser and country is evaluated. More in <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>"""
 
 
 def datenschutz_de():
@@ -855,7 +888,7 @@ def datenschutz_techniklupe():
 <p>Die {n} zeigt keine Werbung, verwendet keine Werbe-ID und zählt nicht mit, wie Sie die App benutzen.</p>
 
 <h2>6. Wenn Sie uns schreiben</h2>
-<p>Schreiben Sie uns eine E-Mail, verwenden wir Ihre Adresse und Ihre Nachricht nur, um Ihnen zu antworten (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen die E-Mail, wenn die Sache erledigt ist, spätestens nach 2 Jahren.</p>
+<p>Schreiben Sie uns eine E-Mail, verwenden wir Ihre Adresse und Ihre Nachricht nur, um Ihnen zu antworten und unsere Apps zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen die E-Mail, wenn die Sache erledigt ist, spätestens nach 2 Jahren.</p>
 
 {WEBSEITE_DE.format(nr=7)}
 
@@ -885,6 +918,20 @@ def datenschutz_en():
         crash_land = "chosen country and text size" if word else "chosen text size"
         kauf = "Remove ads" if word else "Play without adverts"
         wahl = "Privacy and ads" if word else "Privacy and adverts"
+        # Word Loupe: Game Center / Google Play Games und Widget (Featuring-Plan Dez. 2026)
+        plus = 1 if word else 0
+        zusatz2 = " If you use Google Play Games, a backup copy is also kept in your Play Games account (see section 7). Your phone’s own backup (iCloud or Google) may include it too, as with any app." if word else ""
+        spiele = """<h2>7. Game Center, Google Play Games and widgets</h2>
+<p>Word Loupe works fully without these services. They are optional and only use the account that is already on your phone.</p>
+<ul>
+<li><strong>Game Center (iPhone and iPad):</strong> If you are signed in to Game Center on your device, Word Loupe reports achievements (for example “first puzzle solved” or “7-day streak”) and your best streak and number of solved puzzles to the leaderboards. This happens quietly after you solve a puzzle; the app never opens a sign-in window by itself. Apple processes your Game Center name and these results under <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>. You can turn Game Center off at any time in your device settings.</li>
+<li><strong>Google Play Games (Android):</strong> When Google Play Games is available for Word Loupe, the app reports the same achievements and leaderboard values to your Play Games profile and keeps a backup copy of your progress there, so it moves with you to a new phone. Google processes this under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. You can manage or delete your Play Games profile in the Google Play Games settings.</li>
+<li><strong>What we receive:</strong> nothing. We cannot see your Game Center or Play Games name, your results or your backup.</li>
+<li><strong>Widgets:</strong> The home screen widget shows today’s puzzle and your streak. This data is shared only between the app and the widget on your own device and is not sent anywhere.</li>
+<li><strong>Legal basis:</strong> the performance of the app you use (Art. 6(1)(b) GDPR), at your own request when you use these device services.</li>
+</ul>
+
+""" if word else ""
         inhalt = f"""{kopf('symbol.png', 'Privacy policy', f'The “{n}” app for Android and iPhone')}
 <div class="kurz"><strong>In short:</strong> {n} needs no account and never asks for your name. Your progress stays on your phone. Anonymous statistics are only sent if you say yes. The app shows ads from Google. If you buy “{kauf}”, you pay through Google Play or the App Store, not to us.</div>
 
@@ -893,7 +940,7 @@ def datenschutz_en():
 <p>There is no data protection officer because none is required. If you have questions, just write to the email address above.</p>
 
 <h2>2. Your progress stays on your phone</h2>
-<p>{gespeichert} are stored only on your device. We have no access to them. If you delete the app, your progress is deleted too.</p>
+<p>{gespeichert} are stored only on your device. We have no access to them. If you delete the app, your progress is deleted too.{zusatz2}</p>
 
 <h2>3. Anonymous statistics (only if you say yes)</h2>
 <p>When you first start the app, it asks whether it may count anonymously. Without your yes, nothing is sent.</p>
@@ -931,21 +978,21 @@ def datenschutz_en():
 <h2>6. Purchase “{kauf}”</h2>
 <p>If you buy “{kauf}”, payment is handled entirely by Google Play or the Apple App Store. We receive no payment details and no name, only the confirmation that the purchase is valid. The app stores this confirmation on your device. The privacy policies of Google or Apple apply to the payment. The legal basis is the performance of the purchase contract (Art. 6(1)(b) GDPR).</p>
 
-<h2>7. If you write to us</h2>
+{spiele}<h2>{7 + plus}. If you write to us</h2>
 <p>If you send us an email, we use your address and your message only to reply to you (Art. 6(1)(f) GDPR). {'The email the app prepares already contains the app version and phone system so that we can help you better; you can delete this before sending. ' if word else ''}We delete the email once the matter is settled, at the latest after 2 years.</p>
 
-{WEBSEITE_EN.format(nr=8)}
+{WEBSEITE_EN.format(nr=8 + plus)}
 
-<h2>9. Children</h2>
+<h2>{9 + plus}. Children</h2>
 <p>{n} is intended for adults. We do not knowingly collect data from children.</p>
 
-<h2>10. Your rights</h2>
+<h2>{10 + plus}. Your rights</h2>
 <p>You have the right to access, correction, deletion, restriction of processing, data portability and objection. You can withdraw consent at any time. As we do not know who you are, please tell us on which day you switched on the statistics when you contact us about them.</p>
 <p>You can also complain to a data protection authority: in Austria the Datenschutzbehörde (<a href="https://www.dsb.gv.at">dsb.gv.at</a>), in the UK the Information Commissioner’s Office (<a href="https://ico.org.uk">ico.org.uk</a>), in Australia the OAIC (<a href="https://www.oaic.gov.au">oaic.gov.au</a>).</p>
 
-<h2>11. Changes</h2>
+<h2>{11 + plus}. Changes</h2>
 <p>If the app changes, we update this policy. The version on this page always applies.</p>
-<p class="leise">Last updated: {STAND_EN}</p>"""
+<p class="leise">Last updated: {"17 December 2026" if word else STAND_EN}</p>"""
         seite(f"{o}/privacy.html", f"Privacy policy – {n}", inhalt, "en",
               f"Privacy policy of the {n} app: which data the app uses and what choices you have.", bild=f"{o}/symbol.png")
 
@@ -1022,6 +1069,7 @@ def rechtliches():
     (WURZEL / "404.html").write_text(f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="p:domain_verify" content="8ac6fca6f1a1fc43f9d83e2928c11206">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>Seite nicht gefunden</title>
@@ -1037,7 +1085,13 @@ def rechtliches():
 
     (WURZEL / "app-ads.txt").write_text(
         f"google.com, {ADMOB_PUBLISHER}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
-    (WURZEL / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\nDisallow: /walda/reels/\n", encoding="utf-8")
+    # Suchmaschinen und KI-Suchdienste ausdrücklich erlauben (siehe Skill lupen-seo-ki-suche).
+    ki_bots = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot",
+               "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot"]
+    (WURZEL / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nDisallow: /walda/reels/\n\n"
+        + "".join(f"User-agent: {b}\n" for b in ki_bots) + "Allow: /\nDisallow: /walda/reels/\n\n"
+        + f"Sitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
 
     # Google-Bestätigungsdatei (google*.html) nicht in die Sitemap, sie muss aber liegen bleiben.
     import datetime
@@ -1045,7 +1099,14 @@ def rechtliches():
     seiten = sorted(p.relative_to(WURZEL).as_posix() for p in WURZEL.rglob("*.html")
                     if p.name != "404.html" and not p.name.startswith("google")
                     and p.relative_to(WURZEL).parts[0] not in VERSTECKT
-                    and not p.relative_to(WURZEL).as_posix().startswith(("_", ".")))
+                    and p.relative_to(WURZEL).parts[0] != "walda-merkt"  # noindex, bis die App im Store ist
+                    and not p.relative_to(WURZEL).as_posix().startswith(("_", "."))
+                    and "/neu/" not in p.relative_to(WURZEL).as_posix()  # Vorschauseiten (lupe_seiten.py, noindex)
+                    # Walda hat eigene Adresse + Sitemap (walda.lupenapps.com/sitemap.xml). Die Kopien unter
+                    # lupenapps.com/walda/ zeigen per canonical dorthin und gehören nicht in diese Sitemap.
+                    # Ausnahme: Datenschutz (diese Adresse steht in den Stores).
+                    and (p.relative_to(WURZEL).parts[0] != "walda"
+                         or p.relative_to(WURZEL).as_posix() == "walda/datenschutz.html"))
 
     def wichtig(s):
         if s in ("index.html", "en/index.html"):

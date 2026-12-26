@@ -64,3 +64,105 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
 .sonne{color:var(--sonne)}
 .bald{font-weight:600;font-size:18px;background:#fff;border:2px solid var(--linie);border-radius:16px;padding:14px 20px;display:inline-block;margin:30px 0 14px}
 footer a{display:inline-flex;align-items:center;min-height:48px}
+
+/* Echt wirkendes Handy wie auf der Startseite: Metallrand, Kamera-Insel, Seitentasten, leicht gedreht */
+.buehne{perspective:1400px}
+.geraet{position:relative;z-index:1;width:min(290px,70vw);transform:rotate(3deg)}
+.um .geraet{transform:rotate(-3deg)}
+.geraet-rand{position:relative;padding:.55rem;border-radius:3rem;
+  background:linear-gradient(135deg,#E9EDF2 0%,#9AA3AE 18%,#5B636D 45%,#C9CFD6 70%,#7D858F 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),-22px 30px 50px rgba(10,20,40,.35),-6px 8px 14px rgba(10,20,40,.25)}
+.geraet-rand::before{content:"";position:absolute;inset:.3rem;border-radius:2.75rem;background:#0B0D10}
+.geraet-rand img{position:relative;display:block;width:100%;height:auto;border-radius:2.4rem;border:.3rem solid #0B0D10}
+.insel{position:absolute;z-index:2;top:1.35rem;left:50%;width:31%;height:1.45rem;transform:translateX(-50%);border-radius:999px;background:#0B0D10}
+.geraet::before,.geraet::after{content:"";position:absolute;width:.32rem;border-radius:.2rem;background:linear-gradient(90deg,#5B636D,#B8BFC7)}
+.geraet::before{left:-.25rem;top:22%;height:3.2rem;box-shadow:0 4.2rem 0 #8C949E}
+.geraet::after{right:-.25rem;top:28%;height:5rem}
+@media (prefers-reduced-motion:reduce){.geraet{transform:rotate(2deg)}.um .geraet{transform:rotate(-2deg)}}
+@media (prefers-contrast:more){.geraet,.um .geraet{transform:none}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){
+  section.f .geraet{animation:reinDrehen linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+  section.f.um .geraet{animation-name:reinDrehenUm}
+  section.f .buehne:before{animation:kreisAuf linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+}}
+@keyframes reinDrehen{from{transform:translateY(80px) rotateY(-40deg) rotateX(14deg) rotateZ(6deg);opacity:.2}to{transform:rotate(3deg);opacity:1}}
+@keyframes reinDrehenUm{from{transform:translateY(80px) rotateY(40deg) rotateX(14deg) rotateZ(-6deg);opacity:.2}to{transform:rotate(-3deg);opacity:1}}
+@keyframes kreisAuf{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+
+/* Ratgeberseiten (gaertnermond/<thema>/) und Abschnitt Gartenwissen */
+.marke{display:flex;align-items:center;gap:14px;font-weight:700;font-size:22px;text-decoration:none;min-height:48px}
+.marke img{width:48px;height:48px;border-radius:12px}
+header.top nav a{display:inline-flex;align-items:center;min-height:48px}
+.artikel{max-width:760px;margin:0 auto;padding:10px 0 60px}
+.artikel h1{font-size:clamp(32px,4.6vw,48px)}
+.artikel h2{font-size:clamp(26px,3vw,32px);margin-top:44px}
+.artikel p,.artikel li{color:var(--leise);font-size:19px}
+.artikel p+p{margin-top:14px}
+.artikel ul,.artikel ol{padding-left:24px;margin-top:10px}
+.artikel li{margin-bottom:10px}
+.artikel li strong,.artikel p strong{color:var(--text)}
+.pfad{font-size:16px;padding-top:6px}
+.pfad a{display:inline-flex;align-items:center;min-height:48px}
+.autorin{font-size:16px!important;margin-bottom:18px}
+.artikel .einstieg{font-size:21px;color:var(--text)}
+.artikel .bald{font-size:18px;color:var(--text)}
+.artikel-bild{margin:40px 0 20px}
+.artikel .faq{padding:10px 0 20px}
+.schluss{background:var(--flieder);border-radius:28px;padding:32px;margin-top:40px}
+.schluss h2{margin-top:0}
+.schluss .btn{margin-top:18px}
+.themen{list-style:none;padding:0!important;display:grid;gap:12px}
+.themen li{margin:0}
+.themen a{display:flex;align-items:center;min-height:56px;padding:10px 20px;background:#fff;border:2px solid var(--linie);border-radius:16px;font-weight:600;color:var(--text)}
+.gartenwissen{max-width:780px;margin:0 auto;padding:20px 0 40px}
+.gartenwissen>p{color:var(--leise);margin-bottom:18px}
+
+/* Fußzeile mit Links, Pressebereich */
+footer nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+header.top nav{flex-wrap:wrap;justify-content:flex-end}
+.fakten{margin:10px 0 0}
+.fakten div{display:grid;grid-template-columns:12rem 1fr;gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--linie)}
+.fakten dt{font-weight:700}
+.fakten dd{margin:0;color:var(--leise)}
+.entwicklerin{display:grid;grid-template-columns:14rem 1fr;gap:28px;align-items:start}
+.entwicklerin img{width:100%;height:auto;border-radius:18px}
+.entwicklerin figcaption{font-size:16px;color:var(--leise);margin-top:6px}
+.symbol-link{display:inline-flex;align-items:center;gap:18px;min-height:56px}
+.symbol-link img{border-radius:26px}
+.galerie{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.galerie li{margin:0}
+.galerie a{display:block}
+.galerie img{width:100%;height:auto;border-radius:14px;border:1px solid var(--linie)}
+#english{margin-top:20px}
+@media (max-width:860px){.fakten div,.entwicklerin{grid-template-columns:1fr}.entwicklerin figure{max-width:16rem}.galerie{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){header.top nav{display:flex;gap:4px 18px;font-size:17px}header.top nav a:not(.immer){display:none}}
+.artikel-bild{margin:40px 0 70px}
+.artikel-bild:before{width:min(440px,100%);top:8%}
+header.top nav a.immer:last-child{border:2px solid var(--text);border-radius:40px;padding:0 16px}
+/* Monatsseiten (Mondkalender <Monat> 2027): Monatsraster mit Tagestyp */
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.monat{width:100%;border-collapse:separate;border-spacing:6px;margin:8px -6px 6px;table-layout:fixed}
+.monat caption{text-align:left;font-weight:600;font-size:16px;color:var(--leise);padding:0 6px 6px}
+.monat th{font-size:16px;color:var(--leise);font-weight:600;padding-bottom:2px}
+.monat abbr{text-decoration:none}
+.monat td{position:relative;border-radius:12px;background:#fff;border:2px solid var(--linie);padding:8px 8px 10px;vertical-align:top;height:84px}
+.monat td b{display:block;font-size:22px;line-height:1.2}
+.monat td:empty{background:none;border:0}
+.monat .typ{display:block;font-size:16px;font-weight:700;line-height:1.3;color:var(--leise)}
+.mond{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--text);vertical-align:middle}
+.mond.neu{background:var(--text)}.mond.voll{background:var(--sonne)}
+.monat .mond{position:absolute;top:9px;right:8px}
+.legende{list-style:none;padding:0!important;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:16px;margin:6px 0 10px}
+.legende li{display:flex;align-items:center;gap:8px}
+.legende li span:not(.mond){display:inline-block;width:20px;height:20px;border-radius:6px}
+.monate{display:flex;justify-content:space-between;gap:16px;margin:10px 0 0;font-weight:700}
+.monate a{display:inline-flex;align-items:center;min-height:48px}
+.monate .rechts{margin-left:auto}
+@media (max-width:600px){
+ .monat{border-spacing:3px;margin:8px -3px 6px}
+ .monat td{padding:5px 3px 6px;height:70px;border-radius:9px}
+ .monat td b{font-size:19px}
+ .monat .typ{font-size:13.5px;letter-spacing:-.01em}
+ .monat .mond{width:13px;height:13px;top:6px;right:4px;border-width:1.5px}
+}
+@media (max-width:480px){.punkte{grid-template-columns:1fr;gap:14px;padding:24px 0}}
