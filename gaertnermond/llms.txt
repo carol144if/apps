@@ -11,6 +11,7 @@ Der Mondkalender gibt überliefertes Gärtnerwissen wieder und ist keine wissens
 - Barrierefreiheit: große Schrift bis sehr groß, starke Kontraste, dunkle Ansicht, Vorlesen, VoiceOver und TalkBack
 - Datenschutz: kein Konto, keine eigenen Server, Pflanzen und Postleitzahl bleiben auf dem Handy
 - Preis: kostenlos mit Werbung; Gärtnermond Pro einmalig 7,99 € (kein Abo): keine Werbung, 14-Tage-Vorschau, Nachbarn-Check (welche Pflanzen sich vertragen), Monatsplan zum Ausdrucken. Die Extras lassen sich auch kostenlos mit einem kurzen Video freischalten.
+- Google Play (Android): https://play.google.com/store/apps/details?id=at.gaertnermond.app
 - Sprache: Deutsch
 - Kontakt: hallo@lupenapps.com
 
