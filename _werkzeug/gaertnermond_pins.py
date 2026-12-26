@@ -4,6 +4,7 @@
 Aufruf im Hauptordner:  python3 _werkzeug/gaertnermond_pins.py [Name …]
 Schreibt gaertnermond/pins/<name>.jpg. Braucht Node mit Playwright.
 Mondtage kommen aus MONDDATEN in gaertnermond_ratgeber.py, nie von Hand eintragen.
+Texte der Pins ab März 2027: gaertnermond_monate.py. Schreibt auch gaertnermond_pin-plan.json.
 """
 import datetime
 import json
@@ -29,10 +30,11 @@ body.nacht{background:#2E3166;color:#fff}
 header{background:#2E3166;color:#fff;padding:70px 64px 56px;position:relative}
 .pille{display:inline-block;background:#F3CC5C;color:#2E3166;font-weight:700;font-size:23px;letter-spacing:1.6px;padding:10px 24px;border-radius:30px;line-height:29px;text-transform:uppercase}
 h1{font-weight:700;font-size:75px;line-height:82px;margin-top:26px;letter-spacing:-.5px}
+.platz{float:right;width:124px;height:60px}
 h1 b{color:#F3CC5C}
-.kal h1{font-size:67px;line-height:71px;padding-right:130px}
+.lang h1{font-size:62px}
+.kal h1{font-size:67px;line-height:71px}
 .sichel{position:absolute;right:70px;top:64px;width:104px}
-.eng{padding-right:130px;display:block}
 .inhalt{position:absolute;left:64px;right:64px;bottom:190px;display:flex;flex-direction:column;justify-content:center;gap:30px}
 .karte{background:#fff;border:2px solid #E2DEEB;border-radius:28px;padding:40px 44px 42px}
 .karte.hell{background:#E9E7F7;border-color:#E9E7F7}
@@ -74,9 +76,9 @@ footer em{margin-left:auto;font-style:normal;font-weight:700;font-size:25px;back
 """
 
 
-def kopf(pille, titel, klasse=""):
+def kopf(pille, titel):
     """titel: **so** wird gelb."""
-    return f'<header class="{klasse}">{MOND}<span class="pille">{pille}</span><h1>{gelb(titel)}</h1></header>'
+    return f'<header>{MOND}<span class="pille">{pille}</span><h1><span class="platz"></span>{gelb(titel)}</h1></header>'
 
 
 def gelb(t):
@@ -96,7 +98,7 @@ def kalender(jahr, monat, hinweis):
     reihen = [zellen[i:i + 7] for i in range(0, len(zellen), 7)]
     tab = "".join("<tr>" + "".join(r) + "</tr>" for r in reihen)
     kopfzeile = "".join(f"<th>{w[:2]}</th>" for w in g.WOCHENTAGE)
-    return (f'<body class="kal">{kopf("Zum Merken", f"Mondkalender {g.MONATE[monat - 1]} {jahr}: **alle Aussaattage**")}'
+    return (f'<body class="kal{" lang" if len(g.MONATE[monat - 1]) > 7 else ""}">{kopf("Zum Merken", f"Mondkalender {g.MONATE[monat - 1]} {jahr}: **alle Aussaattage**")}'
             f'<table class="{"sechs" if len(reihen) > 5 else ""}"><tr>{kopfzeile}</tr>{tab}</table>'
             f'<div class="legende"><span><i></i>Neumond</span><span><i class="voll"></i>Vollmond</span></div>'
             f'<p class="hinweis">Nach überliefertem Gärtnerwissen. {hinweis}</p>')
@@ -121,12 +123,12 @@ def phasen(titel, monate, hinweis):
             t += (f'<div><small>{g.MONATE[m - 1]} {jahr}</small>' if art == "Neumond" else "<br>")
             t += f'<i class="{kl}"></i>{art}: {g.wochentag(jahr, m, tag)[:2]}, {tag}. {g.MONATE[m - 1]}'
         t += "</div>"
-    return f'<body class="nacht">{kopf("Mondphasen 2027", titel).replace(MOND, "")}<div class="phasen">{t}</div><p class="hinweis">{hinweis}</p>'
+    return f'<body class="nacht">{kopf("Mondphasen 2027", titel).replace(MOND, "").replace('<span class="platz"></span>', "")}<div class="phasen">{t}</div><p class="hinweis">{hinweis}</p>'
 
 
 def jahresliste(pille, titel, eintraege, hinweis):
     t = "".join(f"<div><small>{a}</small>{b}</div>" for a, b in eintraege)
-    return f'<body class="nacht">{kopf(pille, titel, "eng2")}<div class="liste" style="margin-top:0">{t}</div><p class="hinweis">{hinweis}</p>'
+    return f'<body class="nacht">{kopf(pille, titel)}<div class="liste" style="margin-top:0">{t}</div><p class="hinweis">{hinweis}</p>'
 
 
 FUSS = ('<footer><img src="SYMBOL"><div><strong>Gärtnermond</strong><span>Mondkalender-App · gratis</span></div>'
@@ -142,6 +144,57 @@ PINS = {
         "Nach der Überlieferung: zunehmender Mond für alles, was oben wächst, abnehmender Mond für Schnitt und Wurzeln."),
 }
 
+
+
+def neue_pins():
+    """Je Monat (März bis Dezember) vier Pins, dazu die Jahresübersicht. Liefert die Liste für Metricool."""
+    plan = [dict(datei="pin12_vollmond_2027", datum="2027-01-04T20:00:00", link=g.BASIS + "mondkalender-2027/",
+                 titel="Vollmond 2027: alle Termine mit Wochentag",
+                 alt="Liste aller zwölf Vollmonde 2027 mit Wochentag",
+                 text="Wann ist Vollmond 2027? Alle zwölf Termine mit Wochentag zum Merken, vom 22. Jänner bis zum 13. Dezember. "
+                      "Auf unserer Seite finden Sie auch alle Neumonde und die Aussaattage für jeden Monat. #Vollmond2027 #Vollmond #Mondkalender2027")]
+    PINS["pin12_vollmond_2027"] = lambda: jahresliste(
+        "Zum Merken", "Vollmond 2027: **alle Termine**",
+        [(g.MONATE[m - 1], f"{g.wochentag(2027, m, g.MONDDATEN[(2027, m)][2])[:2]}, {g.MONDDATEN[(2027, m)][2]}. {m}.") for m in range(1, 13)], "")
+    nr = 13
+    for m, d in g.MONATE_2027.items():
+        name, seite, werte = g.MONATE[m - 1], g.BASIS + g.monat_pfad(m) + "/", g.Platzhalter(2027, m)
+        f = lambda t, w=werte: t.format_map(w)  # noqa: E731
+        # Veröffentlicht wird vor dem Monat: Kalender 18. (zwei Monate vorher), Themen 28. und 10., „3 Dinge“ am 24.
+        vor2, vor1 = [(2027, m - 2), (2027, m - 1)]
+        termine = [f"{j}-{mo:02d}-{t:02d}T20:00:00" for (j, mo), t in ((vor2, 18), (vor2, 28), (vor1, 10), (vor1, 24))]
+        neu = " und ".join(f"{t}." for t in g.neumonde(2027, m))
+        voll = g.MONDDATEN[(2027, m)][2]
+        datei = f"pin{nr}_mondkalender_{g.monat_pfad(m).split('-')[1]}_2027"
+        PINS[datei] = lambda m=m, d=d: kalender(2027, m, d["hinweis"])
+        plan.append(dict(datei=datei, datum=termine[0], link=seite, titel=f"Mondkalender {name} 2027: alle Aussaattage für den Garten",
+                         alt=f"Mondkalender {name} 2027 mit Tagestyp für jeden Tag, Neumond {neu} und Vollmond {voll}. {name}",
+                         text=f"Mondkalender {name} 2027 zum Merken: alle Wurzel-, Blatt-, Blüten- und Fruchttage auf einen Blick. "
+                              f"Neumond ist am {neu} {name}, Vollmond am {voll}. {name}. {d['hinweis']} #Mondkalender2027 #Aussaatkalender #GärtnernNachDemMond"))
+        nr += 1
+        for termin, pin in zip(termine[1:], d["pins"], strict=True):
+            kurz, art, pille, *rest = pin
+            datei = f"pin{nr}_{kurz}"
+            if art == "zitat":
+                spruch, erklaerung, titel, text, thema = rest
+                PINS[datei] = lambda a=pille, b=spruch, c=erklaerung: zitat(a, b, c)
+                alt = f"Bauernregel: {spruch}"
+            else:
+                ueber, eintraege, titel, text, thema = rest
+                eintraege = [(a, f(b)) for a, b in eintraege]
+                hell = next((i for i, (a, _) in enumerate(eintraege) if "tage" in a.lower()), 2)
+                PINS[datei] = lambda a=pille, b=ueber, c=eintraege, h=hell: karten(a, b, c, h)
+                alt = ueber.replace("**", "") + ". " + "; ".join(f"{a}: {b}" for a, b in eintraege)
+            plan.append(dict(datei=datei, datum=termin, link=f"{g.BASIS}{thema}/" if thema else seite, titel=titel, alt=alt, text=f(text)))
+            nr += 1
+    for p in plan:
+        assert len(p["titel"]) <= 100 and len(p["text"]) <= 500 and len(p["alt"]) <= 500, p
+    assert len({p["datum"] for p in plan}) == len(plan)
+    return sorted(plan, key=lambda p: p["datum"])
+
+
+PLAN = neue_pins()
+
 JS = """
 const {chromium}=require('playwright');const fs=require('fs');
 (async()=>{const l=JSON.parse(fs.readFileSync(process.argv[2]));const b=await chromium.launch();
@@ -154,8 +207,8 @@ for(const [von,nach] of l){await p.goto('file://'+von);
    if(r.bottom>u-10)f.push(e.className+' ragt in die Fußleiste');if(r.right>1000||e.scrollWidth>e.clientWidth+1)f.push(e.className+' zu breit');}
   const i=document.querySelector('.inhalt');if(i&&i.scrollHeight>i.clientHeight+1)f.push('Karten zu hoch');
   const s=document.querySelector('.sichel');if(s){const m=s.getBoundingClientRect();const t=document.createRange();
-   for(const h of document.querySelectorAll('h1,blockquote')){t.selectNodeContents(h);for(const r of t.getClientRects())
-    if(r.right>m.left-6&&r.left<m.right&&r.top+12<m.bottom&&r.bottom>m.top)f.push('Titel berührt Mond');}}
+   for(const h of document.querySelectorAll('h1,blockquote')){const w=document.createTreeWalker(h,4);while(w.nextNode()){t.selectNodeContents(w.currentNode);for(const r of t.getClientRects())
+    if(r.right>m.left-6&&r.left<m.right&&r.top+12<m.bottom&&r.bottom>m.top)f.push('Titel berührt Mond');}}}
   return [...new Set(f)];});
  if(probleme.length){fehler++;console.log('PROBLEM',nach,probleme.join('; '));}
  await p.screenshot({path:nach,type:'jpeg',quality:90});}
@@ -178,4 +231,6 @@ def bauen(namen):
 
 
 if __name__ == "__main__":
+    # Titel, Texte und Termine für Metricool (Pinnwand „Gärtnermond“, Zeiten in Wien)
+    (WURZEL / "_werkzeug" / "gaertnermond_pin-plan.json").write_text(json.dumps(PLAN, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     sys.exit(bauen(sys.argv[1:] or list(PINS)))

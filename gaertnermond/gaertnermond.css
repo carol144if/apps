@@ -155,14 +155,20 @@ header.top nav a.immer:last-child{border:2px solid var(--text);border-radius:40p
 .legende{list-style:none;padding:0!important;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:16px;margin:6px 0 10px}
 .legende li{display:flex;align-items:center;gap:8px}
 .legende li span:not(.mond){display:inline-block;width:20px;height:20px;border-radius:6px}
+.jahr{width:100%;border-collapse:collapse;margin:8px 0 6px;background:#fff;border:2px solid var(--linie);border-radius:16px;font-size:19px}
+.jahr caption{text-align:left;font-weight:600;font-size:16px;color:var(--leise);padding:0 0 10px}
+.jahr th,.jahr td{text-align:left;padding:8px 12px;border-bottom:2px solid var(--linie)}
+.jahr tr:last-child>*{border-bottom:0}
+.jahr tbody th a{display:inline-flex;align-items:center;min-height:44px}
 .monate{display:flex;justify-content:space-between;gap:16px;margin:10px 0 0;font-weight:700}
 .monate a{display:inline-flex;align-items:center;min-height:48px}
 .monate .rechts{margin-left:auto}
 @media (max-width:600px){
- .monat{border-spacing:3px;margin:8px -3px 6px}
- .monat td{padding:5px 3px 6px;height:70px;border-radius:9px}
+ .monat{border-spacing:3px;margin:8px -14px 6px;width:calc(100% + 28px)}
+ .monat caption{padding-left:14px}
+ .monat td{padding:5px 0 6px 3px;height:70px;border-radius:9px}
  .monat td b{font-size:19px}
- .monat .typ{font-size:13.5px;letter-spacing:-.01em}
+ .monat .typ{font-size:clamp(12px,3.4vw,13.5px);letter-spacing:-.03em}
  .monat .mond{width:13px;height:13px;top:6px;right:4px;border-width:1.5px}
 }
 @media (max-width:480px){.punkte{grid-template-columns:1fr;gap:14px;padding:24px 0}}
