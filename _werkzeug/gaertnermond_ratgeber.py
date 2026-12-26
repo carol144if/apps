@@ -45,12 +45,14 @@ def store_teil(schluss=False):
 
 
 # Monatsseiten „Mondkalender <Monat> 2027“: Tage aus der App (lib/garten/mond.dart, mondTag), nicht von Hand
-# rechnen. Neue Monate: Dart-Test test/_storyboard/monat_test.dart im App-Repo laufen lassen und hier eintragen.
+# rechnen. Neue Monate: _werkzeug/gaertnermond_mondtage.dart laufen lassen (Aufruf steht dort) und hier eintragen.
+# Immer in der Zeitzone Europe/Vienna rechnen, nie in UTC: sonst rutschen Mondphasen kurz nach Mitternacht
+# auf den Vortag (Vollmond 21. Februar 2027 um 0:24 Uhr) und einzelne Tagestypen stimmen nicht mit der App überein.
 TYPEN = {"W": ("wurzel", "Wurzel"), "B": ("blatt", "Blatt"), "L": ("bluete", "Blüte"), "F": ("frucht", "Frucht")}
 MONDDATEN = {
     # Monat: (Tagestypen ab dem 1., Neumond-Tag, Vollmond-Tag)
-    (2027, 1): ("BBBFFWWWLLBBBFFWWLLBBFFWWLLLBBF", 7, 22),
-    (2027, 2): ("FFWWLLLBBFFWWWLLBBFFWWLLBBFF", 6, 20),
+    (2027, 1): ("BBBFFWWWLLBBBFFWWLLBBFFWWWLLBBF", 7, 22),
+    (2027, 2): ("FFWWLLLBBFFWWWLLBBFFWWLLBBFF", 6, 21),
 }
 WOCHENTAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 
@@ -336,11 +338,11 @@ SEITEN += [
         "kurz": "Mondkalender Februar 2027",
         "monat": F, "voriger": ("mondkalender-jaenner-2027", "Jänner 2027"),
         "titel": "Mondkalender Februar 2027: Aussaattage im Garten | Gärtnermond",
-        "beschreibung": "Mondkalender für den Garten im Februar 2027: Neumond am 6., Vollmond am 20. Februar, gute Tage zum Vorziehen von Paprika und Chili und für den Obstbaumschnitt.",
+        "beschreibung": "Mondkalender für den Garten im Februar 2027: Neumond am 6., Vollmond am 21. Februar, gute Tage zum Vorziehen von Paprika und Chili und für den Obstbaumschnitt.",
         "h1": "Mondkalender Februar 2027: Aussaattage nach dem Mond",
-        "einstieg": f"Im Februar 2027 ist Neumond am Samstag, 6. Februar, und Vollmond am Samstag, 20. Februar. "
+        "einstieg": f"Im Februar 2027 ist Neumond am Samstag, 6. Februar, und Vollmond am Sonntag, 21. Februar. "
                     f"Fruchttage zum Vorziehen von Paprika, Chili und Auberginen auf der warmen Fensterbank sind der {tage_text(tage_von(*F, 'F'), 'Februar')}. "
-                    f"Obstbäume schneidet man nach der Überlieferung bei abnehmendem Mond, also vom 1. bis 5. und vom 21. bis 28. Februar.",
+                    f"Obstbäume schneidet man nach der Überlieferung bei abnehmendem Mond, also vom 1. bis 5. und vom 22. bis 28. Februar.",
         "bild": ("02_kalender.webp", "Mondkalender in der App Gärtnermond mit Wochenübersicht und Tagestyp"),
         "abschnitte": [
             ("Die besten Tage im Februar", [
@@ -350,8 +352,8 @@ SEITEN += [
                 f'<li><strong>Blütentage</strong> ({tage_text(tage_von(*F, "L"))}): Clematis je nach Sorte zurückschneiden, Blumen fürs Frühjahr planen.</li></ul>',
             ]),
             ("Neumond und Vollmond im Februar 2027", [
-                "Neumond ist am <strong>Samstag, 6. Februar</strong>, Vollmond am <strong>Samstag, 20. Februar</strong>. "
-                "Vom 7. bis 19. Februar nimmt der Mond zu, vom 1. bis 5. und vom 21. bis 28. Februar nimmt er ab.",
+                "Neumond ist am <strong>Samstag, 6. Februar</strong>, Vollmond am <strong>Sonntag, 21. Februar</strong>. "
+                "Vom 7. bis 20. Februar nimmt der Mond zu, vom 1. bis 5. und vom 22. bis 28. Februar nimmt er ab.",
                 "Für den Rückschnitt gilt der abnehmende Mond als gute Zeit: Obstbäume an frostfreien Tagen auslichten, Weinreben zurückschneiden, bevor der Saft steigt, und bei Herbsthimbeeren alle Ruten bodennah abschneiden.",
             ]),
             ("Lichtmess am 2. Februar", [
@@ -369,9 +371,9 @@ SEITEN += [
             ]),
         ],
         "fragen": [
-            ("Wann ist Vollmond im Februar 2027?", "Vollmond ist am Samstag, 20. Februar 2027. Neumond ist am Samstag, 6. Februar 2027."),
+            ("Wann ist Vollmond im Februar 2027?", "Vollmond ist am Sonntag, 21. Februar 2027. Neumond ist am Samstag, 6. Februar 2027."),
             ("Wann soll ich 2027 Paprika und Chili vorziehen?", f"Paprika und Chili zieht man ab Februar auf dem warmen, hellen Fensterbrett vor. Nach dem Mondkalender passen die Fruchttage: {tage_text(tage_von(*F, 'F'), 'Februar 2027')}."),
-            ("Wann schneide ich im Februar 2027 die Obstbäume nach dem Mond?", "Bei abnehmendem Mond, also vom 1. bis 5. und vom 21. bis 28. Februar 2027, und nur an frostfreien Tagen. Besonders gut passen dabei die Fruchttage 1., 2., 27. und 28. Februar."),
+            ("Wann schneide ich im Februar 2027 die Obstbäume nach dem Mond?", "Bei abnehmendem Mond, also vom 1. bis 5. und vom 22. bis 28. Februar 2027, und nur an frostfreien Tagen. Besonders gut passen dabei die Fruchttage 1., 2., 27. und 28. Februar."),
         ],
     },
 ]
