@@ -436,7 +436,8 @@ def seite(s):
     teile.append(f'<div class="vorbestellen-kurz"><p><strong>Jetzt vorbestellen.</strong> Walda kommt am 1. Januar 2027, kostenlos und ohne Werbung.</p>{STORE_KNOEPFE}</div>\n')
     if s.get("bild"):
         datei, alt, farbe = s["bild"]
-        teile.append(f'<div class="buehne {farbe} ratgeber-bild"><img src="../bilder/{datei}" alt="{e(alt)}" width="480" height="860" loading="eager"></div>\n')
+        breite, hoehe = (900, 1600) if datei.startswith("neu-") else (600, 1000)
+        teile.append(f'<div class="buehne {farbe} ratgeber-bild"><img src="../bilder/{datei}" alt="{e(alt)}" width="{breite}" height="{hoehe}" loading="eager"></div>\n')
     if s.get("vorlagen"):
         teile.append(vorlagen_html())
     teile += [abschnitt_html(ueber, absaetze) for ueber, absaetze in abschnitte]
