@@ -2,11 +2,12 @@
 """Gärtnermond-Ratgeberseiten (lupenapps.com/gaertnermond/<thema>/) für Google und KI-Suche.
 
 Jede Seite beantwortet eine echte Suchfrage im ersten Satz, zeigt ein Bild aus der App,
-hat Fragen und Antworten (schema.org FAQPage) und einen Hinweis zum Store-Start.
+hat Fragen und Antworten (schema.org FAQPage) und einen Hinweis auf die App.
 Aufruf im Hauptordner:  python3 _werkzeug/gaertnermond_ratgeber.py
 Schreibt gaertnermond/<thema>/index.html. Danach python3 _werkzeug/bauen.py für die Sitemap.
 
-Am Store-Start: PLAY und APPSTORE eintragen, dann erscheinen Store-Knöpfe statt des Hinweises.
+Die Store-Knöpfe stehen nur auf gaertnermond/index.html (Abschnitt „laden“, von Hand gepflegt).
+Diese Seiten hier verlinken dorthin und müssen zum Store-Start nicht geändert werden.
 Neue Seite: in SEITEN eintragen, auf gaertnermond/index.html (Abschnitt „Gartenwissen“)
 und in gaertnermond/llms.txt verlinken.
 Der Mondkalender ist überliefertes Gärtnerwissen, keine Wissenschaft: so formulieren.
@@ -18,8 +19,6 @@ import pathlib
 
 WURZEL = pathlib.Path(__file__).resolve().parent.parent / "gaertnermond"
 BASIS = "https://lupenapps.com/gaertnermond/"
-PLAY = ""      # z. B. https://play.google.com/store/apps/details?id=...
-APPSTORE = ""  # https://apps.apple.com/app/id6842170813 (erst ab Store-Start)
 
 ERSCHIENEN = "2026-12-15"
 STAND = datetime.date.today()
@@ -34,14 +33,12 @@ APP = {"@type": "MobileApplication", "name": "Gärtnermond – Mondkalender", "u
 
 
 def store_teil(schluss=False):
-    if PLAY and APPSTORE:
-        return (f'<div class="btns"><a class="btn" href="{APPSTORE}">Im App Store laden</a>'
-                f'<a class="btn hell" href="{PLAY}">Bei Google Play laden</a></div>')
+    """Hinweis auf die App, zeitlos: Die Store-Knöpfe stehen nur auf der Startseite (../#laden)."""
     if schluss:
-        return ('<p>Gärtnermond erscheint im Jänner 2027 kostenlos bei Google Play und im App Store, '
-                'für Deutschland, Österreich und die Schweiz.</p><p><a class="btn" href="../">Mehr über Gärtnermond</a></p>')
-    return ('<p class="bald">Gärtnermond erscheint im Jänner 2027, kostenlos für Android und iPhone. '
-            '<a href="../">Mehr über die App</a></p>')
+        return ('<p>Gärtnermond ist kostenlos, für iPhone, iPad und Android, in Deutschland, Österreich '
+                'und der Schweiz.</p><p><a class="btn" href="../">Gärtnermond ansehen</a></p>')
+    return ('<p class="bald">Gärtnermond ist die kostenlose App dazu, für iPhone, iPad und Android. '
+            '<a href="../">Gärtnermond ansehen</a></p>')
 
 
 # Monatsseiten „Mondkalender <Monat> 2027“: Tage aus der App (lib/garten/mond.dart, mondTag), nicht von Hand
@@ -572,7 +569,7 @@ def presse():
 <h2 id="press-en">Press kit in English</h2>
 <h3>About Gärtnermond</h3>
 <p>Gärtnermond (“Gardener’s Moon”) is a garden and moon calendar app in German. Every morning it shows what to do in the garden, on the balcony or the terrace: sow, plant, water or harvest. It combines the traditional lunar gardening calendar with the user’s own plants and the local weather, plus well-known German weather lore, each briefly explained. It is honest about it: the moon calendar is tradition, not science.</p>
-<p>Gärtnermond is coming in January 2027 for iPhone, iPad and Android in Germany, Austria, Switzerland and Luxembourg. Free with ads; Gärtnermond Pro is a one-time purchase of €7.99, no subscription. No account, all data stays on the device.</p>
+<p>Launch: January 2027, for iPhone, iPad and Android in Germany, Austria, Switzerland and Luxembourg. Free with ads; Gärtnermond Pro is a one-time purchase of €7.99, no subscription. No account, all data stays on the device.</p>
 <h3>The developer</h3>
 <p>Gärtnermond is made by Caroline Tomanik, an independent app developer from Austria. Her Loupe Apps (Lupen-Apps) are calm, easy-to-read apps, mainly for people aged 50 and over: big text, simple handling, no sign-in.</p>
 <p>All texts, photos and images on this page may be used freely for coverage of Gärtnermond.</p>
