@@ -17,6 +17,8 @@ import html
 import json
 import pathlib
 
+from gaertnermond_monate import MONATE_2027
+
 WURZEL = pathlib.Path(__file__).resolve().parent.parent / "gaertnermond"
 BASIS = "https://lupenapps.com/gaertnermond/"
 
@@ -47,11 +49,40 @@ def store_teil(schluss=False):
 # auf den Vortag (Vollmond 21. Februar 2027 um 0:24 Uhr) und einzelne Tagestypen stimmen nicht mit der App überein.
 TYPEN = {"W": ("wurzel", "Wurzel"), "B": ("blatt", "Blatt"), "L": ("bluete", "Blüte"), "F": ("frucht", "Frucht")}
 MONDDATEN = {
-    # Monat: (Tagestypen ab dem 1., Neumond-Tag, Vollmond-Tag)
+    # Monat: (Tagestypen ab dem 1., Neumond-Tag oder -Tage, Vollmond-Tag)
     (2027, 1): ("BBBFFWWWLLBBBFFWWLLBBFFWWWLLBBF", 7, 22),
     (2027, 2): ("FFWWLLLBBFFWWWLLBBFFWWLLBBFF", 6, 21),
+    (2027, 3): ("FWWWLLBBFFFWWLLBBFFWWLLLBBFFWWW", 8, 22),
+    (2027, 4): ("LLBBBFFWWLLBBFFFWWLLBBFFFWWLLL", 7, 21),
+    (2027, 5): ("BBFFWWWLLBBFFWWLLBBBFFWWWLLBBBF", 6, 20),
+    (2027, 6): ("FWWLLBBFFWWLLLBBFFWWWLLBBBFFWW", 4, 19),
+    (2027, 7): ("LLBBFFWWWLLBBFFFWWLLLBBFFFWWLLB", 4, 18),
+    (2027, 8): ("BFFWWLLBBFFFWWLLLBBFFFWWLLBBFFW", (2, 31), 17),
+    (2027, 9): ("WLLBBBFFWWWLLBBBFFWWLLLBBFFWWL", 30, 16),
+    (2027, 10): ("LBBFFWWWLLBBBFFWWWLLBBFFWWLLBBF", 29, 15),
+    (2027, 11): ("FFWWLLLBBFFFWWLLBBFFWWLLLBBFFW", 28, 14),
+    (2027, 12): ("WWLLBBBFFWWLLBBFFWWWLLBBFFWWWLL", 27, 13),
 }
 WOCHENTAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+
+
+def neumonde(jahr, monat):
+    neu = MONDDATEN[(jahr, monat)][1]
+    return neu if isinstance(neu, tuple) else (neu,)
+
+
+def mond_tage(jahr, monat):
+    """({zunehmende Tage}, {abnehmende Tage}), ohne die Tage von Neumond und Vollmond selbst."""
+    typen, _, voll = MONDDATEN[(jahr, monat)]
+    wechsel = {t: "zu" for t in neumonde(jahr, monat)} | {voll: "ab"}
+    stand = "ab" if wechsel[min(wechsel)] == "zu" else "zu"
+    tage = {"zu": [], "ab": []}
+    for t in range(1, len(typen) + 1):
+        if t in wechsel:
+            stand = wechsel[t]
+        else:
+            tage[stand].append(t)
+    return tage["zu"], tage["ab"]
 
 
 def tage_von(jahr, monat, kuerzel):
@@ -87,7 +118,7 @@ def kalender(jahr, monat):
         tag = i + 1
         klasse, wort = TYPEN[k]
         mond = ""
-        if tag == neu:
+        if tag in neumonde(jahr, monat):
             mond = '<span class="mond neu" aria-hidden="true"></span><span class="nur-vorlesen">, Neumond</span>'
         elif tag == voll:
             mond = '<span class="mond voll" aria-hidden="true"></span><span class="nur-vorlesen">, Vollmond</span>'
@@ -376,6 +407,126 @@ SEITEN += [
 ]
 
 
+class Platzhalter(dict):
+    """Setzt {F}, {Lab}, {F>15}, {ab} … in den Texten aus gaertnermond_monate.py ein."""
+
+    def __init__(self, jahr, monat):
+        super().__init__()
+        self.jm = (jahr, monat)
+        self.zu, self.ab = mond_tage(jahr, monat)
+
+    def __missing__(self, k):
+        if k in ("zu", "ab"):
+            tage = getattr(self, k)
+        else:
+            tage = tage_von(*self.jm, k[0])
+            if k[1:] in ("zu", "ab"):
+                tage = [t for t in tage if t in getattr(self, k[1:])]
+            elif k[1:2] == ">":
+                tage = [t for t in tage if t > int(k[2:])]
+        assert tage, (self.jm, k)
+        return tage_text(tage, MONATE[self.jm[1] - 1])
+
+
+def monat_pfad(monat):
+    return f"mondkalender-{MONATE[monat - 1].lower().replace('ä', 'ae')}-2027"
+
+
+def von_bis(tage):
+    """[1..6, 23..31] -> 'vom 1. bis 6. und vom 23. bis 31.'"""
+    reihen = []
+    for t in tage:
+        if reihen and t == reihen[-1][1] + 1:
+            reihen[-1][1] = t
+        else:
+            reihen.append([t, t])
+    return " und ".join(f"am {a}." if a == b else f"vom {a}. bis {b}." for a, b in reihen)
+
+
+def monatsseite(monat):
+    d, jm, name = MONATE_2027[monat], (2027, monat), MONATE[monat - 1]
+    werte = Platzhalter(*jm)
+    def f(t):
+        return t.format_map(werte)
+    voll = MONDDATEN[jm][2]
+    neu_kurz = " und ".join(f"{t}." for t in neumonde(*jm))
+    neu_lang = " und am ".join(f"{wochentag(*jm, t)}, {t}. {name}" for t in neumonde(*jm))
+    voll_lang = f"{wochentag(*jm, voll)}, {voll}. {name}"
+    zu, ab = mond_tage(*jm)
+    listen = "".join(f"<li><strong>{art}</strong> ({tage_text(tage_von(*jm, k))}): {f(d[k])}</li>"
+                     for k, art in (("F", "Fruchttage"), ("W", "Wurzeltage"), ("B", "Blatttage"), ("L", "Blütentage")))
+    s = {
+        "pfad": monat_pfad(monat), "kurz": f"Mondkalender {name} 2027", "monat": jm, "erschienen": "2026-12-26",
+        "voriger": (monat_pfad(monat - 1), f"{MONATE[monat - 2]} 2027"),
+        "titel": f"Mondkalender {name} 2027 für den Garten | Gärtnermond",
+        "beschreibung": f"Mondkalender {name} 2027: Neumond am {neu_kurz}, Vollmond am {voll}. {name}. Dazu {d['beschreibung']}",
+        "h1": f"Mondkalender {name} 2027: Garten nach dem Mond",
+        "einstieg": f"Im {name} 2027 ist Neumond am {neu_lang}. Vollmond ist am {voll_lang}. {f(d['kern'])}",
+        "bild": ("02_kalender.webp", ""),
+        "abschnitte": [
+            (f"Die besten Tage im {name}", [f"<ul>{listen}</ul>"]),
+            (f"Neumond und Vollmond im {name} 2027", [
+                f"Neumond ist am <strong>{neu_lang.replace(' und am ', '</strong> und am <strong>')}</strong>, Vollmond am <strong>{voll_lang}</strong>. "
+                f"Zunehmender Mond ist {von_bis(zu)} {name}, abnehmender Mond {von_bis(ab)} {name}.",
+                "Nach der Überlieferung wächst bei zunehmendem Mond alles Oberirdische besonders gut. Der abnehmende Mond gilt als gute Zeit für Wurzelgemüse, Rückschnitt und Unkrautjäten.",
+                'Alle Termine: <a href="../mondkalender-2027/">Vollmond und Neumond 2027 auf einen Blick</a>.',
+            ]),
+            *[(u, [f(a) for a in absaetze]) for u, absaetze in d["extra"]],
+            (f"Was im {name} im Garten dran ist", [
+                f"<strong>Im Garten:</strong> {d['garten']}", f"<strong>Auf Balkon und Terrasse:</strong> {d['balkon']}"]),
+            SO_RECHNET,
+        ],
+        "fragen": [
+            (f"Wann ist Vollmond im {name} 2027?", f"Vollmond ist am {voll_lang} 2027. Neumond ist am {neu_lang} 2027."),
+            *[(q, f(a)) for q, a in d["fragen"]],
+        ],
+    }
+    if monat < 12:
+        s["naechster"] = (monat_pfad(monat + 1), f"{MONATE[monat]} 2027")
+    return s
+
+
+SO_RECHNET = SEITEN[-1]["abschnitte"][-1]
+SEITEN[-1]["naechster"] = (monat_pfad(3), "März 2027")
+SEITEN += [monatsseite(m) for m in MONATE_2027]
+
+
+def jahrestabelle():
+    zeilen = "".join(
+        f'<tr><th scope="row"><a href="../{monat_pfad(m)}/">{MONATE[m - 1]}</a></th>'
+        f'<td>{"<br>".join(f"{wochentag(2027, m, t)[:2]}, {t}." for t in neumonde(2027, m))}</td>'
+        f'<td>{wochentag(2027, m, MONDDATEN[(2027, m)][2])[:2]}, {MONDDATEN[(2027, m)][2]}.</td></tr>' for m in range(1, 13))
+    return ('<table class="jahr"><caption>Neumond und Vollmond 2027. Ein Tipp auf den Monat öffnet alle Tage.</caption>'
+            '<thead><tr><th scope="col">Monat</th><th scope="col">Neumond</th><th scope="col">Vollmond</th></tr></thead>'
+            f'<tbody>{zeilen}</tbody></table>\n')
+
+
+SEITEN.append({
+    "pfad": "mondkalender-2027", "kurz": "Mondkalender 2027: alle Monate", "erschienen": "2026-12-26",
+    "tabelle": True,
+    "titel": "Mondkalender 2027: Vollmond und Neumond | Gärtnermond",
+    "beschreibung": "Alle Vollmonde und Neumonde 2027 mit Wochentag auf einen Blick, dazu für jeden Monat die Wurzel-, Blatt-, Blüten- und Fruchttage für den Garten.",
+    "h1": "Mondkalender 2027: alle Vollmonde und Neumonde",
+    "einstieg": "2027 gibt es zwölf Vollmonde und dreizehn Neumonde. Der erste Vollmond des Jahres ist am Freitag, 22. Jänner, der letzte am Montag, 13. Dezember. Für jeden Monat finden Sie hier auch alle Wurzel-, Blatt-, Blüten- und Fruchttage.",
+    "bild": ("02_kalender.webp", ""),
+    "abschnitte": [
+        ("So nutzen Sie den Mondkalender im Garten", [
+            "Nach altem Gärtnerwissen sät und pflanzt man bei <strong>zunehmendem Mond</strong>, was über der Erde wächst. Der <strong>abnehmende Mond</strong> gilt als gute Zeit für Wurzelgemüse, Rückschnitt und Unkrautjäten. Dazu hat jeder Tag einen Typ: Karotten an Wurzeltagen, Salat an Blatttagen, Blumen an Blütentagen, Tomaten an Fruchttagen.",
+            'Mehr dazu: <a href="../mondkalender-wurzeltag-blatttag/">Wurzeltag, Blatttag, Blütentag und Fruchttag einfach erklärt</a>.',
+        ]),
+        ("Für welche Länder gelten die Termine?", [
+            "Alle Termine gelten für Deutschland, Österreich und die Schweiz. Im Februar, April und September ist der Vollmond kurz nach Mitternacht. Darum nennen manche Kalender den Tag davor.",
+        ]),
+        SO_RECHNET,
+    ],
+    "fragen": [
+        ("Wann ist Vollmond 2027?", "Die Vollmonde 2027 sind am " + ", ".join(f"{MONDDATEN[(2027, m)][2]}. {MONATE[m - 1]}" for m in range(1, 12)) + " und 13. Dezember."),
+        ("Wann ist Neumond 2027?", "Die Neumonde 2027 sind am " + ", ".join(f"{t}. {MONATE[m - 1]}" for m in range(1, 12) for t in neumonde(2027, m)) + " und 27. Dezember."),
+        ("Warum gibt es im August 2027 zwei Neumonde?", "Ein Mondumlauf von Neumond zu Neumond dauert rund 29,5 Tage. Weil der August 31 Tage hat, passen 2027 zwei Neumonde hinein, am 2. und am 31. August."),
+    ],
+})
+
+
 def e(t):
     return html.escape(t, quote=True)
 
@@ -413,7 +564,7 @@ def kopf(s):
 <meta name="twitter:card" content="summary_large_image">
 {ld_txt}<link rel="icon" href="../../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../favicon.png">
-<link rel="stylesheet" href="../gaertnermond.css?v=9">
+<link rel="stylesheet" href="../gaertnermond.css?v=11">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -437,7 +588,7 @@ def fuss(hoch="../"):
 
 def themen_liste(ohne=None, praefix="../"):
     eintraege = "".join(
-        f'<li><a href="{praefix}{s["pfad"]}/">{e(s["kurz"])}</a></li>' for s in SEITEN if s["pfad"] != ohne)
+        f'<li><a href="{praefix}{s["pfad"]}/">{e(s["kurz"])}</a></li>' for s in SEITEN if s["pfad"] != ohne and "monat" not in s)
     return f'<ul class="themen">{eintraege}</ul>'
 
 
@@ -456,8 +607,10 @@ def seite(s):
     if "monat" in s:
         jahr, monat = s["monat"]
         t.append(f'<h2>Der {MONATE[monat - 1]} {jahr} auf einen Blick</h2>\n' + kalender(jahr, monat))
+    if "tabelle" in s:
+        t.append("<h2>Alle Termine 2027</h2>\n" + jahrestabelle())
     datei, alt = s["bild"]
-    if "monat" not in s:
+    if "monat" not in s and "tabelle" not in s:
         t.append(f'<div class="buehne artikel-bild"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span><img src="../bilder/handy/{datei}" alt="{e(alt)}" width="600" height="1414"></div></div></div>\n')
     for ueber, absaetze in s["abschnitte"]:
         t.append(f'<h2>{e(ueber)}</h2>\n' + "\n".join(absatz(a) for a in absaetze) + "\n")
@@ -527,7 +680,7 @@ def presse():
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="icon" href="../../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../favicon.png">
-<link rel="stylesheet" href="../gaertnermond.css?v=9">
+<link rel="stylesheet" href="../gaertnermond.css?v=11">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
