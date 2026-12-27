@@ -63,6 +63,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
 .pro-preis{align-self:center}
 .sonne{color:var(--sonne)}
 .bald{font-weight:600;font-size:18px;background:#fff;border:2px solid var(--linie);border-radius:16px;padding:14px 20px;display:inline-block;margin:30px 0 14px}
+.btns .bald{margin:0}
 footer a{display:inline-flex;align-items:center;min-height:48px}
 
 /* Echt wirkendes Handy wie auf der Startseite: Metallrand, Kamera-Insel, Seitentasten, leicht gedreht */

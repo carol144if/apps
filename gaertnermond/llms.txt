@@ -1,6 +1,6 @@
 # Gärtnermond – Mondkalender
 
-> Gärtnermond ist eine deutschsprachige Garten- und Mondkalender-App für Android und iPhone/iPad. Sie zeigt jeden Tag, was im Garten, auf dem Balkon oder der Terrasse zu tun ist: Mondphase, Wurzel-, Blatt-, Blüten- und Fruchttage, Bauernregeln, Frostwarnung für den eigenen Ort und Aufgaben für fast 100 Pflanzen. Kostenlos mit Werbung, ohne Anmeldung, mit großer Schrift. Erscheint im Jänner 2027 bei Google Play und im App Store für Deutschland, Österreich, die Schweiz und Luxemburg.
+> Gärtnermond ist eine deutschsprachige Garten- und Mondkalender-App für Android und iPhone/iPad. Sie zeigt jeden Tag, was im Garten, auf dem Balkon oder der Terrasse zu tun ist: Mondphase, Wurzel-, Blatt-, Blüten- und Fruchttage, Bauernregeln, Frostwarnung für den eigenen Ort und Aufgaben für fast 100 Pflanzen. Kostenlos mit Werbung, ohne Anmeldung, mit großer Schrift. Store-Start: Jänner 2027, für Deutschland, Österreich, die Schweiz und Luxemburg.
 
 Der Mondkalender gibt überliefertes Gärtnerwissen wieder und ist keine wissenschaftliche Empfehlung. Entwickelt von Caroline Tomanik, Entwicklerin aus Österreich (Lupen-Apps, Immografik e.U.).
 
