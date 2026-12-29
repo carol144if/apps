@@ -1,6 +1,7 @@
 """Seite „Walda merkt“ (Merkspiele), Ankündigung vor dem Start am 23. Februar 2027.
 
-Die echte App steht im Mittelpunkt (Vorschlag 2, von Caroline am 29.12.2026 gewählt). Jede Farbfläche unterscheidet sich klar vom App-Bild.
+Reduziert, wenige ausgewählte Spiele statt der ganzen Liste (Caroline 29.12.2026: „zu unübersichtlich“).
+Farben und Schrift wie die Startseite (startseite.css: Flieder), sonst Farbe nur aus den Zeichnungen der App.
 Schreibt walda-merkt/index.html und walda-merkt/llms.txt. Aussehen: walda-merkt/walda-merkt.css.
 Aufruf: python3 _werkzeug/walda_merkt_seite.py
 
@@ -8,14 +9,13 @@ Vorbestellen: Sobald die Vorregistrierung bei Google Play läuft, PLAY eintragen
 Am Start: GESTARTET = True, in datenschutz.html und privacy.html „noindex“ entfernen.
 Das kleine Spiel läuft ohne JavaScript (Kästchen und :has() in der CSS-Datei), damit die strenge CSP aus _headers bleibt.
 """
-import html
 import json
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
 ZIEL = WURZEL / "walda-merkt"
 URL = "https://lupenapps.com/walda-merkt/"
-CSS = 4
+CSS = 7
 PLAY = ""  # z. B. "https://play.google.com/store/apps/details?id=…"
 GESTARTET = False
 
@@ -49,17 +49,8 @@ GRUPPEN = [
     ]),
 ]
 
-# Reihenfolge der Karten auf der Seite: bunt gemischt, die eigenständigsten Spiele vorne. Muss alle 17 enthalten.
-REIHE = ("kassenband schafe huete huehner nachbarn schrank teich heimweg fehlt vogel rezept zettel garten telefon fische anders mahjong").split()
-assert sorted(REIHE) == sorted(i for _, l in GRUPPEN for i, _, _ in l)
-
-# Kleines Spiel: (Name, Bild, steht auf der Liste?)
-RUNDEN = [
-    ("drei", ["Milch", "Apfel", "Brot"], ["Banane", "Milch", "Käse", "Brot", "Eier", "Apfel"]),
-    ("vier", ["Karotte", "Tulpe", "Kerze", "Teekanne"],
-     ["Tulpe", "Tasse", "Karotte", "Laterne", "Teekanne", "Pilz", "Tomate", "Kerze"]),
-]
-DATEI = {"Käse": "kaese"}
+NACHBARN = [("fuchs", "Anton"), ("eule", "Paula"), ("pinguin", "David"), ("katze", "Lotte"), ("loewe", "Emil"), ("maus", "Willi")]
+HUETE = [("stroh", "Strohhut", "vogel-blaumeise", "Eine Blaumeise"), ("zylinder", "Zylinder", "memo", "Rabe Memo"), ("zauber", "Zauberhut", "vogel-rotkehlchen", "Ein Rotkehlchen")]
 
 FRAGEN = [
     ("Was ist „Walda merkt“?",
@@ -87,43 +78,11 @@ FRAGEN = [
 ]
 
 
-def bild(name, b, h, alt="", lazy=True, klasse=""):
-    return (f'<img src="bilder/{name}.webp" alt="{html.escape(alt)}" width="{b}" height="{h}"'
-            f'{f" class={chr(34)}{klasse}{chr(34)}" if klasse else ""}{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}>')
-
-
-def masse(name):
+def bild(name, alt="", klasse="", lazy=True):
     from PIL import Image
-    return Image.open(ZIEL / "bilder" / f"{name}.webp").size
-
-
-def ware(name):
-    n = "ware-" + DATEI.get(name, name.lower())
-    return bild(n, *masse(n), lazy=False)  # sofort laden, sonst fehlen Bilder beim Umschalten
-
-
-def spiel():
-    runden = ""
-    for i, (zahl, liste, band) in enumerate(RUNDEN, 1):
-        zettel = "".join(f"<li>{ware(n)}<span>{n}</span></li>" for n in liste)
-        waren = "".join(
-            f'<li><label class="ware {"ja" if n in liste else "nein"}"><input type="checkbox">{ware(n)}<span class="name">{n}</span>'
-            f'<span class="antwort">{"Stimmt!" if n in liste else "Stand nicht drauf"}</span></label></li>' for n in band)
-        if i < len(RUNDEN):
-            fertig = ('<p>Alle drei gefunden. Schaffen Sie auch vier?</p>'
-                      '<label class="knopf"><input type="checkbox" class="weiter">Nächste Liste</label>')
-        else:
-            fertig = ('<p>Alle vier gefunden. Walda kann einkaufen gehen!</p>'
-                      '<button class="knopf" type="reset">Noch einmal spielen</button>')
-        runden += f"""<div class="runde runde{i} anzahl{len(liste)}">
-<div class="merken"><h2>Merken Sie sich diese {zahl}.</h2><ul>{zettel}</ul>
-<label class="knopf"><input type="checkbox" class="gemerkt">Gemerkt!</label></div>
-<div class="suchen"><h2>Was stand auf der Liste?</h2><p class="tipp">Tippen Sie {zahl} Dinge an.</p>
-<ul class="kassenband">{waren}</ul>
-<div class="geschafft" role="status">{fertig}</div></div>
-</div>
-"""
-    return f'<form class="spiel" autocomplete="off">\n{runden}</form>'
+    b, h = Image.open(ZIEL / "bilder" / f"{name}.webp").size
+    return (f'<img src="bilder/{name}.webp" alt="{alt}" width="{b}" height="{h}"' + (f' class="{klasse}"' if klasse else "")
+            + (' loading="lazy"' if lazy else "") + ">")
 
 
 def ld(d):
@@ -149,44 +108,29 @@ def daten():
     return "\n".join(map(ld, (app, verlag_voll, faq)))
 
 
-KAPITEL = [
-    ("k1", "kassenband", "Was stand auf der Liste?", "Drei Dinge merken, am Kassenband wiederfinden. So einfach fängt es an.",
-     "App-Bildschirm Kassenband: Igel Walda an der Kasse, auf dem Band liegen Paprika, Zitrone und Erdbeere."),
-    ("k2", "schafe", "Wer ist gesprungen?", "Ein Schaf mit Schal, eines mit Herz im Fell. Gut hinschauen und später wiedererkennen.",
-     "App-Bildschirm Waldas Schafe: Ein Schaf mit Herz im Fell springt über einen weißen Zaun."),
-    ("k3", "nachbarn", "Wie hieß der noch gleich?", "Walda stellt Ihnen die Nachbarn vor. Merken Sie sich die Namen?",
-     "App-Bildschirm Waldas Nachbarn: Zeno der Bär, Rosa der Frosch, Mira das Schaf und Viktor der Fuchs."),
-    ("k4", "reise", "Und morgen geht es weiter.", "Jeden Tag eine neue Liste, dazu eine Reise mit 120 Etappen, die sich an Sie anpasst.",
-     "App-Bildschirm Waldas Reise: die Etappen 26 bis 30 auf einem gestrichelten Weg."),
-]
-
-
 def laden_knopf():
     """Knopf zu Google Play: erst sichtbar, wenn PLAY gesetzt ist. Am Start auch den Satz „Ab 23. Februar“ in seite() anpassen."""
     return f'<a class="knopf" href="{PLAY}">{"Bei Google Play laden" if GESTARTET else "Bei Google Play vormerken"}</a> ' if PLAY else ""
 
 
-def handy(name, alt, lazy=True, klasse=""):
+def handy(name, alt, klasse="", lazy=True):
     """Fertig gezeichnetes Gerät mit Statusleiste (Quelle: project-files walda-webseite/quelle/handys/)."""
-    b, h = masse("handy-" + name)
-    return (f'<img class="handy{" " + klasse if klasse else ""}" src="bilder/handy-{name}.webp" alt="{alt}" width="{b}" height="{h}"'
-            f'{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}>')
+    return bild("handy-" + name, alt, ("handy " + klasse).strip(), lazy)
 
 
 def seite():
-    kapitel = "".join(f'<section class="kapitel {k}" aria-labelledby="t-{k}"><div class="innen"><div><h2 id="t-{k}">{t}</h2><p>{s}</p></div>{handy(b, alt)}</div></section>\n'
-                      for k, b, t, s, alt in KAPITEL)
-    namen = "".join(f'<li><img src="bilder/spiel-{i}.webp" alt="" width="{masse("spiel-" + i)[0]}" height="{masse("spiel-" + i)[1]}" loading="lazy">{t}</li>'
-                    for i, t in [(i, t) for x in REIHE for _, l in GRUPPEN for i, t, _ in l if i == x])
+    schafe = "".join(bild(f"schaf{i}", "", f"s{i}") for i in range(1, 6))
+    huete = "".join(f'<li><label><input type="checkbox" aria-label="{n} heben"{" class=" + chr(34) + "da" + chr(34) if u == "memo" else ""}{" checked" if h == "stroh" else ""}>'
+                    f'{bild(u, a, "drunter")}{bild("hut-" + h, "", "hut")}</label></li>' for h, n, u, a in HUETE)
+    nachbarn = "".join(f"<li>{bild('nachbar-' + d)}<span>{n}</span></li>" for d, n in NACHBARN)
     fragen = "\n".join(f"<details><summary>{f}</summary><p>{a}</p></details>" for f, a in FRAGEN)
-    kleines_spiel = spiel()
     return f"""<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="p:domain_verify" content="8ac6fca6f1a1fc43f9d83e2928c11206">
-<meta name="theme-color" content="#173D2F">
+<meta name="theme-color" content="#D0D1F6">
 <title>{TITEL}</title>
 <meta name="description" content="{BESCHREIBUNG}">
 <link rel="canonical" href="{URL}">
@@ -203,44 +147,58 @@ def seite():
 {daten()}
 <link rel="icon" href="symbol.png" type="image/png">
 <link rel="apple-touch-icon" href="symbol.png">
-<link rel="preload" href="../schrift/gabarito-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../schrift/hanken-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="walda-merkt.css?v={CSS}">
 </head>
 <body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-<div class="oben">
-<header><a class="marke" href="./"><img src="symbol.png" alt="" width="44" height="44">Walda merkt</a>
+<header><a class="marke" href="./"><img src="symbol.png" alt="" width="40" height="40">Walda merkt</a>
 <nav aria-label="Hauptmenü"><a class="breit" href="#spiele">Spiele</a><a class="breit" href="#preis">Preis</a><a class="breit" href="#fragen">Fragen</a><a href="../">Alle Apps</a></nav></header>
-</div>
 <main id="inhalt">
-<div class="oben">
 <section class="start">
-<div class="start-text"><h1>Ein Igel.<br>Ein Rabe.<br>17 Merkspiele.</h1>
-<p>Ruhig, liebevoll gezeichnet, ohne Werbung und ohne Abo. Ab <strong>23. Februar 2027</strong> gratis bei Google Play.</p>
-{laden_knopf()}<a class="knopf{" zweit" if PLAY else ""}" href="#probieren">Gleich ausprobieren</a></div>
-<div class="handys">{handy("nachbarn-links", "", False, "links")}{handy("zuhause", "Walda merkt am Handy: Igel Walda und Rabe Memo sitzen zu Hause am Tisch und spielen Karten.", False, "mitte")}{handy("schafe-rechts", "", False, "rechts")}</div>
+<h1>Was war da noch?</h1>
+<p>Igel Walda vergisst alles. Helfen Sie ihm mit 17 ruhigen Merkspielen, ohne Werbung und ohne Abo.</p>
+<p class="termin">Ab 23. Februar 2027 gratis bei Google Play</p>
+{laden_knopf()}<a class="knopf{" linie" if PLAY else ""}" href="#memo">Gleich ausprobieren</a>
+<div class="buehne">
+<div class="handys">{handy("nachbarn-links", "", "links", False)}{handy("zuhause", "Walda merkt am Handy: Igel Walda und Rabe Memo sitzen zu Hause am Tisch und spielen Karten.", "mitte", False)}{handy("schafe-rechts", "", "rechts", False)}</div>
+</div>
+</section>
+
+<section class="weide" id="spiele" aria-labelledby="t-schafe">
+<h2 id="t-schafe">Wer ist gesprungen?</h2>
+<p>Schal, Mütze oder Herz im Fell: Gut hinschauen, dann erkennen Sie jedes Schaf wieder.</p>
+<div class="herde">{schafe}</div>
+</section>
+
+<div class="paar">
+<section class="kachel" id="memo" aria-labelledby="t-huete">
+<h2 id="t-huete">Wo steckt Memo?</h2>
+<p class="hinweis">Unter dem Strohhut nicht. Heben Sie den nächsten.</p><p class="treffer" role="status"><span>Gefunden!</span></p>
+<ul class="huete">{huete}</ul>
+</section>
+<section class="kachel" aria-labelledby="t-nachbarn">
+<h2 id="t-nachbarn">Wie hieß der gleich?</h2>
+<p>Waldas Nachbarn stellen sich vor.</p>
+<ul class="nachbarn">{nachbarn}</ul>
 </section>
 </div>
 
-<div class="stapel">
-{kapitel}</div>
-
-<section class="probieren" id="probieren" aria-label="Kleines Spiel zum Ausprobieren">
-{kleines_spiel}
-<p class="spiel-ersatz">Ihr Browser kann das kleine Spiel leider nicht zeigen. In der App läuft es ab 23. Februar 2027.</p>
+<section class="taeglich" aria-labelledby="t-tag">
+<div><h2 id="t-tag">Jeden Tag eine neue Liste.</h2>
+<p>Dazu eine Reise mit 120 Etappen. Sie wählen Stufe und Tempo. Verlieren kann man nicht.</p></div>
+{handy("kassenband", "App-Bildschirm Kassenband: Walda an der Kasse, auf dem Band liegen Paprika, Zitrone und Erdbeere.")}{handy("reise", "App-Bildschirm Waldas Reise: die Etappen 26 bis 30 auf einem gestrichelten Weg.")}
 </section>
-
-<section class="alle" id="spiele" aria-labelledby="t-alle"><h2 id="t-alle">Alle 17 Spiele</h2><ul>{namen}</ul></section>
 
 <section class="preis" id="preis" aria-labelledby="t-preis">
-<h2 id="t-preis">Gratis spielen.<br>Oder einmal 9,99 €.</h2>
+<h2 id="t-preis">Gratis. Oder einmal 9,99 €.</h2>
 <p>Die Liste des Tages, vier Spiele und die ersten 15 Etappen sind gratis, fünf weitere Spiele jeden Tag einmal. „Walda merkt Pro“ öffnet alles: einmal zahlen, kein Abo. In der Schweiz 8,00 CHF.</p>
 </section>
 
-<section class="fragen" id="fragen" aria-labelledby="t-fragen"><h2 id="t-fragen">Häufige Fragen</h2><div>
+<section class="fragen" id="fragen" aria-labelledby="t-fragen"><h2 id="t-fragen">Fragen</h2><div>
 {fragen}
-<p class="kontakt">Noch eine Frage? <a href="mailto:hallo@lupenapps.com?subject=Walda%20merkt">hallo@lupenapps.com</a></p></div></section>
+<p class="kontakt">Noch eine? <a href="mailto:hallo@lupenapps.com?subject=Walda%20merkt">hallo@lupenapps.com</a></p></div></section>
 </main>
 <footer><p>Walda merkt · Lupen-Apps, gemacht in Österreich</p>
 <nav aria-label="Fußzeile"><a href="../">Alle Apps</a><a href="https://walda.lupenapps.com/">Walda</a><a href="datenschutz.html">Datenschutz</a><a href="../impressum.html">Impressum</a><a href="../barrierefreiheit.html">Barrierefreiheit</a></nav></footer>
