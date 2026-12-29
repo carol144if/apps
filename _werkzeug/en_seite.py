@@ -668,7 +668,7 @@ def deutsche_startseite():
         for name, was, symbol, link, thema, bild in START_APPS)
     inhalt = html_kopf("Lupen-Apps: Apps in großer Schrift – Wortsuche, Sudoku & mehr", besch, url, "", TEILEN_DE, (website,), de=True,
                        farben='<meta name="color-scheme" content="light">\n<meta name="theme-color" content="#D0D1F6">',
-                       schrift=600, css="startseite.css?v=5") + f"""</head><body>
+                       schrift=600, css="startseite.css?v=6") + f"""</head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="buehne">
@@ -679,7 +679,7 @@ def deutsche_startseite():
 </header>
 <div class="breite held" id="inhalt"><div class="titel"><h1>Ruhige Apps in großer Schrift.</h1>
 <p class="unter">Für alle, die am Handy keine Lust auf winzige Buchstaben und Hektik haben.</p>
-<p class="knoepfe"><a class="knopf" href="#apps">Apps ansehen</a><a class="knopf linie" href="#ueber-uns">Das Studio</a></p>{start_abzeichen()}</div></div>
+<p class="knoepfe"><a class="knopf" href="#apps">Unsere Apps</a><a class="knopf linie" href="#ueber-uns">Das Studio</a></p>{start_abzeichen()}</div></div>
 <div class="wand" aria-hidden="true"><div class="schraeg">{wand}</div></div>
 </div>
 <main>
