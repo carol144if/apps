@@ -5,7 +5,7 @@ PF='<svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-
 def app(bild,name,was,ziel,neu=''):
     n=f' <em>{neu}</em>' if neu else ''
     return f'<li><a href="{ziel}"><img src="../{bild}" alt="" width="60" height="60"><span><strong>{name}{n}</strong><span>{was}</span></span>{PF}</a></li>'
-WALDA=app('walda/symbol.png','Walda','Stimmungstagebuch','https://walda.lupenapps.com/')
+WALDA=app('walda/symbol.png','Walda','Stimmungs&shy;tagebuch','https://walda.lupenapps.com/')
 WORT=app('wortlupe/symbol.png','Wortlupe','Wortsuche','../wortlupe/')
 ZAHL=app('zahlenlupe/symbol.png','Zahlenlupe','Sudoku','../zahlenlupe/')
 WORD=app('wordloupe/symbol.png','Word Loupe','Auf Englisch','../wordloupe/')
