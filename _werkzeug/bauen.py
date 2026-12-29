@@ -443,7 +443,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
 <title>{titel}</title>
 {meta_b}<link rel="canonical" href="{kanon}">
 {alt}{og}{ld}<link rel="icon" href="{hoch}favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="{hoch}favicon.png">
+<link rel="apple-touch-icon" href="{hoch}apple-touch-icon.png">
 <link rel="stylesheet" href="{hoch}stil.css?v={stil_version()}">
 </head><body{thema}>
 <!--email_off-->
@@ -1032,7 +1032,7 @@ def rechtliches():
 <p>Wir richten uns nach den Regeln WCAG 2.2, Stufe AA. Bei den Farben erreichen wir die strengere Stufe AAA (Kontrast mindestens 7 zu 1).</p>
 <ul>
 <li>Große Grundschrift. Sie können die Seite im Browser bis 400 % vergrößern, ohne seitlich scrollen zu müssen.</li>
-<li>Heller und dunkler Modus nach Ihrer Geräte-Einstellung, dazu mehr Kontrast, wenn Sie „Kontrast erhöhen“ eingeschaltet haben.</li>
+<li>Heller und dunkler Modus nach Ihrer Geräte-Einstellung (die Startseite ist immer hell), dazu mehr Kontrast, wenn Sie „Kontrast erhöhen“ eingeschaltet haben.</li>
 <li>Alle Links sind groß genug zum Antippen und mit der Tastatur erreichbar. Der Fokus ist deutlich sichtbar.</li>
 <li>Klare Überschriften, damit Vorlese-Programme die Seite gut gliedern können. Bilder ohne Inhalt werden nicht vorgelesen.</li>
 <li>Nur eine kurze Bildvorschau im Handy beim Öffnen der Seite (unter 3 Sekunden). Bei „Bewegungen reduzieren“ entfällt sie. Keine Zeitlimits, keine Cookies.</li>
