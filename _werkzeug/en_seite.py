@@ -252,12 +252,18 @@ START_APPS = [
     ("Walda merkt", "Bald: Merkspiele", "walda-merkt/symbol.png", "walda-merkt/", "raetsel",
      ("bilder/start/karte-walda-merkt.webp", 670, 1458)),
 ]
+KARTEN_PFEIL = ('<svg class="pfeil" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" '
+                'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 START_THEMEN = [("alle", "Alle"), ("raetsel", "Rätsel"), ("wohl", "Wohlfühlen"), ("garten", "Garten")]  # Filter in startseite.css
 # Schräge Wand im Kopfbereich, Bilder aus bilder/start/ (560 × 907). Walda steht genau in der Mitte (Caroline 29.12.2026):
 # mittlere Spalte drei Bilder, außen je vier, gut zu sehen sind außen nur das zweite und dritte.
 START_WAND = [["walda-pause", "wort-start", "mond-kalender", "zahl-start"],
               ["wort-spiel", "walda-stimmung", "mond-heute"],
               ["walda-garderobe", "zahl-spiel", "merkt-zuhause", "merkt-kassenband"]]
+
+
+# Zu welcher App ein Bild gehört: erster Teil des Dateinamens
+WAND_APP = {"walda": "Walda", "wort": "Wortlupe", "zahl": "Zahlenlupe", "mond": "Gärtnermond", "merkt": "Walda merkt"}
 
 
 def app_reihen(hoch):
@@ -648,18 +654,21 @@ def deutsche_startseite():
     nav = ('<ul><li><a href="#apps">Apps</a></li><li><a href="#ueber-uns">Studio</a></li><li><a href="presse/">Presse</a></li>'
            '<li><a href="en/index.html" lang="en" hreflang="en">English</a></li>'
            '<li><a href="mailto:hallo@lupenapps.com">Kontakt</a></li></ul>')
-    wand = "".join("<div>" + "".join(f'<img src="bilder/start/{b}.webp" alt="" width="560" height="907">' for b in spalte) + "</div>"
+    ziel = {a[0]: a[3] for a in START_APPS}
+    # Jedes Bild führt zu seiner App. Für Tastatur und Vorleser gibt es dieselben Links bei den Karten darunter.
+    wand = "".join("<div>" + "".join(f'<a href="{ziel[WAND_APP[b.split("-")[0]]]}" tabindex="-1">'
+                                     f'<img src="bilder/start/{b}.webp" alt="" width="560" height="907"></a>' for b in spalte) + "</div>"
                    for spalte in START_WAND)
     filter_html = "".join(f'<input type="radio" name="thema" id="f-{i}"{" checked" if i == "alle" else ""}><label for="f-{i}">{t}</label>'
                           for i, t in START_THEMEN)
     karten = "".join(
         f'<li class="{thema}"><a class="karte" href="{link}"><span class="kopfzeile"><img src="{symbol}" alt="" width="52" height="52">'
-        f'<span><strong>{name}</strong><span>{was}</span></span></span>'
+        f'<span><strong>{name}</strong><span>{was}</span></span>{KARTEN_PFEIL}</span>'
         f'<span class="handy"><img src="{bild[0]}" alt="" width="{bild[1]}" height="{bild[2]}" loading="lazy"></span></a></li>'
         for name, was, symbol, link, thema, bild in START_APPS)
     inhalt = html_kopf("Lupen-Apps: Apps in großer Schrift – Wortsuche, Sudoku & mehr", besch, url, "", TEILEN_DE, (website,), de=True,
                        farben='<meta name="color-scheme" content="light">\n<meta name="theme-color" content="#D0D1F6">',
-                       schrift=600, css="startseite.css?v=4") + f"""</head><body>
+                       schrift=600, css="startseite.css?v=5") + f"""</head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="buehne">
@@ -671,7 +680,7 @@ def deutsche_startseite():
 <div class="breite held" id="inhalt"><div class="titel"><h1>Ruhige Apps in großer Schrift.</h1>
 <p class="unter">Für alle, die am Handy keine Lust auf winzige Buchstaben und Hektik haben.</p>
 <p class="knoepfe"><a class="knopf" href="#apps">Apps ansehen</a><a class="knopf linie" href="#ueber-uns">Das Studio</a></p>{start_abzeichen()}</div></div>
-<div class="wand" role="img" aria-label="Bildschirme aus Walda, Wortlupe, Zahlenlupe, Gärtnermond und Walda merkt"><div class="schraeg">{wand}</div></div>
+<div class="wand" aria-hidden="true"><div class="schraeg">{wand}</div></div>
 </div>
 <main>
 <section class="breite apps" id="apps" aria-labelledby="titel-apps">
