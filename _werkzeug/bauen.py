@@ -443,7 +443,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
 <title>{titel}</title>
 {meta_b}<link rel="canonical" href="{kanon}">
 {alt}{og}{ld}<link rel="icon" href="{hoch}favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="{hoch}apple-touch-icon.png">
+<link rel="apple-touch-icon" href="{hoch}favicon.png">
 <link rel="stylesheet" href="{hoch}stil.css?v={stil_version()}">
 </head><body{thema}>
 <!--email_off-->

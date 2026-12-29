@@ -13,7 +13,7 @@ import pathlib
 
 WURZEL = pathlib.Path(__file__).resolve().parent.parent
 DOMAIN = "https://lupenapps.com"
-TEILEN_DE = DOMAIN + "/bilder/teilen-lupenapps.jpg"  # Vorschaubild beim Teilen (1200 × 630), aus _werkzeug/teilen-bild.html
+TEILEN_DE = DOMAIN + "/bilder/teilen-lupenapps.png"  # Vorschaubild beim Teilen (1200 × 630), aus _werkzeug/teilen-bild.html
 
 
 def json_ld(d):
@@ -58,7 +58,7 @@ def html_kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), de=False, fa
 <meta name="twitter:card" content="summary_large_image">
 {chr(10).join(json_ld(d) for d in (ORG, *extra_daten))}
 <link rel="icon" href="{hoch}favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="{hoch}apple-touch-icon.png">
+<link rel="apple-touch-icon" href="{hoch}favicon.png">
 <link rel="preload" href="{hoch}schrift/hanken-{schrift}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{hoch}{css}">
 """
@@ -659,12 +659,12 @@ def deutsche_startseite():
         for name, was, symbol, link, thema, bild in START_APPS)
     inhalt = html_kopf("Lupen-Apps: Apps in großer Schrift – Wortsuche, Sudoku & mehr", besch, url, "", TEILEN_DE, (website,), de=True,
                        farben='<meta name="color-scheme" content="light">\n<meta name="theme-color" content="#D0D1F6">',
-                       schrift=600, css="startseite.css?v=3") + f"""</head><body>
+                       schrift=600, css="startseite.css?v=2") + f"""</head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="buehne">
 <header class="kopf breite">
-<a class="marke" href="index.html"><img src="bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="232" height="42"></a>
+<a class="marke" href="index.html"><img src="favicon.png" alt="" width="40" height="40">Lupen-Apps</a>
 <nav class="gross" aria-label="Hauptmenü">{nav}</nav>
 <details class="klein"><summary>Menü</summary><nav aria-label="Hauptmenü">{nav}</nav></details>
 </header>
