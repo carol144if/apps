@@ -563,7 +563,7 @@ def kopf(s):
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
 {ld_txt}<link rel="icon" href="../../favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="../gaertnermond.css?v=11">
 </head>
 <body>
@@ -679,7 +679,7 @@ def presse():
 <meta property="og:url" content="{url}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="icon" href="../../favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="../gaertnermond.css?v=11">
 </head>
 <body>

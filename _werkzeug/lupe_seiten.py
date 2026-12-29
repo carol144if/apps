@@ -171,7 +171,7 @@ def seite(ordner, a):
 <meta property="og:url" content="{url}">
 {ld}
 <link rel="icon" href="{tiefe}favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="{tiefe}favicon.png">
+<link rel="apple-touch-icon" href="{tiefe}apple-touch-icon.png">
 <link rel="stylesheet" href="{tiefe}lupe-seite.css?v=4">
 </head>
 <body class="{a['thema']}">
