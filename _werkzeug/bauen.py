@@ -838,13 +838,13 @@ WEBSEITE_EN = """<h2>{nr}. This website</h2>
 
 
 def datenschutz_de():
-    """Übernimmt die bestehenden deutschen Erklärungen und ersetzt nur Abschnitt 9 (Webseite)."""
+    """Übernimmt die bestehenden deutschen Erklärungen und ersetzt nur Abschnitt 10 (Webseite)."""
     import re
     for o in ("wortlupe", "zahlenlupe"):
         p = WURZEL / o / "datenschutz.html"
         alt = p.read_text(encoding="utf-8")
         main = re.search(r"<main[^>]*>(.*?)(?:<nav class=\"fuss\"|</main>)", alt, re.S).group(1)
-        main = re.sub(r"<h2>9\. Diese Webseite</h2>\s*<p>.*?</p>", WEBSEITE_DE.format(nr=9), main, flags=re.S)
+        main = re.sub(r"<h2>10\. Diese Webseite</h2>\s*<p>.*?</p>", WEBSEITE_DE.format(nr=10), main, flags=re.S)
         main = main.replace(ALT_MAIL, MAIL)
         main = main.replace('<p class="leise" style="margin:.2rem 0 0">', '<p class="leise unter">')
         main = main.replace('<img src="symbol.png" alt="">', '<img src="symbol.png" alt="" width="64" height="64">')
@@ -1011,7 +1011,7 @@ def rechtliches():
     seite("impressum.html", "Impressum – Lupen-Apps", f"""
 <h1>Impressum</h1>
 <p>Angaben nach § 5 E-Commerce-Gesetz und Offenlegung nach § 25 Mediengesetz</p>
-<div class="karte"><strong>Caroline Tomanik</strong><br>{ANSCHRIFT_DE.split('<br>', 1)[1]}</div>
+<div class="karte"><strong>Immografik e.U.</strong><br>Inhaberin: Caroline Tomanik<br>{ANSCHRIFT_DE.split('<br>', 1)[1]}<br><br>Firmenbuchnummer: FN 557712s<br>Firmenbuchgericht: Landesgericht Korneuburg</div>
 <p>Tätigkeit: Entwicklung und Veröffentlichung der Apps {namen}.</p>
 <p>Grundlegende Richtung: Information zu den Apps, Hilfe und Datenschutz.</p>
 """, "de", andere=("en", "en/legal.html"))
@@ -1020,7 +1020,7 @@ def rechtliches():
     seite("en/legal.html", "Legal notice – Loupe Apps", f"""
 <h1>Legal notice</h1>
 <p>Information under § 5 of the Austrian E-Commerce Act and § 25 of the Austrian Media Act</p>
-<div class="karte"><strong>Caroline Tomanik</strong><br>{ANSCHRIFT_EN.split('<br>', 1)[1]}</div>
+<div class="karte"><strong>Immografik e.U.</strong><br>Owner: Caroline Tomanik<br>{ANSCHRIFT_EN.split('<br>', 1)[1]}<br><br>Commercial register number: FN 557712s<br>Register court: Landesgericht Korneuburg</div>
 <p>Activity: development and publication of the apps {names_en}.</p>
 <p>Purpose of this website: information about the apps, help and privacy.</p>
 """, "en", andere=("de", "impressum.html"))
