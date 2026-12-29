@@ -39,7 +39,7 @@ HELL_DUNKEL = """<meta name="color-scheme" content="light dark">
 
 
 def html_kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), de=False, farben=HELL_DUNKEL, schrift=700,
-              css="wordloupe/wordloupe.css?v=15"):
+              css="wordloupe/wordloupe.css?v=16"):
     return f"""<!doctype html>
 <html lang="{'de' if de else 'en'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -57,8 +57,8 @@ def html_kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), de=False, fa
 <meta property="og:image" content="{bild}">
 <meta name="twitter:card" content="summary_large_image">
 {chr(10).join(json_ld(d) for d in (ORG, *extra_daten))}
-<link rel="icon" href="{hoch}favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="{hoch}apple-touch-icon.png">
+<link rel="icon" href="{hoch}favicon.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="{hoch}apple-touch-icon.png?v=2">
 <link rel="preload" href="{hoch}schrift/hanken-{schrift}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{hoch}{css}">
 """
@@ -71,6 +71,11 @@ def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=Fals
     else:
         nav = [("Apps", f"{hoch}en/index.html#apps"), ("About", f"{hoch}en/index.html#about"),
                ("Press", f"{hoch}wordloupe/press/")]
+    marke = f"{hoch}index.html" if de else f"{hoch}en/index.html"
+    if de:   # Schriftzug, im dunklen Modus weiß
+        logo = (f'<a class="marke schriftzug" href="{marke}"><picture><source srcset="{hoch}bilder/logo-lupenapps-hell.svg" media="(prefers-color-scheme: dark)"><img src="{hoch}bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="186" height="36"></picture></a>')
+    else:
+        logo = f'<a class="marke" href="{marke}"><img src="{hoch}favicon.png?v=2" alt="" width="44" height="44">Loupe Apps</a>'
     links = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if n == aktiv else ""}>{n}</a></li>' for n, h in nav)
     sprache = (f'<li><a href="{hoch}en/index.html" lang="en" hreflang="en">English</a></li>' if de
                else f'<li><a href="{hoch}index.html" lang="de" hreflang="de">Deutsch</a></li>')
@@ -80,12 +85,11 @@ def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=Fals
                  f'<details class="menue nur-schmal"><summary>Menü</summary><nav aria-label="Hauptmenü">{liste}</nav></details>')
     else:
         menue = f'<nav aria-label="Main menu">{liste}</nav>'
-    marke = f"{hoch}index.html" if de else f"{hoch}en/index.html"
     return html_kopf(titel, beschreibung, url, hoch, bild, extra_daten, de) + f"""</head><body{' class="gruen"' if de else ''}>
 <!--email_off-->
 <a class="skip" href="#inhalt">{'Zum Inhalt springen' if de else 'Skip to content'}</a>
 <header class="kopf"><div class="huelle">
-<a class="marke" href="{marke}"><img src="{hoch}favicon.png" alt="" width="44" height="44">{'Lupen-Apps' if de else 'Loupe Apps'}</a>
+{logo}
 {menue}
 </div></header>
 """

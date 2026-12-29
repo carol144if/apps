@@ -41,6 +41,9 @@ main.breit{max-width:80rem}
 .marke{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;color:var(--text);text-decoration:none;font-weight:700;font-size:1.25rem;letter-spacing:-.01em}
 .marke img{width:40px;height:40px;border-radius:11px}
 .marke:hover{text-decoration:underline}
+/* Schriftzug „Lupen-Apps“ als Bild */
+.marke.schriftzug picture{display:flex}
+.marke.schriftzug img{width:auto;height:34px;border-radius:0}
 .leiste nav ul{display:flex;flex-wrap:wrap;gap:0 1.4rem;list-style:none;margin:0;padding:0}
 .leiste nav a{display:inline-flex;align-items:center;min-height:48px;color:var(--text);font-weight:600;text-decoration:none}
 .leiste nav a:hover,.leiste nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}

@@ -397,17 +397,22 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
         for n, h in fuss)
     # Kopfleiste: Marke links, die Apps der Seitensprache und der Sprachwechsel rechts
     start = f"{hoch}index.html" if sprache == "de" else f"{hoch}en/index.html"
-    marke = "Lupen-Apps" if sprache == "de" else "Loupe Apps"
+    # Deutsch: Schriftzug (dunkler Modus: weiß), Englisch: Symbol und „Loupe Apps“
+    marke = (f'<a class="marke schriftzug" href="{start}"><picture><source srcset="{hoch}bilder/logo-lupenapps-hell.svg" media="(prefers-color-scheme: dark)"><img src="{hoch}bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="186" height="36"></picture></a>' if sprache == "de" else
+             f'<a class="marke" href="{start}"><img src="{hoch}favicon.png?v=2" alt="" width="40" height="40">Loupe Apps</a>')
     oben = [(a["name"], f"{hoch}{a['ordner']}/index.html", a["sprache"]) for a in SICHTBAR if a["sprache"] == sprache]
     oben.append(fuss[-1] + ("en" if sprache == "de" else "de",))
     ordner_hier = pfad.split("/")[0]
+    # Browser-Tab: Seiten einer App zeigen das Symbol der App, alle anderen das von Lupen-Apps
+    eigenes = "/" in pfad and (WURZEL / ordner_hier / "symbol.png").exists()
+    tab = f"{hoch}{ordner_hier}/symbol.png" if eigenes else f"{hoch}favicon.png?v=2"
+    touch = tab if eigenes else f"{hoch}apple-touch-icon.png?v=2"
     def oben_link(n, h, spr):
         attr = f' lang="{spr}" hreflang="{spr}"' if spr != sprache else ""
         if h.endswith(f"{ordner_hier}/index.html") and spr == sprache:
             attr += ' aria-current="page"'
         return f'<li><a href="{h}"{attr}>{n}</a></li>'
-    leiste = (f'<header class="leiste"><div class="huelle"><a class="marke" href="{start}">'
-              f'<img src="{hoch}favicon.png" alt="" width="40" height="40">{marke}</a>'
+    leiste = (f'<header class="leiste"><div class="huelle">{marke}'
               f'<nav aria-label="{"Hauptmenü" if sprache == "de" else "Main menu"}"><ul>'
               + "".join(oben_link(*o) for o in oben) + '</ul></nav></div></header>')
     fuss_text = ("Rätsel-Apps in großer Schrift, gemacht in Österreich." if sprache == "de"
@@ -442,8 +447,8 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
 <meta name="theme-color" content="#161B1D" media="(prefers-color-scheme: dark)">
 <title>{titel}</title>
 {meta_b}<link rel="canonical" href="{kanon}">
-{alt}{og}{ld}<link rel="icon" href="{hoch}favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="{hoch}apple-touch-icon.png">
+{alt}{og}{ld}<link rel="icon" href="{tab}" type="image/png">
+<link rel="apple-touch-icon" href="{touch}">
 <link rel="stylesheet" href="{hoch}stil.css?v={stil_version()}">
 </head><body{thema}>
 <!--email_off-->
