@@ -110,7 +110,7 @@ body:has(#f-raetsel:checked) .karten li:not(.raetsel),body:has(#f-wohl:checked) 
 /* Kopfbereich mit schräger App-Wand */
 .unter{margin-top:1.2rem;font-size:1.3rem;line-height:1.4;color:var(--leise);max-width:26rem;text-wrap:balance}
 h1{font-size:clamp(2.8rem,12.4vw,3.6rem);line-height:1.02}
-.fakten{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;margin-top:1.8rem;color:var(--leise)}.fakten strong{color:var(--text)}
+.abzeichen-reihe{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}.abzeichen-reihe a{display:inline-flex;border-radius:10px}.abzeichen-reihe img{display:block;width:auto;height:56px}
 .wand{position:relative;height:25rem;margin-top:.5rem;-webkit-mask:linear-gradient(transparent,#000 32%,#000 74%,transparent);mask:linear-gradient(transparent,#000 32%,#000 74%,transparent)}
 .schraeg{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:.9rem;transform:translate(-50%,-50%) rotate(-13deg)}
 .schraeg div{display:grid;gap:.9rem;align-content:start}

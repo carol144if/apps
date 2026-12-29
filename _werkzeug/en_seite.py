@@ -8,6 +8,7 @@ Nutzt das Stylesheet von Word Loupe (wordloupe/wordloupe.css). Ohne JavaScript, 
 bauen.py schreibt en/index.html NICHT mehr (EIGENE_PFADE dort).
 """
 import json
+import os
 import pathlib
 
 WURZEL = pathlib.Path(__file__).resolve().parent.parent
@@ -142,6 +143,25 @@ STORE = {
     "Word Loupe": ("https://play.google.com/store/apps/details?id=at.wordloupe.app", "https://apps.apple.com/app/id6841494961",
                    False),
 }
+
+
+# Seiten des Studios in den Stores (alle Apps auf einen Blick): (Google Play, App Store). Gibt es erst nach dem Start.
+# Google und Apple erlauben ihre Abzeichen nur mit Link in den Store, darum erscheinen sie erst mit STORE_LIVE und Link.
+STORE_STUDIO = ("", "")
+
+
+def start_abzeichen():
+    """Offizielle Store-Abzeichen im Kopfbereich der Startseite (Caroline 29.12.2026: erst ab 1. Jänner 2027)."""
+    vorschau = os.environ.get("STORE_VORSCHAU")   # nur für Vorschaubilder, wie in bauen.py
+    if not (STORE_LIVE or vorschau):
+        return ""
+    teile = ""
+    for link, dateien, alt in ((STORE_STUDIO[1], ("app-store-de.svg", "app-store-en.png"), "Laden im App Store"),
+                               (STORE_STUDIO[0], ("google-play-de.png",), "Jetzt bei Google Play")):
+        datei = next(d for d in dateien if (WURZEL / "bilder" / "store" / d).exists())
+        if link or vorschau:
+            teile += f'<a href="{link or "#"}"><img src="bilder/store/{datei}" alt="{alt}" height="56"></a>'
+    return f'\n<p class="abzeichen-reihe">{teile}</p>' if teile else ""
 
 
 def store_liste():
@@ -639,7 +659,7 @@ def deutsche_startseite():
         for name, was, symbol, link, thema, bild in START_APPS)
     inhalt = html_kopf("Lupen-Apps: Apps in großer Schrift – Wortsuche, Sudoku & mehr", besch, url, "", TEILEN_DE, (website,), de=True,
                        farben='<meta name="color-scheme" content="light">\n<meta name="theme-color" content="#D0D1F6">',
-                       schrift=600, css="startseite.css?v=1") + f"""</head><body>
+                       schrift=600, css="startseite.css?v=2") + f"""</head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="buehne">
@@ -650,8 +670,7 @@ def deutsche_startseite():
 </header>
 <div class="breite held" id="inhalt"><div class="titel"><h1>Ruhige Apps in großer Schrift.</h1>
 <p class="unter">Für alle, die am Handy keine Lust auf winzige Buchstaben und Hektik haben.</p>
-<p class="knoepfe"><a class="knopf" href="#apps">Apps ansehen</a><a class="knopf linie" href="#ueber-uns">Das Studio</a></p>
-<ul class="fakten"><li><strong>{len(APPS_DE)}</strong> Apps</li><li><strong>iPhone, iPad</strong> und <strong>Android</strong></li><li>Aus <strong>Österreich</strong></li></ul></div></div>
+<p class="knoepfe"><a class="knopf" href="#apps">Apps ansehen</a><a class="knopf linie" href="#ueber-uns">Das Studio</a></p>{start_abzeichen()}</div></div>
 <div class="wand" role="img" aria-label="Bildschirme aus Walda, Wortlupe, Zahlenlupe, Gärtnermond und Walda merkt"><div class="schraeg">{wand}</div></div>
 </div>
 <main>
