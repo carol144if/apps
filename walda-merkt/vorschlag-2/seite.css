@@ -19,8 +19,7 @@ strong{font-weight:600}
 .knopf input,.ware input{position:absolute;opacity:0;width:1px;height:1px}
 .knopf:has(:focus-visible),.ware:has(:focus-visible){outline:3px solid var(--fokus);outline-offset:4px}
 
-.handy{background:#fff;padding:.6rem;border-radius:2.9rem;box-shadow:0 2.5rem 5rem -1rem #00000073}
-.handy img{border-radius:2.4rem;width:100%}
+.handy{display:block;height:auto;filter:drop-shadow(0 1.6rem 1.8rem #0000004d)}
 
 .oben{background:var(--tanne);color:#fff;--fokus:#fff;overflow:clip}
 header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem var(--rand)}
@@ -35,14 +34,14 @@ nav a:hover{text-decoration:underline}
 @media (max-width:22rem){.start h1{font-size:2.6rem}}
 .start p{font-size:clamp(1.35rem,1.1rem + .7vw,1.65rem);line-height:1.4;max-width:29rem;margin:1.8rem 0 2.2rem}
 .oben .knopf{background:#FFD766;color:#17251F}
-.handys{display:flex;justify-content:center;align-items:flex-start;margin-bottom:-4rem}
-.handys .handy{width:min(19rem,62vw);flex:none}
-.handys .links,.handys .rechts{width:min(16rem,52vw);margin-top:4.5rem}
-.handys .links{margin-right:-5rem;transform:rotate(-7deg)}
-.handys .rechts{margin-left:-5rem;transform:rotate(7deg)}
+.handys{display:flex;justify-content:center;align-items:center;margin-bottom:6rem}
+.handys .handy{flex:none;width:min(17rem,48vw)}
+.handys .links,.handys .rechts{width:min(13.5rem,38vw)}
+.handys .links{margin-right:max(-4rem,-13vw)}
+.handys .rechts{margin-left:max(-4rem,-13vw)}
 .handys .mitte{position:relative;z-index:1}
 @media (min-width:64rem){.start{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:1rem;min-height:calc(100svh - 5.2rem);padding-top:0}
-  .handys{align-self:center;margin:1rem 0 0}.handys .handy{width:clamp(15rem,min(24vw,44svh),23rem)}.handys .links,.handys .rechts{width:clamp(12rem,min(18vw,34svh),18rem)}}
+  .handys{align-self:center;margin:0 0 3rem}.handys .handy{width:clamp(13rem,min(21vw,39svh),23rem)}.handys .links,.handys .rechts{width:clamp(10.5rem,min(17vw,32svh),18.5rem)}}
 
 /* Kapitel legen sich beim Rollen übereinander */
 .stapel{position:relative;z-index:2}
@@ -53,8 +52,8 @@ nav a:hover{text-decoration:underline}
 .k1{background:#A9D3EC}.k2{background:#FFD766}.k3{background:#F5A99B}.k4{background:#24365E;color:#fff;--fokus:#fff}
 .innen{display:grid;gap:2.4rem;justify-items:center;max-width:74rem;margin-inline:auto}
 .kapitel p{font-size:clamp(1.35rem,1.1rem + .8vw,1.75rem);line-height:1.38;margin-top:1.3rem;max-width:27rem}
-.kapitel .handy{width:min(17rem,70vw);box-shadow:0 2rem 4rem -1.2rem #0006}
-@media (min-width:52rem){.innen{grid-template-columns:1.25fr 1fr;align-items:center;gap:4rem}.kapitel .handy{width:min(23rem,100%,46svh)}}
+.kapitel .handy{width:min(17rem,70vw)}
+@media (min-width:52rem){.innen{grid-template-columns:1.25fr 1fr;align-items:center;gap:4rem}.kapitel .handy{width:min(23rem,100%,37svh)}}
 @media (min-width:52rem) and (min-height:42rem){.kapitel{position:sticky;top:0;min-height:100svh;display:grid;align-items:center}}
 
 .probieren{position:relative;background:var(--grund);text-align:center;padding:clamp(5rem,10vw,9rem) var(--rand);min-height:44rem;display:grid;align-items:center}

@@ -8,19 +8,21 @@ import walda_merkt_seite as w
 
 KAPITEL = [
     ("k1", "kassenband", "Was stand auf der Liste?", "Drei Dinge merken, am Kassenband wiederfinden. So einfach fängt es an.",
-     "App-Bildschirm Kassenband: Igel Walda an der Kasse, auf dem Band liegen Banane, Apfel und Erdbeere."),
+     "App-Bildschirm Kassenband: Igel Walda an der Kasse, auf dem Band liegen Paprika, Zitrone und Erdbeere."),
     ("k2", "schafe", "Wer ist gesprungen?", "Ein Schaf mit Schal, eines mit Herz im Fell. Gut hinschauen und später wiedererkennen.",
      "App-Bildschirm Waldas Schafe: Ein Schaf mit Herz im Fell springt über einen weißen Zaun."),
     ("k3", "nachbarn", "Wie hieß der noch gleich?", "Walda stellt Ihnen die Nachbarn vor. Merken Sie sich die Namen?",
-     "App-Bildschirm Waldas Nachbarn: gezeichnete Tiere mit ihren Namen."),
+     "App-Bildschirm Waldas Nachbarn: Zeno der Bär, Rosa der Frosch, Mira das Schaf und Viktor der Fuchs."),
     ("k4", "reise", "Und morgen geht es weiter.", "Jeden Tag eine neue Liste, dazu eine Reise mit 120 Etappen, die sich an Sie anpasst.",
      "App-Bildschirm Waldas Reise: die Etappen 26 bis 30 auf einem gestrichelten Weg."),
 ]
 
 
 def handy(name, alt, lazy=True, klasse=""):
-    return (f'<div class="handy{" " + klasse if klasse else ""}"><img src="../bilder/app-{name}.webp" alt="{alt}" width="660" height="1117"'
-            f'{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}></div>')
+    """Fertig gezeichnetes Gerät mit Statusleiste (Quelle: project-files walda-webseite/quelle/handys/)."""
+    b, h = w.masse("handy-" + name)
+    return (f'<img class="handy{" " + klasse if klasse else ""}" src="../bilder/handy-{name}.webp" alt="{alt}" width="{b}" height="{h}"'
+            f'{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}>')
 
 
 def seite():
@@ -42,7 +44,7 @@ def seite():
 <link rel="canonical" href="{w.URL}">
 <link rel="icon" href="../symbol.png" type="image/png">
 <link rel="preload" href="../../schrift/gabarito-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="seite.css?v=2">
+<link rel="stylesheet" href="seite.css?v=3">
 </head>
 <body>
 <!--email_off-->
@@ -55,7 +57,7 @@ def seite():
 <div class="start-text"><h1>Ein Igel.<br>Ein Rabe.<br>17 Merkspiele.</h1>
 <p>Ruhig, liebevoll gezeichnet, ohne Werbung und ohne Abo. Ab <strong>23. Februar 2027</strong> gratis bei Google Play.</p>
 <a class="knopf" href="#probieren">Gleich ausprobieren</a></div>
-<div class="handys">{handy("nachbarn", "", False, "links")}{handy("schafe", "Die App Walda merkt am Handy: das Spiel Waldas Schafe", False, "mitte")}{handy("heimweg", "", False, "rechts")}</div>
+<div class="handys">{handy("nachbarn-links", "", False, "links")}{handy("zuhause", "Walda merkt am Handy: Igel Walda und Rabe Memo sitzen zu Hause am Tisch und spielen Karten.", False, "mitte")}{handy("schafe-rechts", "", False, "rechts")}</div>
 </section>
 </div>
 
