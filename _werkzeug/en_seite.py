@@ -71,7 +71,7 @@ def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=Fals
 <link rel="icon" href="{hoch}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{hoch}favicon.png">
 <link rel="preload" href="{hoch}schrift/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{hoch}wordloupe/wordloupe.css?v=14">
+<link rel="stylesheet" href="{hoch}wordloupe/wordloupe.css?v=15">
 </head><body{' class="gruen"' if de else ''}>
 <!--email_off-->
 <a class="skip" href="#inhalt">{'Zum Inhalt springen' if de else 'Skip to content'}</a>
@@ -106,6 +106,7 @@ def deutscher_fuss(hoch):
 <li><a href="{hoch}zahlenlupe/">Zahlenlupe</a></li>
 <li><a href="https://walda.lupenapps.com/">Walda</a></li>
 <li><a href="{hoch}gaertnermond/">Gärtnermond</a></li>
+<li><a href="{hoch}walda-merkt/">Walda merkt</a></li>
 <li><a href="{hoch}presse/">Presse</a></li>
 <li><a href="{hoch}impressum.html">Impressum</a></li>
 <li><a href="{hoch}datenschutz.html">Datenschutz</a></li>
@@ -214,10 +215,32 @@ APPS_DE = [
 ]
 
 
+# Angekündigte Apps, noch nicht im Store (Caroline 29.12.2026). Nur auf der deutschen Startseite: Hinweisband oben und
+# große Reihe am Ende. Unabhängig von STORE_LIVE. Am Start (23. Februar 2027) nach APPS_DE und STORE umziehen.
+BALD_DE = [
+    dict(name="Walda merkt", farbe="garten", symbol="walda-merkt/symbol.png", link="walda-merkt/",
+         illustration=True,
+         bild=("walda-merkt/bilder/szene.webp", 1206, 1356, "Igel Walda und Rabe Memo sitzen am Tisch und spielen Karten"),
+         de=("17 ruhige Merkspiele", "Walda ist ein vergesslicher Igel. Helfen Sie beim Merken: Einkaufslisten, Schafe, Wege und Namen.",
+             ["Auf der Seite gleich ausprobieren", "Ohne Werbung, ohne Konto, ohne Abo", "Allein oder zu zweit"]),
+         termin="Ab 23. Februar 2027", sprache_de="Bald neu"),
+]
+
+
+def bald_zeile(a):
+    return f'<p class="store-hinweis">{SVG_PLAY}<span>{a["termin"]} gratis bei Google Play</span></p>'
+
+
+def bald_band():
+    return "".join(
+        f'<section class="bald-band" aria-label="Bald neu"><div class="huelle"><a href="{a["link"]}"><img src="{a["symbol"]}" alt="" width="56" height="56">'
+        f'<span><strong>Bald neu: {a["name"]}</strong> {a["de"][0]}, {a["termin"].replace("Ab ", "ab ", 1)}</span>{PFEIL}</a></div></section>\n' for a in BALD_DE)
+
+
 def app_reihen(de, hoch):
     # Deutsch: Walda zuerst (als einzige schon vorbestellbar, Caroline 21.12.2026). Englisch: Word Loupe zuerst.
     walda = [a for a in APPS_DE if a["name"] == "Walda"]
-    reihe = (walda + [a for a in APPS_DE if a["name"] != "Walda"]) if de else [APPS_DE[-1]] + APPS_DE[:-1]
+    reihe = (walda + [a for a in APPS_DE if a["name"] != "Walda"] + BALD_DE) if de else [APPS_DE[-1]] + APPS_DE[:-1]
     teile = []
     for i, a in enumerate(reihe):
         titel, text, punkte = a["de"] if de else a["en"]
@@ -248,7 +271,7 @@ def app_reihen(de, hoch):
 <p>{text}</p>
 <ul class="haekchen">{lis}</ul>
 <p><a class="knopf" href="{link}">{mehr} {PFEIL}</a></p>
-{store_zeile(a["name"]) if de else ""}
+{(bald_zeile(a) if "termin" in a else store_zeile(a["name"])) if de else ""}
 </div>
 <div class="app-reihe-bild"><span class="kreis" aria-hidden="true"></span>{bild}</div>
 </div></section>""")
@@ -662,7 +685,7 @@ def deutsche_startseite():
 <h1 id="titel-start">Ruhige Apps <span>in großer Schrift</span></h1>
 <ul class="start-kacheln">{kacheln}</ul>
 </div></section>
-{kennzahlen_html()}
+{bald_band()}{kennzahlen_html()}
 
 <section class="apps-kopf" id="apps" aria-labelledby="titel-apps"><div class="huelle">
 <h2 id="titel-apps">Unsere Apps</h2>
