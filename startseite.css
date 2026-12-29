@@ -23,8 +23,9 @@ a{color:inherit;text-underline-offset:.2em}
 .buehne{position:relative;overflow:hidden;overflow:clip;background:linear-gradient(180deg,var(--oben),var(--grund))}
 .buehne>*{position:relative;z-index:1}
 .kopf{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:5rem;z-index:3!important}
-.marke{display:flex;flex:0 1 207px;align-items:center;min-width:0;min-height:48px}
-.marke img{width:100%;height:auto}
+.marke{display:flex;flex:0 1 auto;gap:.6rem;align-items:center;min-width:0;min-height:48px}
+.marke .zeichen{flex:none;width:40px;height:40px;border-radius:22%}
+.marke .wort{flex:0 1 155px;width:155px;min-width:0;height:auto}
 .kopf nav a{display:flex;align-items:center;min-height:48px;text-decoration:none}
 .kopf nav a:hover{text-decoration:underline}
 .gross{display:none}.kopf .gross ul{display:flex;gap:2.25rem}
@@ -133,7 +134,6 @@ h1{font-size:clamp(2.8rem,12.4vw,3.6rem);line-height:1.02}
   .schraeg{gap:1.5rem;left:54%}.schraeg div{gap:1.5rem}.schraeg img{width:17rem;border-radius:1.6rem}
   /* Kopf und Text liegen über der Bilderwand: leere Flächen lassen Klicks auf die Bilder durch */
   .kopf,.held{pointer-events:none}.kopf > *,.titel > *{pointer-events:auto}
-  .marke{flex-basis:clamp(170px,13.5vw,195px)}
   .kopf{z-index:4!important;justify-content:flex-start;gap:clamp(1.2rem,2.6vw,2.6rem)}.kopf .gross ul{gap:clamp(.9rem,1.5vw,1.4rem)}
   .apps{padding-top:5rem}
 }

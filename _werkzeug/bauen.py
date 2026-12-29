@@ -397,8 +397,8 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
         for n, h in fuss)
     # Kopfleiste: Marke links, die Apps der Seitensprache und der Sprachwechsel rechts
     start = f"{hoch}index.html" if sprache == "de" else f"{hoch}en/index.html"
-    # Deutsch: Schriftzug (dunkler Modus: weiß), Englisch: Symbol und „Loupe Apps“
-    marke = (f'<a class="marke schriftzug" href="{start}"><picture><source srcset="{hoch}bilder/logo-lupenapps-hell.svg" media="(prefers-color-scheme: dark)"><img src="{hoch}bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="186" height="36"></picture></a>' if sprache == "de" else
+    # Deutsch: L-Symbol und Schriftzug (dunkler Modus: weiß), Englisch: Symbol und „Loupe Apps“
+    marke = (f'<a class="marke schriftzug" href="{start}"><img class="zeichen" src="{hoch}favicon.png?v=2" alt="" width="40" height="40"><picture><source srcset="{hoch}bilder/logo-lupenapps-hell.svg" media="(prefers-color-scheme: dark)"><img src="{hoch}bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="186" height="36"></picture></a>' if sprache == "de" else
              f'<a class="marke" href="{start}"><img src="{hoch}favicon.png?v=2" alt="" width="40" height="40">Loupe Apps</a>')
     oben = [(a["name"], f"{hoch}{a['ordner']}/index.html", a["sprache"]) for a in SICHTBAR if a["sprache"] == sprache]
     oben.append(fuss[-1] + ("en" if sprache == "de" else "de",))
