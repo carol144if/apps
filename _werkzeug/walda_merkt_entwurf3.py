@@ -1,7 +1,7 @@
 """Dritter Entwurf für die Walda-merkt-Seite (Caroline 29.12.2026: „zu farbig, zu leer, zu wenig reduziert“).
 
 Idee: Die Seite ist selbst ein Merkspiel. Oben liegen sechs Dinge, weiter unten fehlt eines.
-Weißer Grund, schwarze Schrift, Farbe nur aus den Zeichnungen der App. Kein JavaScript.
+Farben und Schrift wie die neue Startseite (Flieder), sonst Farbe nur aus den Zeichnungen der App. Kein JavaScript.
 Schreibt walda-merkt/entwurf-3/index.html (noindex). Fragen und Spieleliste kommen aus walda_merkt_seite.py.
 """
 from PIL import Image
@@ -45,13 +45,13 @@ def seite():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#D0D1F6">
 <title>{w.TITEL}</title>
 <meta name="description" content="{w.BESCHREIBUNG}">
 <link rel="canonical" href="{w.URL}">
 <link rel="icon" href="../symbol.png" type="image/png">
-<link rel="preload" href="../../schrift/gabarito-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="seite.css?v=1">
+<link rel="preload" href="../../schrift/hanken-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="seite.css?v=2">
 </head>
 <body>
 <!--email_off-->
@@ -63,6 +63,7 @@ def seite():
 <h1>Was war da noch?</h1>
 <p>Igel Walda vergisst alles. Helfen Sie ihm mit 17 ruhigen Merkspielen, ohne Werbung und ohne Abo.</p>
 <p class="termin">Ab 23. Februar 2027 gratis bei Google Play</p>
+<a class="knopf" href="#probieren">Gleich ausprobieren</a>
 <div class="buehne">
 <ul class="dinge" aria-label="Sechs Dinge zum Merken">{dinge}</ul>
 <div class="handys">{handy("nachbarn-links", "", "links", False)}{handy("zuhause", "Walda merkt am Handy: Igel Walda und Rabe Memo sitzen zu Hause am Tisch und spielen Karten.", "mitte", False)}{handy("schafe-rechts", "", "rechts", False)}</div>
