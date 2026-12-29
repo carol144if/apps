@@ -15,7 +15,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 ZIEL = WURZEL / "walda-merkt"
 URL = "https://lupenapps.com/walda-merkt/"
-CSS = 6
+CSS = 7
 PLAY = ""  # z. B. "https://play.google.com/store/apps/details?id=…"
 GESTARTET = False
 
@@ -49,7 +49,6 @@ GRUPPEN = [
     ]),
 ]
 
-DINGE = "apfel schluessel teekanne tulpe regenschirm laterne".split()  # Schmuck rund um die Handys
 NACHBARN = [("fuchs", "Anton"), ("eule", "Paula"), ("pinguin", "David"), ("katze", "Lotte"), ("loewe", "Emil"), ("maus", "Willi")]
 HUETE = [("stroh", "Strohhut", "vogel-blaumeise", "Eine Blaumeise"), ("zylinder", "Zylinder", "memo", "Rabe Memo"), ("zauber", "Zauberhut", "vogel-rotkehlchen", "Ein Rotkehlchen")]
 
@@ -120,7 +119,6 @@ def handy(name, alt, klasse="", lazy=True):
 
 
 def seite():
-    dinge = "".join(f'<li class="d-{d}">{bild("ding-" + d, lazy=False)}</li>' for d in DINGE)
     schafe = "".join(bild(f"schaf{i}", "", f"s{i}") for i in range(1, 6))
     huete = "".join(f'<li><label><input type="checkbox" aria-label="{n} heben"{" class=" + chr(34) + "da" + chr(34) if u == "memo" else ""}{" checked" if h == "stroh" else ""}>'
                     f'{bild(u, a, "drunter")}{bild("hut-" + h, "", "hut")}</label></li>' for h, n, u, a in HUETE)
@@ -164,7 +162,6 @@ def seite():
 <p class="termin">Ab 23. Februar 2027 gratis bei Google Play</p>
 {laden_knopf()}<a class="knopf{" linie" if PLAY else ""}" href="#memo">Gleich ausprobieren</a>
 <div class="buehne">
-<ul class="dinge" aria-hidden="true">{dinge}</ul>
 <div class="handys">{handy("nachbarn-links", "", "links", False)}{handy("zuhause", "Walda merkt am Handy: Igel Walda und Rabe Memo sitzen zu Hause am Tisch und spielen Karten.", "mitte", False)}{handy("schafe-rechts", "", "rechts", False)}</div>
 </div>
 </section>

@@ -37,16 +37,6 @@ section{position:relative}
 .handys .links,.handys .rechts{width:min(17rem,36vw)}
 .handys .links{margin-right:max(-4.5rem,-11vw)}.handys .rechts{margin-left:max(-4.5rem,-11vw)}
 .handys .mitte{position:relative;z-index:1}
-.dinge{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem;align-items:end;margin-bottom:1.6rem}
-.dinge img{width:100%;max-width:5.5rem;height:4.4rem;object-fit:contain;margin:auto}
-@media (min-width:60rem){
-  .dinge{position:absolute;inset:0;display:block;margin:0}
-  .dinge li{position:absolute;width:clamp(6rem,10vw,9.5rem)}
-  .dinge img{max-width:none;height:auto}
-  .d-apfel{left:7%;top:-4%}.d-schluessel{left:0;top:35%}.d-teekanne{left:7%;top:70%}
-  .d-tulpe{right:9%;top:-3%}.d-regenschirm{right:0;top:33%}.d-laterne{right:9%;top:67%}
-  .d-tulpe,.d-laterne{width:clamp(4.4rem,7vw,6.8rem)!important}
-}
 
 .weide,.kachel,.taeglich{background:var(--kachel);border-radius:var(--rund);margin:0 var(--rand);overflow:clip}
 .weide{background:linear-gradient(180deg,#fff 20%,var(--karte2));text-align:center;padding-top:clamp(2.8rem,5vw,4.6rem)}
@@ -104,8 +94,6 @@ footer p,footer nav{font-size:1.1rem}
 
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  .dinge li{animation:schweben 7s ease-in-out infinite alternate}
-  .dinge li:nth-child(2n){animation-duration:9s;animation-delay:-4s}.dinge li:nth-child(3n){animation-duration:8s;animation-delay:-6s}
   @supports (animation-timeline:view()){
     .herde img{animation:sprung linear both;animation-timeline:view();animation-range:entry 20% cover 60%}
   }
