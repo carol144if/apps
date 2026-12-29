@@ -19,7 +19,7 @@ strong{font-weight:600}
 .knopf input,.ware input{position:absolute;opacity:0;width:1px;height:1px}
 .knopf:has(:focus-visible),.ware:has(:focus-visible){outline:3px solid var(--fokus);outline-offset:4px}
 
-.handy{background:#0E1512;padding:.6rem;border-radius:2.9rem;box-shadow:0 2.5rem 5rem -1rem #00000073,inset 0 0 0 1px #ffffff40}
+.handy{background:#fff;padding:.6rem;border-radius:2.9rem;box-shadow:0 2.5rem 5rem -1rem #00000073}
 .handy img{border-radius:2.4rem;width:100%}
 
 .oben{background:var(--tanne);color:#fff;--fokus:#fff;overflow:clip}
@@ -34,7 +34,7 @@ nav a:hover{text-decoration:underline}
 .start h1{font-size:clamp(3rem,1.4rem + 5vw,5.8rem);white-space:nowrap}
 @media (max-width:22rem){.start h1{font-size:2.6rem}}
 .start p{font-size:clamp(1.35rem,1.1rem + .7vw,1.65rem);line-height:1.4;max-width:29rem;margin:1.8rem 0 2.2rem}
-.oben .knopf{background:#F2D08A;color:#17251F}
+.oben .knopf{background:#FFD766;color:#17251F}
 .handys{display:flex;justify-content:center;align-items:flex-start;margin-bottom:-4rem}
 .handys .handy{width:min(19rem,62vw);flex:none}
 .handys .links,.handys .rechts{width:min(16rem,52vw);margin-top:4.5rem}
@@ -49,7 +49,8 @@ nav a:hover{text-decoration:underline}
 .kapitel{position:relative;padding:clamp(3rem,6vw,5rem) var(--rand);border-radius:clamp(2rem,4vw,3.5rem) clamp(2rem,4vw,3.5rem) 0 0;color:#17251F}
 .kapitel{margin-top:-3.5rem;padding-bottom:clamp(6.5rem,10vw,8.5rem)}
 .kapitel:last-child{padding-bottom:clamp(3rem,6vw,5rem)}
-.k1{background:#F1E3CC}.k2{background:#C9DFBE}.k3{background:#F0CDBE}.k4{background:#BFDCEB}
+/* Jede Fläche hat eine andere Farbfamilie als ihr App-Bild: nie Braun auf Braun oder Grün auf Grün (Caroline 29.12.2026) */
+.k1{background:#A9D3EC}.k2{background:#FFD766}.k3{background:#F5A99B}.k4{background:#24365E;color:#fff;--fokus:#fff}
 .innen{display:grid;gap:2.4rem;justify-items:center;max-width:74rem;margin-inline:auto}
 .kapitel p{font-size:clamp(1.35rem,1.1rem + .8vw,1.75rem);line-height:1.38;margin-top:1.3rem;max-width:27rem}
 .kapitel .handy{width:min(17rem,70vw);box-shadow:0 2rem 4rem -1.2rem #0006}

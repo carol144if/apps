@@ -42,7 +42,7 @@ def seite():
 <link rel="canonical" href="{w.URL}">
 <link rel="icon" href="../symbol.png" type="image/png">
 <link rel="preload" href="../../schrift/gabarito-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="seite.css?v=1">
+<link rel="stylesheet" href="seite.css?v=2">
 </head>
 <body>
 <!--email_off-->
@@ -55,7 +55,7 @@ def seite():
 <div class="start-text"><h1>Ein Igel.<br>Ein Rabe.<br>17 Merkspiele.</h1>
 <p>Ruhig, liebevoll gezeichnet, ohne Werbung und ohne Abo. Ab <strong>23. Februar 2027</strong> gratis bei Google Play.</p>
 <a class="knopf" href="#probieren">Gleich ausprobieren</a></div>
-<div class="handys">{handy("schafe", "", False, "links")}{handy("kassenband", "Die App Walda merkt am Handy: das Spiel Kassenband", False, "mitte")}{handy("heimweg", "", False, "rechts")}</div>
+<div class="handys">{handy("nachbarn", "", False, "links")}{handy("schafe", "Die App Walda merkt am Handy: das Spiel Waldas Schafe", False, "mitte")}{handy("heimweg", "", False, "rechts")}</div>
 </section>
 </div>
 
