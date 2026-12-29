@@ -1,0 +1,57 @@
+# Walda merkt
+
+> „Walda merkt“ ist eine App mit 17 ruhigen Merkspielen rund um den vergesslichen Igel Walda und den Raben Memo. Sie erscheint am 23. Februar 2027 bei Google Play, ist gratis nutzbar, ohne Werbung, ohne Konto und ohne Abo. „Walda merkt Pro“ kostet einmalig 9,99 € (Schweiz 8,00 CHF). Entwickelt von Caroline Tomanik, Lupen-Apps (Immografik e.U.), Österreich.
+
+Die Spiele sind Unterhaltung, kein Medizinprodukt. „Walda merkt“ ist nicht dieselbe App wie „Walda“ (Stimmungstagebuch, https://walda.lupenapps.com/).
+
+## Die Spiele
+- Kassenband: Was stand auf der Einkaufsliste?
+- Zettel: Wörter lesen, Bilder wiederfinden.
+- Schrank: Was kam in welches Fach?
+- Was fehlt?: Eben war es noch da.
+- Gartenbeet: Wo ist was gewachsen?
+- Teich-Paare: Zwei gleiche unter den Seerosen.
+- Vogel-Reihe: Wer hüpft nach wem?
+- Fische: Welche Arten suchen wir im Teich?
+- Waldas Schafe: Welche sind über den Zaun gesprungen?
+- Waldas Hühnerstall: Wie viele Eier liegen in welchem Nest?
+- Rezept: In der richtigen Reihenfolge kochen.
+- Was ist anders?: Was hat Walda im Regal ausgetauscht?
+- Mahjong: Freie Paare abräumen.
+- Telefon: Eine Nummer im Kopf behalten.
+- Waldas Nachbarn: Wer heißt wie?
+- Memo versteckt sich: Unter welchem Hut sitzt der Rabe?
+- Der Heimweg: Welchen Weg ist Walda gegangen?
+
+## Fragen und Antworten
+### Was ist „Walda merkt“?
+„Walda merkt“ ist eine App mit 17 ruhigen Merkspielen. Sie helfen dem vergesslichen Igel Walda, sich Einkaufslisten, Wege, Namen und Reihenfolgen zu merken. Die App kommt ohne Werbung, ohne Konto und ohne Abo aus.
+
+### Ab wann gibt es „Walda merkt“?
+Ab 23. Februar 2027 bei Google Play.
+
+### Auf welchen Geräten läuft die App?
+Zum Start auf Handys und Tablets mit Android, hochkant und quer. Eine Fassung für iPhone und iPad ist in Arbeit.
+
+### Was kostet „Walda merkt“?
+Die App ist gratis. Dazu gehören die Liste des Tages, vier Spiele, drei Stufen und die ersten 15 Etappen der Reise. Fünf weitere Spiele können Sie jeden Tag einmal ausprobieren. „Walda merkt Pro“ öffnet alles und kostet einmalig 9,99 €, in der Schweiz 8,00 CHF. Es gibt kein Abo.
+
+### Für wen sind die Spiele gedacht?
+Für alle, die gern knobeln: allein, zu zweit an einem Gerät oder reihum in der Familie. Sechs Stufen von Leicht bis Meister und vier Tempo-Stufen sorgen dafür, dass es für jeden passt.
+
+### Was passiert, wenn ich mir etwas nicht gemerkt habe?
+Nichts Schlimmes. Man kann nicht verlieren. Fehler kosten nur Sterne, und Rabe Memo gibt Ihnen einen Hinweis.
+
+### Ist das dieselbe App wie „Walda“?
+Nein, es sind zwei Apps mit demselben Igel. „Walda“ ist ein Stimmungstagebuch für gute und schwere Tage. In „Walda merkt“ wird gespielt.
+
+### Was geschieht mit meinen Daten?
+Ihr Spielstand bleibt auf Ihrem Gerät. Es gibt keine Anmeldung und keine Werbung. Eine anonyme Statistik gibt es nur, wenn Sie Ja sagen.
+
+### Wer steckt hinter „Walda merkt“?
+Caroline Tomanik, Entwicklerin aus Österreich. Ihr App-Studio heißt Lupen-Apps.
+
+## Seiten
+- Startseite: https://lupenapps.com/walda-merkt/
+- Datenschutz: https://lupenapps.com/walda-merkt/datenschutz
+- Alle Apps: https://lupenapps.com/
