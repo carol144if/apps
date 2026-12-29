@@ -1,5 +1,6 @@
 """Seite „Walda merkt“ (Merkspiele), Ankündigung vor dem Start am 23. Februar 2027.
 
+Die echte App steht im Mittelpunkt (Vorschlag 2, von Caroline am 29.12.2026 gewählt). Jede Farbfläche unterscheidet sich klar vom App-Bild.
 Schreibt walda-merkt/index.html und walda-merkt/llms.txt. Aussehen: walda-merkt/walda-merkt.css.
 Aufruf: python3 _werkzeug/walda_merkt_seite.py
 
@@ -14,7 +15,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 ZIEL = WURZEL / "walda-merkt"
 URL = "https://lupenapps.com/walda-merkt/"
-CSS = 3
+CSS = 4
 PLAY = ""  # z. B. "https://play.google.com/store/apps/details?id=…"
 GESTARTET = False
 
@@ -133,7 +134,7 @@ def daten():
     verlag = {"@id": "https://lupenapps.com/#organisation"}
     app = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Walda merkt", "alternateName": "Walda merkt: Merkspiele",
            "url": URL, "description": BESCHREIBUNG, "image": URL + "symbol.png",
-           "screenshot": [URL + f"bilder/app-{n}.webp" for n in ("reise",)],
+           "screenshot": [URL + f"bilder/handy-{n}.webp" for n in ("zuhause", "kassenband", "schafe", "nachbarn", "reise")],
            "operatingSystem": "Android", "applicationCategory": "GameApplication", "genre": "Merkspiele", "inLanguage": "de",
            "datePublished": "2027-02-23",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availabilityStarts": "2027-02-23",
@@ -148,27 +149,44 @@ def daten():
     return "\n".join(map(ld, (app, verlag_voll, faq)))
 
 
-def start_hinweis():
-    if GESTARTET:
-        return f'<p class="termin"><a class="knopf" href="{PLAY}">Bei Google Play laden</a></p>'
-    knopf = f'<a class="knopf" href="{PLAY}">Bei Google Play vormerken</a>' if PLAY else ""
-    return f'<p class="termin"><strong>Ab 23. Februar 2027</strong> gratis bei Google Play</p>{knopf}'
+KAPITEL = [
+    ("k1", "kassenband", "Was stand auf der Liste?", "Drei Dinge merken, am Kassenband wiederfinden. So einfach fängt es an.",
+     "App-Bildschirm Kassenband: Igel Walda an der Kasse, auf dem Band liegen Paprika, Zitrone und Erdbeere."),
+    ("k2", "schafe", "Wer ist gesprungen?", "Ein Schaf mit Schal, eines mit Herz im Fell. Gut hinschauen und später wiedererkennen.",
+     "App-Bildschirm Waldas Schafe: Ein Schaf mit Herz im Fell springt über einen weißen Zaun."),
+    ("k3", "nachbarn", "Wie hieß der noch gleich?", "Walda stellt Ihnen die Nachbarn vor. Merken Sie sich die Namen?",
+     "App-Bildschirm Waldas Nachbarn: Zeno der Bär, Rosa der Frosch, Mira das Schaf und Viktor der Fuchs."),
+    ("k4", "reise", "Und morgen geht es weiter.", "Jeden Tag eine neue Liste, dazu eine Reise mit 120 Etappen, die sich an Sie anpasst.",
+     "App-Bildschirm Waldas Reise: die Etappen 26 bis 30 auf einem gestrichelten Weg."),
+]
+
+
+def laden_knopf():
+    """Knopf zu Google Play: erst sichtbar, wenn PLAY gesetzt ist. Am Start auch den Satz „Ab 23. Februar“ in seite() anpassen."""
+    return f'<a class="knopf" href="{PLAY}">{"Bei Google Play laden" if GESTARTET else "Bei Google Play vormerken"}</a> ' if PLAY else ""
+
+
+def handy(name, alt, lazy=True, klasse=""):
+    """Fertig gezeichnetes Gerät mit Statusleiste (Quelle: project-files walda-webseite/quelle/handys/)."""
+    b, h = masse("handy-" + name)
+    return (f'<img class="handy{" " + klasse if klasse else ""}" src="bilder/handy-{name}.webp" alt="{alt}" width="{b}" height="{h}"'
+            f'{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}>')
 
 
 def seite():
-    spiele = {i: (g, i, t, satz) for g, (_, l) in enumerate(GRUPPEN, 1) for i, t, satz in l}
-    karten = "".join(f'<li class="g{g}">{bild("spiel-" + i, *masse("spiel-" + i))}<h3>{t}</h3><p>{satz}</p></li>'
-                     for g, i, t, satz in [spiele[i] for i in REIHE])
+    kapitel = "".join(f'<section class="kapitel {k}" aria-labelledby="t-{k}"><div class="innen"><div><h2 id="t-{k}">{t}</h2><p>{s}</p></div>{handy(b, alt)}</div></section>\n'
+                      for k, b, t, s, alt in KAPITEL)
+    namen = "".join(f'<li><img src="bilder/spiel-{i}.webp" alt="" width="{masse("spiel-" + i)[0]}" height="{masse("spiel-" + i)[1]}" loading="lazy">{t}</li>'
+                    for i, t in [(i, t) for x in REIHE for _, l in GRUPPEN for i, t, _ in l if i == x])
     fragen = "\n".join(f"<details><summary>{f}</summary><p>{a}</p></details>" for f, a in FRAGEN)
+    kleines_spiel = spiel()
     return f"""<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="p:domain_verify" content="8ac6fca6f1a1fc43f9d83e2928c11206">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#BDD7E3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1B2940" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#173D2F">
 <title>{TITEL}</title>
 <meta name="description" content="{BESCHREIBUNG}">
 <link rel="canonical" href="{URL}">
@@ -191,63 +209,41 @@ def seite():
 <body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-<header class="leiste">
-<a class="marke" href="./"><img src="symbol.png" alt="" width="40" height="40">Walda merkt</a>
-<nav aria-label="Hauptmenü"><a class="breit" href="#spiele">Spiele</a><a class="breit" href="#kosten">Preis</a><a class="breit" href="#fragen">Fragen</a><a href="../">Alle Apps</a></nav>
-</header>
-<main id="inhalt">
-<section class="start">
-<div class="start-text">
-<h1>Was stand noch auf der Liste?</h1>
-<p class="lead">17 ruhige Merkspiele mit Walda, dem vergesslichen Igel. Ohne Werbung, ohne Abo.</p>
-{start_hinweis()}
-<p><a class="knopf{" hell" if PLAY else ""}" href="#probieren">Gleich ausprobieren</a></p>
+<div class="oben">
+<header><a class="marke" href="./"><img src="symbol.png" alt="" width="44" height="44">Walda merkt</a>
+<nav aria-label="Hauptmenü"><a class="breit" href="#spiele">Spiele</a><a class="breit" href="#preis">Preis</a><a class="breit" href="#fragen">Fragen</a><a href="../">Alle Apps</a></nav></header>
 </div>
-{bild("szene-breit", 1809, 1179, "Igel Walda und Rabe Memo sitzen am Tisch und spielen Karten. Zwei Karten zeigen einen Apfel, eine ist noch verdeckt.", False, "szene")}
+<main id="inhalt">
+<div class="oben">
+<section class="start">
+<div class="start-text"><h1>Ein Igel.<br>Ein Rabe.<br>17 Merkspiele.</h1>
+<p>Ruhig, liebevoll gezeichnet, ohne Werbung und ohne Abo. Ab <strong>23. Februar 2027</strong> gratis bei Google Play.</p>
+{laden_knopf()}<a class="knopf{" zweit" if PLAY else ""}" href="#probieren">Gleich ausprobieren</a></div>
+<div class="handys">{handy("nachbarn-links", "", False, "links")}{handy("zuhause", "Walda merkt am Handy: Igel Walda und Rabe Memo sitzen zu Hause am Tisch und spielen Karten.", False, "mitte")}{handy("schafe-rechts", "", False, "rechts")}</div>
 </section>
+</div>
 
-<section class="flaeche probieren" id="probieren" aria-label="Kleines Spiel zum Ausprobieren">
-{spiel()}
+<div class="stapel">
+{kapitel}</div>
+
+<section class="probieren" id="probieren" aria-label="Kleines Spiel zum Ausprobieren">
+{kleines_spiel}
 <p class="spiel-ersatz">Ihr Browser kann das kleine Spiel leider nicht zeigen. In der App läuft es ab 23. Februar 2027.</p>
 </section>
 
-<section class="spiele" id="spiele" aria-labelledby="t-spiele">
-<h2 id="t-spiele">17 Spiele zum Merken und Knobeln</h2>
-<div class="reihe" role="region" tabindex="0" aria-label="Alle 17 Spiele, seitlich blättern"><ul>{karten}</ul></div>
+<section class="alle" id="spiele" aria-labelledby="t-alle"><h2 id="t-alle">Alle 17 Spiele</h2><ul>{namen}</ul></section>
+
+<section class="preis" id="preis" aria-labelledby="t-preis">
+<h2 id="t-preis">Gratis spielen.<br>Oder einmal 9,99 €.</h2>
+<p>Die Liste des Tages, vier Spiele und die ersten 15 Etappen sind gratis, fünf weitere Spiele jeden Tag einmal. „Walda merkt Pro“ öffnet alles: einmal zahlen, kein Abo. In der Schweiz 8,00 CHF.</p>
 </section>
 
-<section class="flaeche reise" aria-labelledby="t-reise">
-<div class="reise-text"><h2 id="t-reise">Jeden Tag ein Stück weiter</h2>
-<p>120 Etappen, vom Supermarkt bis zum Wintermarkt. Und jeden Tag eine neue Liste.</p></div>
-{bild("app-reise", 660, 1117, "App-Bildschirm: Waldas Reise mit den Etappen 26 bis 30 auf einem gestrichelten Weg.", klasse="schirm")}
-</section>
-
-<section class="ruhe" aria-labelledby="t-ruhe">
-{bild("memo", *masse("memo"), "Rabe Memo mit seiner Lupe", True, "memo")}
-<h2 id="t-ruhe">Verlieren kann man hier nicht.</h2>
-<p>Sie wählen das Tempo, von Ruhig bis Turbo. Und wenn Sie nicht weiterwissen, hilft Rabe Memo.</p>
-</section>
-
-<section class="flaeche kosten" id="kosten" aria-labelledby="t-kosten">
-<h2 id="t-kosten">Gratis spielen, solange Sie möchten.</h2>
-<p>Wer alles möchte, zahlt einmal <strong>9,99 €</strong> für „Walda merkt Pro“, in der Schweiz 8,00 CHF. Ein Abo gibt es nicht.</p>
-<details><summary>Was ist gratis, was ist Pro?</summary>
-<h3>Gratis</h3><ul><li>Die Liste des Tages</li><li>Vier Spiele: Kassenband, Gartenbeet, Teich-Paare und Was fehlt?</li><li>Fünf weitere Spiele, jeden Tag einmal</li><li>Drei Stufen, zwei Orte und die ersten 15 Etappen</li></ul>
-<h3>Walda merkt Pro</h3><ul><li>Alle 17 Spiele, so oft Sie möchten</li><li>Alle sechs Stufen, alle sechs Orte, alle 120 Etappen</li><li>Die Tagesrunde mit drei Spielen</li><li>Bis zu fünf Spieler, jeder mit eigenem Spielstand</li><li>Mehr Sachen für Waldas Zimmer und Garten</li></ul>
-</details>
-</section>
-
-<section class="fragen" id="fragen" aria-labelledby="t-fragen">
-<h2 id="t-fragen">Fragen?</h2>
+<section class="fragen" id="fragen" aria-labelledby="t-fragen"><h2 id="t-fragen">Häufige Fragen</h2><div>
 {fragen}
-<p class="kontakt">Noch eine? <a href="mailto:hallo@lupenapps.com?subject=Walda%20merkt">hallo@lupenapps.com</a></p>
-</section>
+<p class="kontakt">Noch eine Frage? <a href="mailto:hallo@lupenapps.com?subject=Walda%20merkt">hallo@lupenapps.com</a></p></div></section>
 </main>
-
-<footer>
-<p>Walda merkt · Lupen-Apps, gemacht in Österreich</p>
-<nav aria-label="Fußzeile"><a href="../">Alle Apps</a><a href="https://walda.lupenapps.com/">Walda</a><a href="datenschutz.html">Datenschutz</a><a href="../impressum.html">Impressum</a><a href="../barrierefreiheit.html">Barrierefreiheit</a></nav>
-</footer>
+<footer><p>Walda merkt · Lupen-Apps, gemacht in Österreich</p>
+<nav aria-label="Fußzeile"><a href="../">Alle Apps</a><a href="https://walda.lupenapps.com/">Walda</a><a href="datenschutz.html">Datenschutz</a><a href="../impressum.html">Impressum</a><a href="../barrierefreiheit.html">Barrierefreiheit</a></nav></footer>
 <!--/email_off-->
 </body>
 </html>

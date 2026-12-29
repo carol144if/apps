@@ -1,58 +1,64 @@
-/* Walda merkt: Farben und Schrift wie in der App (Himmel, Sand, Salbei, Tinte, Ocker; Gabarito).
-   Das kleine Spiel braucht kein JavaScript: Kästchen + :has(). Aufbau: _werkzeug/walda_merkt_seite.py */
+/* Walda merkt: Die App im Mittelpunkt. Tannengrün, Weiß, echte Bildschirme. */
 @font-face{font-family:Gabarito;src:url(../schrift/gabarito-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Gabarito;src:url(../schrift/gabarito-600.woff2) format('woff2');font-weight:600;font-display:swap}
-:root{--himmel:#BDD7E3;--sand:#EADCC9;--salbei:#D5E0C6;--grund:#FBF7F0;--karte:#FFFFFF;--tinte:#26364D;--leise:#3E4C62;
-  --knopf:#26364D;--knopftext:#FFFFFF;--linie:#D9CDBB;--gruen:#25593F;--fokus:#26364D;--band:#4A5A73;--bandhell:#55657E;--marker:#E9BE63}
-@media (prefers-color-scheme:dark){:root{--himmel:#1B2940;--sand:#332E2C;--salbei:#223029;--grund:#161C27;--karte:#243145;--tinte:#F2EDE4;--leise:#D2D6DD;
-  --knopf:#F2D9A2;--knopftext:#1B2436;--linie:#45526A;--gruen:#A5DBBE;--fokus:#F2D9A2;--band:#35435A;--bandhell:#3D4C64;--marker:#6B531C}}
-@media (prefers-contrast:more){:root{--leise:var(--tinte);--linie:var(--tinte)}}
+:root{--tanne:#173D2F;--tinte:#17251F;--leise:#41504A;--karte:#fff;--gruen:#25593F;--linie:#D5DDD8;--fokus:#17251F;--grund:#fff;--rand:clamp(1.25rem,6vw,6rem)}
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:5.5rem}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
 body{font:400 1.25rem/1.5 Gabarito,system-ui,sans-serif;color:var(--tinte);background:var(--grund);overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 ul{padding:0;list-style:none}
-a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.1em}
-h1,h2,h3{font-weight:600;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(3.1rem,1.6rem + 6.4vw,7.2rem);line-height:.95;letter-spacing:-.025em}
-h2{font-size:clamp(2.4rem,1.5rem + 3.8vw,4.8rem);line-height:1;letter-spacing:-.02em}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2{font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(3.2rem,1.2rem + 6.6vw,7rem);line-height:.96}
+h2{font-size:clamp(2.6rem,1.4rem + 4.4vw,5.4rem);line-height:.98}
 p{text-wrap:pretty}
+strong{font-weight:600}
 :focus-visible{outline:3px solid var(--fokus);outline-offset:4px;border-radius:.6rem}
-.skip{position:absolute;left:-999rem}.skip:focus{left:1rem;top:1rem;z-index:9;background:var(--karte);padding:.8rem 1.2rem}
-section{text-align:center;padding:clamp(5rem,11vw,9rem) 1.25rem}
-section>p,.reise-text p{font-size:clamp(1.3rem,1.1rem + .7vw,1.7rem);line-height:1.4;max-width:34rem;margin:1.4rem auto 0}
-/* Große runde Flächen statt durchgehender Streifen */
-.flaeche{margin-inline:clamp(.6rem,1.4vw,1.4rem);border-radius:clamp(2rem,4vw,3.5rem)}
-
-.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:4.2rem;padding:.8rem 2.6rem;border:0;border-radius:99rem;
-  background:var(--knopf);color:var(--knopftext);font:600 1.4rem/1.2 Gabarito,system-ui,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation}
-.knopf:active{transform:scale(.97)}
-.hell{background:var(--karte);color:var(--tinte)}
+.skip{position:absolute;left:-999rem}.skip:focus{left:1rem;top:1rem;z-index:9;background:#fff;color:#17251F;padding:.8rem 1.2rem}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:4.2rem;padding:.8rem 2.4rem;border:0;border-radius:1.1rem;background:var(--tanne);color:#fff;font:600 1.35rem/1.2 Gabarito,system-ui,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation}
 .knopf input,.ware input{position:absolute;opacity:0;width:1px;height:1px}
 .knopf:has(:focus-visible),.ware:has(:focus-visible){outline:3px solid var(--fokus);outline-offset:4px}
 
-/* Schwebende Leiste */
-.leiste{position:sticky;top:.8rem;z-index:5;width:min(58rem,100% - 1.6rem);margin:.8rem auto -4.8rem;height:4rem;padding:0 1.6rem 0 .7rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--karte);border-radius:99rem;box-shadow:0 .5rem 2rem #26364d1f}
-.marke{display:flex;align-items:center;gap:.7rem;font-weight:600;text-decoration:none;min-height:3rem;white-space:nowrap}
-.marke img{border-radius:.8rem}
-nav{display:flex;flex-wrap:wrap;gap:0 1.6rem}
+.handy{display:block;height:auto;filter:drop-shadow(0 1.6rem 1.8rem #0000004d)}
+
+.oben{background:var(--tanne);color:#fff;--fokus:#fff;overflow:clip}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem var(--rand)}
+.marke{display:flex;align-items:center;gap:.8rem;font-weight:600;font-size:1.35rem;text-decoration:none;min-height:3rem;white-space:nowrap}
+.marke img{border-radius:.8rem;box-shadow:0 0 0 2px #ffffff59}
+nav{display:flex;flex-wrap:wrap;gap:0 1.8rem}
 nav a{display:inline-flex;align-items:center;min-height:3rem;text-decoration:none}
 nav a:hover{text-decoration:underline}
 @media (max-width:44rem){.breit{display:none}}
+.start{padding:clamp(2rem,5vw,4.5rem) var(--rand) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:3.5rem}
+.start h1{font-size:clamp(3rem,1.4rem + 5vw,5.8rem);white-space:nowrap}
+@media (max-width:22rem){.start h1{font-size:2.6rem}}
+.start p{font-size:clamp(1.35rem,1.1rem + .7vw,1.65rem);line-height:1.4;max-width:29rem;margin:1.8rem 0 2.2rem}
+.oben .knopf{background:#FFD766;color:#17251F}
+.oben .knopf.zweit{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff;margin-top:.8rem}
+.handys{display:flex;justify-content:center;align-items:center;margin-bottom:6rem}
+.handys .handy{flex:none;width:min(17rem,48vw)}
+.handys .links,.handys .rechts{width:min(13.5rem,38vw)}
+.handys .links{margin-right:max(-4rem,-13vw)}
+.handys .rechts{margin-left:max(-4rem,-13vw)}
+.handys .mitte{position:relative;z-index:1}
+@media (min-width:64rem){.start{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:1rem;min-height:calc(100svh - 5.2rem);padding-top:0}
+  .handys{align-self:center;margin:0 0 3rem}.handys .handy{width:clamp(13rem,min(21vw,39svh),23rem)}.handys .links,.handys .rechts{width:clamp(10.5rem,min(17vw,32svh),18.5rem)}}
 
-/* Erster Bildschirm: Wand und Boden, die Szene steht mitten im Raum */
-.start{min-height:100svh;padding:6.6rem 1.25rem 0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:1rem;
-  --boden:clamp(5rem,9vw,8.5rem);background:linear-gradient(to top,var(--sand) var(--boden),var(--himmel) var(--boden))}
-.start-text>*+*{margin-top:1.1rem}
-.start h1{max-width:11em;font-size:min(clamp(3.1rem,1.6rem + 6.4vw,7.2rem),max(3.1rem,11.5svh))}
-.lead{font-size:clamp(1.35rem,1.1rem + .9vw,1.8rem);line-height:1.35;max-width:min(42rem,100%);text-wrap:balance;margin-inline:auto}
-.termin{font-size:1.3rem}
-.termin strong{font-weight:600}
-.szene{width:min(44rem,108%,52svh);min-width:19rem;max-width:none;margin-bottom:1rem}
+/* Kapitel legen sich beim Rollen übereinander */
+.stapel{position:relative;z-index:2}
+.kapitel{position:relative;padding:clamp(3rem,6vw,5rem) var(--rand);border-radius:clamp(2rem,4vw,3.5rem) clamp(2rem,4vw,3.5rem) 0 0;color:#17251F}
+.kapitel{margin-top:-3.5rem;padding-bottom:clamp(6.5rem,10vw,8.5rem)}
+.kapitel:last-child{padding-bottom:clamp(3rem,6vw,5rem)}
+/* Jede Fläche hat eine andere Farbfamilie als ihr App-Bild: nie Braun auf Braun oder Grün auf Grün (Caroline 29.12.2026) */
+.k1{background:#A9D3EC}.k2{background:#FFD766}.k3{background:#F5A99B}.k4{background:#24365E;color:#fff;--fokus:#fff}
+.innen{display:grid;gap:2.4rem;justify-items:center;max-width:74rem;margin-inline:auto}
+.kapitel p{font-size:clamp(1.35rem,1.1rem + .8vw,1.75rem);line-height:1.38;margin-top:1.3rem;max-width:27rem}
+.kapitel .handy{width:min(17rem,70vw)}
+@media (min-width:52rem){.innen{grid-template-columns:1.25fr 1fr;align-items:center;gap:4rem}.kapitel .handy{width:min(23rem,100%,37svh)}}
+@media (min-width:52rem) and (min-height:42rem){.kapitel{position:sticky;top:0;min-height:100svh;display:grid;align-items:center}}
 
-/* Kleines Spiel */
-.probieren{background:var(--salbei);margin-top:clamp(.6rem,1.4vw,1.4rem);min-height:min(52rem,96svh);display:grid;align-items:center;padding-block:clamp(3.5rem,7vw,6rem)}
+.probieren{position:relative;background:var(--grund);text-align:center;padding:clamp(5rem,10vw,9rem) var(--rand);min-height:44rem;display:grid;align-items:center}
+.probieren .kassenband{background:none}
 .spiel{position:relative;min-width:0}
 .runde2,.suchen,.geschafft,.antwort,.spiel-ersatz{display:none}
 .spiel:has(.weiter:checked) .runde1{display:none}
@@ -84,45 +90,30 @@ nav a:hover{text-decoration:underline}
 .geschafft{margin-top:2rem}
 .geschafft p{font-size:1.6rem;font-weight:600;margin-bottom:1.2rem;line-height:1.25}
 
-/* Alle Spiele in einer Reihe zum Blättern */
-.spiele{padding-inline:0}
-.spiele h2{padding-inline:1.25rem;max-width:14em;margin-inline:auto}
-.reihe{margin-top:clamp(2rem,5vw,4rem);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:var(--tinte) transparent;padding-bottom:1.4rem}
-.reihe:focus-visible{outline-offset:-3px}
-.reihe ul{display:flex;gap:1.2rem;width:max-content;padding-inline:max(1.25rem,(100vw - 72rem)/2)}
-.reihe li{width:min(21rem,76vw);min-height:27rem;border-radius:2.4rem;padding:2rem 1.6rem 2.2rem;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;color:#26364D}
-.reihe li.g1{background:#EADCC9}.reihe li.g2{background:#D5E0C6}.reihe li.g3{background:#BDD7E3}
-.reihe img{height:13rem;width:100%;object-fit:contain;margin-block:auto}
-.reihe h3{font-size:1.9rem;letter-spacing:-.01em}
-.reihe li p{font-size:1.3rem;line-height:1.3;margin-top:.5rem;min-height:2.6em}
+.ware{background:#EEF3EF}
+.ware.nein:has(:checked){background:#fff;box-shadow:inset 0 0 0 3px var(--linie)}
+.ware{border-radius:1.2rem}
 
-.reise{background:#26364D;color:#fff;display:grid;justify-items:center;gap:clamp(2.5rem,5vw,4rem);padding-bottom:clamp(3rem,6vw,5rem)}
-.schirm{width:min(21rem,84%);border-radius:2.6rem;border:.55rem solid #fff}
+.alle{background:#EEF3EF;padding:clamp(5rem,9vw,8rem) var(--rand)}
+.alle ul{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.6rem}
+.alle li{display:flex;align-items:center;gap:.8rem;background:#fff;border-radius:99rem;padding:.6rem 1.7rem .6rem 1rem;font-weight:600;font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem)}
+.alle img{width:3.6rem;height:3rem;object-fit:contain;border-radius:.6rem}
 
-.memo{width:clamp(9rem,16vw,13rem);margin:0 auto 2.4rem}
-.ruhe h2{max-width:11em;margin-inline:auto}
+@media (max-width:40rem){.alle ul{gap:.6rem}.alle li{font-size:1.15rem;padding:.45rem 1.1rem .45rem .6rem;gap:.5rem}.alle img{width:2.6rem;height:2.4rem}}
 
-.kosten{background:var(--sand)}
-.kosten h2{max-width:13em;margin-inline:auto}
-.kosten strong{font-weight:600}
-.kosten details{max-width:36rem;margin:2.4rem auto 0;border-color:transparent}
-.kosten h3{font-size:1.6rem;margin:1.4rem 0 .5rem}
-.kosten li{padding:.4rem 0 .4rem 1.9rem;position:relative;line-height:1.35}
-.kosten li::before{content:"✓";position:absolute;left:0;font-weight:600}
+.preis{background:var(--tanne);color:#fff;padding:clamp(5rem,10vw,9rem) var(--rand)}
+.preis p{font-size:clamp(1.35rem,1.1rem + .7vw,1.65rem);line-height:1.45;max-width:40rem;margin-top:1.8rem}
 
-details{text-align:left;border-bottom:2px solid var(--linie)}
+.fragen{padding:clamp(5rem,9vw,8rem) var(--rand);display:grid;gap:2.4rem}
+.fragen h2{font-size:clamp(2.4rem,1.4rem + 3vw,4rem)}
+@media (min-width:64rem){.fragen{grid-template-columns:1fr 1.7fr;gap:4rem}}
+details{border-bottom:2px solid var(--linie)}
 summary{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;font-weight:600;font-size:1.4rem;line-height:1.25;min-height:4.4rem;padding:1rem 0;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";flex:none;font-size:2.2rem;font-weight:400;line-height:1}
 details[open]>summary::after{content:"–"}
 details p{padding-bottom:1.5rem;color:var(--leise)}
-.fragen details{max-width:46rem;margin-inline:auto}
-.fragen h2{margin-bottom:2.4rem}
-footer{padding:1rem 1.25rem 3rem;font-size:1.1rem;text-align:center}
-footer nav{justify-content:center;margin-top:.4rem}
-
-/* Sanfte Bewegung beim Rollen, nur CSS */
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
-  @supports (animation-timeline:view()){.schirm,.memo{animation:auf linear both;animation-timeline:view();animation-range:entry 0% cover 35%}}}
-@keyframes auf{from{transform:translateY(5rem) scale(.92)}to{transform:none}}
-@media (prefers-color-scheme:dark){.merken img,.ware img{filter:drop-shadow(0 0 1px #F2EDE4)}.reise{background:#243145}.leiste{box-shadow:none}}
+.kontakt{margin-top:1.8rem}
+footer{border-top:2px solid var(--linie);padding:1.6rem var(--rand) 3rem;font-size:1.1rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 2rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-contrast:more){:root{--leise:var(--tinte);--linie:var(--tinte)}}
