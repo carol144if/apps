@@ -147,7 +147,7 @@ STORE = {
 
 # Seiten des Studios in den Stores (alle Apps auf einen Blick): (Google Play, App Store). Gibt es erst nach dem Start.
 # Google und Apple erlauben ihre Abzeichen nur mit Link in den Store, darum erscheinen sie erst mit STORE_LIVE und Link.
-STORE_STUDIO = ("", "")
+STORE_STUDIO = ("", "https://apps.apple.com/developer/id6840541669")
 
 
 def start_abzeichen():
