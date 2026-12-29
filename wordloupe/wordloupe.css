@@ -43,7 +43,10 @@ a:hover{text-decoration-thickness:.14em}
 .marke img{border-radius:22%}
 /* Schriftzug „Lupen-Apps“ als Bild */
 .marke.schriftzug picture{display:flex}
-.marke.schriftzug img{width:auto;height:34px;border-radius:0}
+.marke.schriftzug picture{min-width:0}
+.marke.schriftzug picture img{width:155px;max-width:100%;height:auto;border-radius:0}
+.marke.schriftzug .zeichen{flex:none;width:40px;height:40px;border-radius:22%}
+.marke.schriftzug{gap:.6rem}
 .kopf ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:0;padding:0}
 .kopf nav a{display:inline-flex;align-items:center;min-height:48px;color:var(--text);font-weight:600;text-decoration:none}
 .kopf nav a:hover{text-decoration:underline}

@@ -39,7 +39,7 @@ HELL_DUNKEL = """<meta name="color-scheme" content="light dark">
 
 
 def html_kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), de=False, farben=HELL_DUNKEL, schrift=700,
-              css="wordloupe/wordloupe.css?v=16"):
+              css="wordloupe/wordloupe.css?v=17"):
     return f"""<!doctype html>
 <html lang="{'de' if de else 'en'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -72,8 +72,8 @@ def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=Fals
         nav = [("Apps", f"{hoch}en/index.html#apps"), ("About", f"{hoch}en/index.html#about"),
                ("Press", f"{hoch}wordloupe/press/")]
     marke = f"{hoch}index.html" if de else f"{hoch}en/index.html"
-    if de:   # Schriftzug, im dunklen Modus weiß
-        logo = (f'<a class="marke schriftzug" href="{marke}"><picture><source srcset="{hoch}bilder/logo-lupenapps-hell.svg" media="(prefers-color-scheme: dark)"><img src="{hoch}bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="186" height="36"></picture></a>')
+    if de:   # L-Symbol und Schriftzug, im dunklen Modus weiß
+        logo = (f'<a class="marke schriftzug" href="{marke}"><img class="zeichen" src="{hoch}favicon.png?v=2" alt="" width="40" height="40"><picture><source srcset="{hoch}bilder/logo-lupenapps-hell.svg" media="(prefers-color-scheme: dark)"><img src="{hoch}bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="186" height="36"></picture></a>')
     else:
         logo = f'<a class="marke" href="{marke}"><img src="{hoch}favicon.png?v=2" alt="" width="44" height="44">Loupe Apps</a>'
     links = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if n == aktiv else ""}>{n}</a></li>' for n, h in nav)
@@ -672,12 +672,12 @@ def deutsche_startseite():
         for name, was, symbol, link, thema, bild in START_APPS)
     inhalt = html_kopf("Lupen-Apps: Apps in großer Schrift – Wortsuche, Sudoku & mehr", besch, url, "", TEILEN_DE, (website,), de=True,
                        farben='<meta name="color-scheme" content="light">\n<meta name="theme-color" content="#D0D1F6">',
-                       schrift=600, css="startseite.css?v=6") + f"""</head><body>
+                       schrift=600, css="startseite.css?v=7") + f"""</head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="buehne">
 <header class="kopf breite">
-<a class="marke" href="index.html"><img src="bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="207" height="40"></a>
+<a class="marke" href="index.html"><img class="zeichen" src="favicon.png?v=2" alt="" width="40" height="40"><img class="wort" src="bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="155" height="30"></a>
 <nav class="gross" aria-label="Hauptmenü">{nav}</nav>
 <details class="klein"><summary>Menü</summary><nav aria-label="Hauptmenü">{nav}</nav></details>
 </header>
