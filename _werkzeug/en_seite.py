@@ -66,7 +66,7 @@ def html_kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), de=False, fa
 
 def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=False):
     if de:
-        start = "" if not hoch else f"{hoch}index.html"
+        start = f"{hoch}index.html"
         nav = [("Apps", f"{start}#apps"), ("Über uns", f"{start}#ueber-uns"), ("Presse", f"{hoch}presse/")]
     else:
         nav = [("Apps", f"{hoch}en/index.html#apps"), ("About", f"{hoch}en/index.html#about"),
