@@ -1,6 +1,6 @@
 """Seite „Walda merkt“ (Merkspiele), Ankündigung vor dem Start am 23. Februar 2027.
 
-Idee: Die Seite ist selbst ein Merkspiel. Oben liegen sechs Dinge, weiter unten fehlt eines (Entwurf 3, von Caroline am 29.12.2026 gewählt).
+Reduziert, wenige ausgewählte Spiele statt der ganzen Liste (Caroline 29.12.2026: „zu unübersichtlich“).
 Farben und Schrift wie die Startseite (startseite.css: Flieder), sonst Farbe nur aus den Zeichnungen der App.
 Schreibt walda-merkt/index.html und walda-merkt/llms.txt. Aussehen: walda-merkt/walda-merkt.css.
 Aufruf: python3 _werkzeug/walda_merkt_seite.py
@@ -15,7 +15,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 ZIEL = WURZEL / "walda-merkt"
 URL = "https://lupenapps.com/walda-merkt/"
-CSS = 5
+CSS = 6
 PLAY = ""  # z. B. "https://play.google.com/store/apps/details?id=…"
 GESTARTET = False
 
@@ -49,13 +49,7 @@ GRUPPEN = [
     ]),
 ]
 
-# Reihenfolge der Karten auf der Seite: bunt gemischt, die eigenständigsten Spiele vorne. Muss alle 17 enthalten.
-REIHE = ("kassenband schafe huete huehner nachbarn schrank teich heimweg fehlt vogel rezept zettel garten telefon fische anders mahjong").split()
-assert sorted(REIHE) == sorted(i for _, l in GRUPPEN for i, _, _ in l)
-
-DINGE = [("apfel", "Apfel"), ("schluessel", "Schlüssel"), ("teekanne", "Teekanne"), ("tulpe", "Tulpe"), ("regenschirm", "Regenschirm"), ("laterne", "Laterne")]
-FEHLT = "teekanne"
-AUSWAHL = [("giesskanne", "Gießkanne"), ("teekanne", "Teekanne"), ("wecker", "Wecker"), ("muschel", "Muschel")]
+DINGE = "apfel schluessel teekanne tulpe regenschirm laterne".split()  # Schmuck rund um die Handys
 NACHBARN = [("fuchs", "Anton"), ("eule", "Paula"), ("pinguin", "David"), ("katze", "Lotte"), ("loewe", "Emil"), ("maus", "Willi")]
 HUETE = [("stroh", "Strohhut", "vogel-blaumeise", "Eine Blaumeise"), ("zylinder", "Zylinder", "memo", "Rabe Memo"), ("zauber", "Zauberhut", "vogel-rotkehlchen", "Ein Rotkehlchen")]
 
@@ -126,17 +120,11 @@ def handy(name, alt, klasse="", lazy=True):
 
 
 def seite():
-    dinge = "".join(f'<li class="d-{d}">{bild("ding-" + d, n, lazy=False)}</li>' for d, n in DINGE)
+    dinge = "".join(f'<li class="d-{d}">{bild("ding-" + d, lazy=False)}</li>' for d in DINGE)
     schafe = "".join(bild(f"schaf{i}", "", f"s{i}") for i in range(1, 6))
     huete = "".join(f'<li><label><input type="checkbox" aria-label="{n} heben"{" class=" + chr(34) + "da" + chr(34) if u == "memo" else ""}{" checked" if h == "stroh" else ""}>'
                     f'{bild(u, a, "drunter")}{bild("hut-" + h, "", "hut")}</label></li>' for h, n, u, a in HUETE)
     nachbarn = "".join(f"<li>{bild('nachbar-' + d)}<span>{n}</span></li>" for d, n in NACHBARN)
-    titel = {i: t for _, l in GRUPPEN for i, t, _ in l}
-    spiele = " ".join(f'<li>{bild("spiel-" + i)}{titel[i]}</li>' for i in REIHE)
-    rest = "".join(f'<li>{bild("ding-" + d, n)}</li>' if d != FEHLT else '<li class="luecke"><span aria-label="Hier fehlt etwas">?</span>' + bild("ding-" + d, "", "loesung") + "</li>"
-                   for d, n in DINGE)
-    wahl = "".join(f'<li><label><input type="radio" name="fehlt"{" class=" + chr(34) + "richtig" + chr(34) if d == FEHLT else ""}>'
-                   f'{bild("ding-" + d)}<span>{n}</span></label></li>' for d, n in AUSWAHL)
     fragen = "\n".join(f"<details><summary>{f}</summary><p>{a}</p></details>" for f, a in FRAGEN)
     return f"""<!doctype html>
 <html lang="de">
@@ -174,22 +162,21 @@ def seite():
 <h1>Was war da noch?</h1>
 <p>Igel Walda vergisst alles. Helfen Sie ihm mit 17 ruhigen Merkspielen, ohne Werbung und ohne Abo.</p>
 <p class="termin">Ab 23. Februar 2027 gratis bei Google Play</p>
-{laden_knopf()}<a class="knopf{" linie" if PLAY else ""}" href="#probieren">Gleich ausprobieren</a>
+{laden_knopf()}<a class="knopf{" linie" if PLAY else ""}" href="#memo">Gleich ausprobieren</a>
 <div class="buehne">
-<ul class="dinge" aria-label="Sechs Dinge zum Merken">{dinge}</ul>
+<ul class="dinge" aria-hidden="true">{dinge}</ul>
 <div class="handys">{handy("nachbarn-links", "", "links", False)}{handy("zuhause", "Walda merkt am Handy: Igel Walda und Rabe Memo sitzen zu Hause am Tisch und spielen Karten.", "mitte", False)}{handy("schafe-rechts", "", "rechts", False)}</div>
 </div>
-<p class="merke">Sechs Dinge liegen hier herum. Merken Sie sie sich, wir fragen später nach.</p>
 </section>
 
-<section class="weide" aria-labelledby="t-schafe">
+<section class="weide" id="spiele" aria-labelledby="t-schafe">
 <h2 id="t-schafe">Wer ist gesprungen?</h2>
 <p>Schal, Mütze oder Herz im Fell: Gut hinschauen, dann erkennen Sie jedes Schaf wieder.</p>
 <div class="herde">{schafe}</div>
 </section>
 
 <div class="paar">
-<section class="kachel" aria-labelledby="t-huete">
+<section class="kachel" id="memo" aria-labelledby="t-huete">
 <h2 id="t-huete">Wo steckt Memo?</h2>
 <p class="hinweis">Unter dem Strohhut nicht. Heben Sie den nächsten.</p><p class="treffer" role="status"><span>Gefunden!</span></p>
 <ul class="huete">{huete}</ul>
@@ -206,16 +193,6 @@ def seite():
 <p>Dazu eine Reise mit 120 Etappen. Sie wählen Stufe und Tempo. Verlieren kann man nicht.</p></div>
 {handy("kassenband", "App-Bildschirm Kassenband: Walda an der Kasse, auf dem Band liegen Paprika, Zitrone und Erdbeere.")}{handy("reise", "App-Bildschirm Waldas Reise: die Etappen 26 bis 30 auf einem gestrichelten Weg.")}
 </section>
-
-<section class="alle" id="spiele" aria-labelledby="t-alle"><h2 id="t-alle">Alle 17 Spiele</h2><ul>{spiele}</ul></section>
-
-<form class="finale" id="probieren" autocomplete="off" aria-labelledby="t-finale">
-<h2 id="t-finale">Was fehlt?</h2>
-<p>Ganz oben lagen sechs Dinge. Wissen Sie noch, welches hier fehlt?</p>
-<ul class="rest">{rest}</ul>
-<ul class="wahl">{wahl}</ul>
-<div role="status"><p class="falsch">Das war nicht dabei. Probieren Sie es noch einmal.</p><p class="stimmt">Stimmt, die Teekanne! Genau so spielt sich Walda merkt.</p></div>
-</form>
 
 <section class="preis" id="preis" aria-labelledby="t-preis">
 <h2 id="t-preis">Gratis. Oder einmal 9,99 €.</h2>
