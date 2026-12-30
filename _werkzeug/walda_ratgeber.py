@@ -138,7 +138,7 @@ SEITEN = [
         "beschreibung": "Eine einfache Atemübung zum Mitmachen: 4 Sekunden ein, 6 Sekunden aus, 3 Minuten lang. Dazu Atmen 4-7-8 und eine Übung zum Einschlafen. Kostenlos in der App Walda.",
         "h1": "Atemübung für zwischendurch: ruhig atmen in 3 Minuten",
         "einstieg": "Eine einfache Atemübung, die du gleich hier machen kannst: 4 Sekunden durch die Nase einatmen, 6 Sekunden langsam ausatmen. Wiederhol das etwa 18 Mal, das sind ungefähr 3 Minuten. Das längere Ausatmen ist dabei das Wichtigste.",
-        "bild": ("store-8.webp", "Walda am Handy: Ruhe für zwischendurch. Kurze Übungen zum Durchatmen", "blau"),
+        "bild": ("store-8.webp?v=2", "Walda am Handy: Ruhe für zwischendurch. Kurze Übungen zum Durchatmen", "blau"),
         "abschnitte": [
             ("So geht ruhig atmen",
              ["<ol><li>Setz dich bequem hin oder bleib einfach stehen. Die Schultern dürfen sinken.</li><li>Atme 4 Sekunden durch die Nase ein. Zähl leise mit.</li><li>Atme 6 Sekunden langsam aus, durch den Mund oder die Nase.</li><li>Wiederhole das, bis die 3 Minuten um sind. Wenn du dich verzählst, fang einfach wieder an.</li></ol>",
