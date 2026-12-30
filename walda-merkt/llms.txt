@@ -1,6 +1,6 @@
 # Walda merkt
 
-> „Walda merkt“ ist eine App mit 17 ruhigen Merkspielen rund um den vergesslichen Igel Walda und den Raben Memo. Sie erscheint am 23. Februar 2027 bei Google Play, ist gratis nutzbar, ohne Werbung, ohne Konto und ohne Abo. Gespielt wird auch ohne Internet, allein oder zu zweit an einem Gerät. „Walda merkt Pro“ kostet einmalig 9,99 € (Schweiz 8,00 CHF). Entwickelt von Caroline Tomanik, Lupen-Apps (Immografik e.U.), Österreich.
+> „Walda merkt“ ist eine App mit 17 ruhigen Merkspielen rund um den vergesslichen Igel Walda und den Raben Memo. Sie erscheint am 23. Februar 2027 im App Store und bei Google Play, für iPhone, iPad und Android, ist gratis nutzbar, ohne Werbung, ohne Konto und ohne Abo. Gespielt wird auch ohne Internet, allein oder zu zweit an einem Gerät. „Walda merkt Pro“ kostet einmalig 9,99 € (Schweiz 8,00 CHF). Entwickelt von Caroline Tomanik, Lupen-Apps (Immografik e.U.), Österreich.
 
 Die Spiele sind Unterhaltung, kein Medizinprodukt. „Walda merkt“ ist nicht dieselbe App wie „Walda“ (Stimmungstagebuch, https://walda.lupenapps.com/).
 
@@ -28,10 +28,10 @@ Die Spiele sind Unterhaltung, kein Medizinprodukt. „Walda merkt“ ist nicht d
 „Walda merkt“ ist eine App mit 17 ruhigen Merkspielen. Sie helfen dem vergesslichen Igel Walda, sich Einkaufslisten, Wege, Namen und Reihenfolgen zu merken. Die App kommt ohne Werbung, ohne Konto und ohne Abo aus.
 
 ### Ab wann gibt es „Walda merkt“?
-Ab 23. Februar 2027 bei Google Play.
+Ab 23. Februar 2027 im App Store und bei Google Play.
 
 ### Auf welchen Geräten läuft die App?
-Zum Start auf Handys und Tablets mit Android, hochkant und quer. Eine Fassung für iPhone und iPad ist in Arbeit.
+Auf iPhone und iPad sowie auf Handys und Tablets mit Android, hochkant und quer.
 
 ### Was kostet „Walda merkt“?
 Die App ist gratis. Dazu gehören die Liste des Tages, vier Spiele, drei Stufen und die ersten 15 Etappen der Reise. Fünf weitere Spiele können Sie jeden Tag einmal ausprobieren. „Walda merkt Pro“ öffnet alles und kostet einmalig 9,99 €, in der Schweiz 8,00 CHF. Es gibt kein Abo.
