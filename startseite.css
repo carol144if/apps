@@ -58,9 +58,8 @@ body:has(#f-raetsel:checked) .karten li:not(.raetsel),body:has(#f-wohl:checked) 
 .karte{display:flex;flex-direction:column;align-items:center;height:18.5rem;overflow:hidden;padding:1rem .7rem 0;border-radius:1.6rem;background:var(--karte);color:var(--text);text-decoration:none;position:relative;isolation:isolate}
 .karte::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,var(--karte) 15%,var(--karte2))}
 
-.kopfzeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;width:100%;margin-bottom:1.1rem}
-.kopfzeile > span{grid-column:1/-1;grid-row:2;min-width:0;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
-.pfeil{box-sizing:border-box;width:2.5rem;height:2.5rem;padding:.55rem;border-radius:50%;background:var(--karte2);color:var(--knopf)}
+.kopfzeile{display:flex;flex-direction:column;align-items:center;gap:.6rem;width:100%;margin-bottom:1.1rem;text-align:center}
+.kopfzeile > span{min-width:0;max-width:100%;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 .kopfzeile img{width:44px;border-radius:23%}
 .kopfzeile strong{display:block;font-size:1.2rem;line-height:1.2;letter-spacing:-.015em}
 .kopfzeile span span{display:block;color:var(--leise);font-size:1.02rem;line-height:1.3}
@@ -101,7 +100,7 @@ body:has(#f-raetsel:checked) .karten li:not(.raetsel),body:has(#f-wohl:checked) 
   .apps{padding:4rem 0 6rem}
   .karten{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
   .karte{height:30rem;padding:1.6rem 1.6rem 0;border-radius:2rem}
-  .kopfzeile{display:flex;align-items:center;gap:.9rem;margin-bottom:1.8rem}.kopfzeile img{width:52px}.pfeil{margin-left:auto}
+  .kopfzeile{flex-direction:row;text-align:left;gap:.9rem;margin-bottom:1.8rem}.kopfzeile img{width:52px}
   .karte .handy{width:min(15rem,100%)}
   .karte .handy{border-width:.36rem;border-radius:2.35rem}.karte .handy img{border-radius:1.95rem}
   .studio dl{grid-template-columns:repeat(2,1fr);gap:2rem}
