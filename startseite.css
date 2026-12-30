@@ -115,13 +115,14 @@ h1{font-size:clamp(2.8rem,12.4vw,3.6rem);line-height:1.02}
 .abzeichen-reihe{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}.abzeichen-reihe a{display:inline-flex;border-radius:10px}.abzeichen-reihe img{display:block;width:auto;height:56px}
 /* Bilder hier abschneiden: Safari lässt sonst die unsichtbaren (maskierten) Teile über den Knöpfen anklicken */
 .kopf,.held{z-index:2}
-.wand{position:relative;overflow:hidden;overflow:clip;height:25rem;margin-top:.5rem;-webkit-mask:linear-gradient(transparent,#000 32%,#000 74%,transparent);mask:linear-gradient(transparent,#000 32%,#000 74%,transparent)}
+.wand{position:relative;overflow:hidden;overflow:clip;height:32rem;margin-top:.5rem;-webkit-mask:linear-gradient(transparent,#000 18%,#000 84%,transparent);mask:linear-gradient(transparent,#000 18%,#000 84%,transparent)}
 .schraeg{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:.9rem;transform:translate(-50%,-50%) rotate(-13deg)}
 .schraeg div{display:grid;gap:.9rem;align-content:start}
-.schraeg a{display:block;border-radius:1.2rem}
-.schraeg img{display:block;width:11rem;max-width:none;border-radius:1.2rem;box-shadow:0 .8rem 2rem rgba(40,30,110,.16)}
+.schraeg div:nth-child(even){transform:translateY(-14%)}
+.schraeg a{display:block;border-radius:15%/6.7%}
+.schraeg img{display:block;width:9.5rem;height:auto;max-width:none;border-radius:15%/6.7%;box-shadow:0 .8rem 2rem rgba(40,30,110,.16)}
 .apps{padding-top:2rem}
-@media (min-width:44rem) and (max-width:61.99rem){.wand{height:32rem}.schraeg img{width:16rem}}
+@media (min-width:44rem) and (max-width:61.99rem){.wand{height:40rem}.schraeg img{width:13rem}}
 @media (min-width:62rem){
   .studio dl{grid-template-columns:repeat(4,1fr)}
   .buehne{min-height:46rem;height:min(100vh,54rem);display:flex;flex-direction:column}
@@ -130,7 +131,7 @@ h1{font-size:clamp(2.8rem,12.4vw,3.6rem);line-height:1.02}
   h1{font-size:clamp(4rem,6.3vw,5.9rem);letter-spacing:-.045em}
   .unter{font-size:1.45rem}
   .wand{position:absolute!important;inset:0 0 0 46%;height:auto;margin:0;z-index:0!important;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 42%),linear-gradient(#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 4%,#000 42%),linear-gradient(#000 84%,transparent);mask-composite:intersect}
-  .schraeg{gap:1.5rem;left:54%}.schraeg div{gap:1.5rem}.schraeg img{width:17rem;border-radius:1.6rem}
+  .schraeg{gap:1.5rem;left:54%}.schraeg div{gap:1.5rem}.schraeg img{width:clamp(14rem,15.5vw,20rem)}
   /* Kopf und Text liegen über der Bilderwand: leere Flächen lassen Klicks auf die Bilder durch */
   .kopf,.held{pointer-events:none}.kopf > *,.titel > *{pointer-events:auto}
   .kopf{z-index:4!important;justify-content:flex-start;gap:clamp(1.2rem,2.6vw,2.6rem)}.kopf .gross ul{gap:clamp(.9rem,1.5vw,1.4rem)}
