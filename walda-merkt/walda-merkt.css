@@ -83,6 +83,11 @@ section{position:relative}
 .taeglich .handy:last-child{display:none}
 @media (min-width:52rem){.taeglich{grid-template-columns:1.25fr auto auto;align-items:center;text-align:left;justify-items:start;gap:2.6rem}.taeglich .handy{width:clamp(12rem,19vw,18rem)}.taeglich .handy:last-child{display:block}}
 
+.zweit{background:linear-gradient(180deg,#fff 20%,var(--karte2));border-radius:var(--rund);margin:var(--luecke) var(--rand) 0;text-align:center;padding:clamp(2.8rem,5vw,4.6rem) clamp(1rem,4vw,4rem)}
+.zweit>p{max-width:36rem;margin:1.1rem auto 0}
+.geraete{display:flex;align-items:center;justify-content:center;gap:2%;max-width:62rem;margin:clamp(1.8rem,4vw,3rem) auto 0;filter:drop-shadow(0 1rem 1.2rem #4c4c8c40)}
+.geraete .tablet{width:75%}.geraete .telefon{width:23%}
+
 .preis{text-align:center;padding:clamp(4.5rem,9vw,8rem) var(--rand)}
 .preis p{max-width:42rem;margin:1.5rem auto 0}
 .fragen{max-width:60rem;margin:auto;padding:0 var(--rand) clamp(4rem,8vw,7rem)}

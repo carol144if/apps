@@ -15,7 +15,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 ZIEL = WURZEL / "walda-merkt"
 URL = "https://lupenapps.com/walda-merkt/"
-CSS = 8
+CSS = 10
 PLAY = ""  # z. B. "https://play.google.com/store/apps/details?id=…"
 GESTARTET = False
 
@@ -63,9 +63,17 @@ FRAGEN = [
      "Die App ist gratis. Dazu gehören die Liste des Tages, vier Spiele, drei Stufen und die ersten 15 Etappen der Reise. "
      "Fünf weitere Spiele können Sie jeden Tag einmal ausprobieren. „Walda merkt Pro“ öffnet alles und kostet einmalig "
      "9,99 €, in der Schweiz 8,00 CHF. Es gibt kein Abo."),
+    # Geprüft im App-Code (walda-merkspiel, 30.12.2026): alle Spiele, Bilder und Töne liegen in der App, Pro steht auf dem Gerät.
+    ("Kann ich ohne Internet spielen?",
+     "Ja, alle Spiele laufen auch ohne Internet, in der Gratis-Fassung und mit „Walda merkt Pro“. Eine Verbindung brauchen Sie nur, "
+     "um die App zu laden und Pro zu kaufen. Danach merkt sich die App den Kauf auf Ihrem Gerät."),
     ("Für wen sind die Spiele gedacht?",
      "Für alle, die gern knobeln: allein, zu zweit an einem Gerät oder reihum in der Familie. Sechs Stufen von Leicht bis Meister "
      "und vier Tempo-Stufen sorgen dafür, dass es für jeden passt."),
+    ("Kann man zu zweit spielen?",
+     "Ja, an einem Handy oder Tablet, beide gleichzeitig. Der Bildschirm ist geteilt, jeder hat seine eigene Hälfte. Gemeinsam lösen Sie "
+     "die Aufgaben zusammen, gegeneinander sammelt jeder eigene Punkte. „Teich-Paare“ und „Was fehlt?“ sind zu zweit gratis, "
+     "„Zettel“ und „Telefon“ kommen mit Pro dazu."),
     ("Was passiert, wenn ich mir etwas nicht gemerkt habe?",
      "Nichts Schlimmes. Man kann nicht verlieren. Fehler kosten nur Sterne, und Rabe Memo gibt Ihnen einen Hinweis."),
     ("Ist das dieselbe App wie „Walda“?",
@@ -158,7 +166,7 @@ def seite():
 <main id="inhalt">
 <section class="start">
 <h1>Was war da noch?</h1>
-<p>Igel Walda vergisst alles. Helfen Sie ihm mit 17 ruhigen Merkspielen, ohne Werbung und ohne Abo.</p>
+<p>Igel Walda vergisst alles. Helfen Sie ihm mit 17 ruhigen Merkspielen, ohne Werbung, ohne Abo und auch ohne Internet.</p>
 <p class="termin">Ab 23. Februar 2027 gratis bei Google Play</p>
 {laden_knopf()}<a class="knopf{" linie" if PLAY else ""}" href="#memo">Gleich ausprobieren</a>
 <div class="buehne">
@@ -191,9 +199,16 @@ def seite():
 {handy("kassenband", "App-Bildschirm Kassenband: Walda an der Kasse, auf dem Band liegen Paprika, Zitrone und Erdbeere.")}{handy("reise", "App-Bildschirm Waldas Reise: die Etappen 26 bis 30 auf einem gestrichelten Weg.")}
 </section>
 
+<section class="zweit" id="zu-zweit" aria-labelledby="t-zweit">
+<h2 id="t-zweit">Zu zweit an einem Gerät.</h2>
+<p>Gemeinsam oder gegeneinander: Der Bildschirm teilt sich, und jeder spielt auf seiner Hälfte. Am Tablet und am Handy.</p>
+<div class="geraete">{bild("zuzweit-tablet", "Tablet mit geteiltem Bildschirm: Links und rechts sucht jeder in seinem eigenen Teich nach Paaren.", "tablet")}{bild("zuzweit-handy", "Handy zwischen zwei Spielern: Die obere Hälfte steht auf dem Kopf, damit man sich gegenübersitzen kann.", "telefon")}</div>
+</section>
+
 <section class="preis" id="preis" aria-labelledby="t-preis">
 <h2 id="t-preis">Gratis. Oder einmal 9,99 €.</h2>
 <p>Die Liste des Tages, vier Spiele und die ersten 15 Etappen sind gratis, fünf weitere Spiele jeden Tag einmal. „Walda merkt Pro“ öffnet alles: einmal zahlen, kein Abo. In der Schweiz 8,00 CHF.</p>
+<p>Spielen können Sie auch ohne Internet, gratis und mit Pro. Nur zum Laden und Kaufen brauchen Sie eine Verbindung.</p>
 </section>
 
 <section class="fragen" id="fragen" aria-labelledby="t-fragen"><h2 id="t-fragen">Fragen</h2><div>
@@ -213,7 +228,7 @@ def llms():
     fragen = "\n\n".join(f"### {f}\n{a}" for f, a in FRAGEN)
     return f"""# Walda merkt
 
-> „Walda merkt“ ist eine App mit 17 ruhigen Merkspielen rund um den vergesslichen Igel Walda und den Raben Memo. Sie erscheint am 23. Februar 2027 bei Google Play, ist gratis nutzbar, ohne Werbung, ohne Konto und ohne Abo. „Walda merkt Pro“ kostet einmalig 9,99 € (Schweiz 8,00 CHF). Entwickelt von Caroline Tomanik, Lupen-Apps (Immografik e.U.), Österreich.
+> „Walda merkt“ ist eine App mit 17 ruhigen Merkspielen rund um den vergesslichen Igel Walda und den Raben Memo. Sie erscheint am 23. Februar 2027 bei Google Play, ist gratis nutzbar, ohne Werbung, ohne Konto und ohne Abo. Gespielt wird auch ohne Internet, allein oder zu zweit an einem Gerät. „Walda merkt Pro“ kostet einmalig 9,99 € (Schweiz 8,00 CHF). Entwickelt von Caroline Tomanik, Lupen-Apps (Immografik e.U.), Österreich.
 
 Die Spiele sind Unterhaltung, kein Medizinprodukt. „Walda merkt“ ist nicht dieselbe App wie „Walda“ (Stimmungstagebuch, https://walda.lupenapps.com/).
 
