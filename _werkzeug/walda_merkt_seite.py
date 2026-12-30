@@ -15,7 +15,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 ZIEL = WURZEL / "walda-merkt"
 URL = "https://lupenapps.com/walda-merkt/"
-CSS = 9
+CSS = 10
 PLAY = ""  # z. B. "https://play.google.com/store/apps/details?id=…"
 GESTARTET = False
 
@@ -177,7 +177,7 @@ def seite():
 <section class="weide" id="spiele" aria-labelledby="t-schafe">
 <h2 id="t-schafe">Wer ist gesprungen?</h2>
 <p>Schal, Mütze oder Herz im Fell: Gut hinschauen, dann erkennen Sie jedes Schaf wieder.</p>
-<div class="herde">{schafe}</div>
+<div class="herde">{schafe}<label class="halt"><input type="checkbox" aria-label="Schafe anhalten"><span></span></label></div>
 </section>
 
 <div class="paar">
