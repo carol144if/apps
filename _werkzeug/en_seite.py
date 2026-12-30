@@ -256,8 +256,6 @@ START_APPS = [
     ("Walda merkt", "Bald: Merkspiele", "walda-merkt/symbol.png", "walda-merkt/", "raetsel",
      ("bilder/start/karte-walda-merkt.webp", 670, 1458)),
 ]
-KARTEN_PFEIL = ('<svg class="pfeil" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" '
-                'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 START_THEMEN = [("alle", "Alle"), ("raetsel", "Rätsel"), ("wohl", "Wohlfühlen"), ("garten", "Garten")]  # Filter in startseite.css
 # Schräge Wand im Kopfbereich, Bilder aus bilder/start/ (560 × 907). Walda steht genau in der Mitte (Caroline 29.12.2026):
 # mittlere Spalte drei Bilder, außen je vier, gut zu sehen sind außen nur das zweite und dritte.
@@ -665,14 +663,15 @@ def deutsche_startseite():
                    for spalte in START_WAND)
     filter_html = "".join(f'<input type="radio" name="thema" id="f-{i}"{" checked" if i == "alle" else ""}><label for="f-{i}">{t}</label>'
                           for i, t in START_THEMEN)
+    # Ein Kästchen = ein Link, ohne Pfeil (Caroline, 30.12.2026)
     karten = "".join(
         f'<li class="{thema}"><a class="karte" href="{link}"><span class="kopfzeile"><img src="{symbol}" alt="" width="52" height="52">'
-        f'<span><strong>{name}</strong><span>{was}</span></span>{KARTEN_PFEIL}</span>'
+        f'<span><strong>{name}</strong><span>{was}</span></span></span>'
         f'<span class="handy"><img src="{bild[0]}" alt="" width="{bild[1]}" height="{bild[2]}" loading="lazy"></span></a></li>'
         for name, was, symbol, link, thema, bild in START_APPS)
     inhalt = html_kopf("Lupen-Apps: Apps in großer Schrift – Wortsuche, Sudoku & mehr", besch, url, "", TEILEN_DE, (website,), de=True,
                        farben='<meta name="color-scheme" content="light">\n<meta name="theme-color" content="#D0D1F6">',
-                       schrift=600, css="startseite.css?v=7") + f"""</head><body>
+                       schrift=600, css="startseite.css?v=8") + f"""</head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="buehne">
