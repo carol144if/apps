@@ -170,7 +170,7 @@ def seite():
 <p class="termin">Ab 23. Februar 2027 gratis bei Google Play</p>
 {laden_knopf()}<a class="knopf{" linie" if PLAY else ""}" href="#memo">Gleich ausprobieren</a>
 <div class="buehne">
-<div class="handys">{handy("nachbarn-links", "", "links", False)}{handy("zuhause", "Walda merkt am Handy: Igel Walda und Rabe Memo sitzen zu Hause am Tisch und spielen Karten.", "mitte", False)}{handy("schafe-rechts", "", "rechts", False)}</div>
+<div class="handys">{handy("voegel-links", "", "links", False)}{handy("zuhause", "Walda merkt am Handy: Igel Walda und Rabe Memo sitzen zu Hause am Tisch und spielen Karten.", "mitte", False)}{handy("schafe-rechts", "", "rechts", False)}</div>
 </div>
 </section>
 
