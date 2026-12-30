@@ -247,7 +247,7 @@ APPS_DE = [
 # Karten der deutschen Startseite: (Name, was es ist, Symbol, Link, Thema, (Bild, Breite, Höhe)). Neue App = eine Zeile mehr.
 # „Walda merkt“ startet am 23. Februar 2027: dann „Bald: “ löschen und die App in STORE eintragen.
 START_APPS = [
-    ("Walda", "Wohlbefinden", "walda/symbol.png", "https://walda.lupenapps.com/", "wohl", ("bilder/start/karte-walda.webp", 417, 905)),
+    ("Walda", "Wohlbefinden", "walda/symbol.png", "https://walda.lupenapps.com/", "wohl", ("bilder/start/karte-walda.webp?v=2", 417, 905)),
     ("Wortlupe", "Wortsuche", "wortlupe/symbol.png", "wortlupe/", "raetsel", ("bilder/handy/wortlupe-spiel.webp", 900, 2116)),
     ("Zahlenlupe", "Sudoku", "zahlenlupe/symbol.png", "zahlenlupe/", "raetsel", ("bilder/handy/zahlenlupe-start.webp", 900, 2116)),
     ("Gärtnermond", "Gartenkalender", "bilder/weitere/gaertnermond.png", "gaertnermond/", "garten",

@@ -50,7 +50,7 @@ SEITEN = [
         "beschreibung": "Kostenlose Selbsthilfe für die Psyche: 5 einfache Übungen, Vorlagen zum Ausdrucken, Selbsthilfe-Apps, Gruppen und Hilfe-Nummern für AT, DE und CH.",
         "h1": "Kostenlose Selbsthilfe: Was du heute für dich tun kannst",
         "einstieg": "Gute Selbsthilfe muss nichts kosten. Kleine Übungen für den Alltag, Vorlagen zum Ausdrucken, Selbsthilfe-Apps, Gruppen und Telefonnummern: Hier findest du, was es gratis gibt, und woran du merkst, dass du dir Unterstützung holen solltest.",
-        "bild": ("app-heute.webp", "Walda am Handy: Startseite mit Guten Morgen, Walda auf einer Wiese und drei kleinen Zielen für heute", "gruen"),
+        "bild": ("app-heute.webp?v=2", "Walda am Handy: Startseite mit Guten Morgen, Walda auf einer Wiese und drei kleinen Zielen für heute", "gruen"),
         "abschnitte": [
             ("Wenn es dir gerade sehr schlecht geht",
              ["Dann musst du nicht erst weiterlesen. Hier hört dir sofort jemand zu, kostenlos und rund um die Uhr:",
@@ -114,7 +114,7 @@ SEITEN = [
         "beschreibung": "Ein Mutglas ist ein Glas, in das du für jeden mutigen Moment eine Murmel legst. So funktioniert es, mit Ideen für mutige Momente und einer Vorlage zum Ausdrucken.",
         "h1": "Was ist ein Mutglas?",
         "einstieg": "Ein Mutglas ist ein Glas, in das du für jeden mutigen Moment eine Murmel, einen Zettel oder einen Knopf legst. Mit der Zeit füllt es sich, und du siehst, wie oft du schon mutig warst, auch an Tagen, die sich nicht so angefühlt haben.",
-        "bild": ("neu-mutglas-hoch.webp", "Walda am Handy: abends die Frage Warst du heute mutig, dann Was war heute mutig mit Ideen wie Nein gesagt, und ein Glas mit bunten Murmeln", "lila"),
+        "bild": ("neu-mutglas-hoch.webp?v=2", "Walda am Handy: abends die Frage Warst du heute mutig, dann Was war heute mutig mit Ideen wie Nein gesagt, und ein Glas mit bunten Murmeln", "lila"),
         "abschnitte": [
             ("Was zählt als mutig?",
              ["Mut ist selten groß. Oft sind es kleine Dinge, die uns Überwindung kosten. Zum Beispiel:",
@@ -164,7 +164,7 @@ SEITEN = [
         "beschreibung": "Selbstfürsorge-App auf Deutsch für deine mentale Gesundheit: Stimmungstagebuch, kleine Ziele, Atemübungen. Kostenlos, ohne Werbung, ohne Konto.",
         "h1": "Selbstfürsorge-App für deine mentale Gesundheit",
         "einstieg": "Walda ist eine Selbstfürsorge-App auf Deutsch, entwickelt in Österreich. Sie hilft dir, dir jeden Tag etwas Gutes zu tun, für dein Wohlbefinden und deine mentale Gesundheit: mit kleinen Zielen, einem Stimmungstagebuch und ruhigen Übungen. Walda ist kostenlos, zeigt keine Werbung und braucht kein Konto.",
-        "bild": ("app-heute.webp", "Walda am Handy: Startseite mit Guten Morgen, Walda auf einer Wiese und drei kleinen Zielen für heute", "pfirsich"),
+        "bild": ("app-heute.webp?v=2", "Walda am Handy: Startseite mit Guten Morgen, Walda auf einer Wiese und drei kleinen Zielen für heute", "pfirsich"),
         "abschnitte": [
             ("Kleine Schritte statt großer Vorsätze",
              ["Selbstfürsorge muss nicht aufwendig sein. In Walda suchst du dir aus 150 Vorschlägen aus, was dir guttut, oder schreibst eigene Ziele. Ein paar Beispiele:",
@@ -218,7 +218,7 @@ SEITEN = [
         "beschreibung": "Wenn die Tage kurz sind, wird vielen schwer ums Herz. 10 kleine Dinge, die an dunklen Tagen guttun, und wann du dir besser Hilfe holst.",
         "h1": "Winterblues: 10 kleine Dinge für dunkle Tage",
         "einstieg": "Im Winter fühlen sich viele Menschen müder, antriebsloser und gedrückter als sonst. Das nennt man oft Winterblues. Kleine Dinge im Alltag können helfen, dass die dunklen Wochen sich etwas leichter anfühlen.",
-        "bild": ("app-heute.webp", "Walda am Handy: Startseite mit Guten Morgen, Walda auf einer Wiese und drei kleinen Zielen für heute", "blau"),
+        "bild": ("app-heute.webp?v=2", "Walda am Handy: Startseite mit Guten Morgen, Walda auf einer Wiese und drei kleinen Zielen für heute", "blau"),
         "abschnitte": [
             ("10 kleine Dinge, die guttun können",
              ["<ol><li><strong>Raus ans Tageslicht,</strong> am besten am Vormittag, auch wenn es nur zehn Minuten sind.</li><li><strong>Ein fester Rhythmus:</strong> ungefähr gleiche Zeiten zum Aufstehen und Schlafengehen.</li><li><strong>Bewegung, die Spaß macht:</strong> ein Spaziergang, Tanzen in der Küche, ein paar Dehnübungen.</li><li><strong>Jemandem schreiben,</strong> den du länger nicht gesehen hast.</li><li><strong>Ein warmes Getränk bewusst trinken,</strong> ohne Handy daneben.</li><li><strong>Licht ins Zuhause holen:</strong> Kerzen, Lichterketten, helle Lampen am Morgen.</li><li><strong>Etwas zum Freuen planen,</strong> auch Kleines: ein Treffen, ein Film, ein Ausflug im Frühling.</li><li><strong>Ein Glas Wasser trinken.</strong> Klingt banal, wird im Winter aber oft vergessen.</li><li><strong>Einmal tief durchatmen:</strong> 4 Sekunden ein, 6 Sekunden aus.</li><li><strong>Freundlich mit dir sein.</strong> An dunklen Tagen darf weniger gehen.</li></ol>"]),
