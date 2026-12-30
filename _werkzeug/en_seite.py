@@ -257,11 +257,15 @@ START_APPS = [
      ("bilder/start/karte-walda-merkt.webp", 670, 1458)),
 ]
 START_THEMEN = [("alle", "Alle"), ("raetsel", "Rätsel"), ("wohl", "Wohlfühlen"), ("garten", "Garten")]  # Filter in startseite.css
-# Schräge Wand im Kopfbereich, Bilder aus bilder/start/ (560 × 907). Walda steht genau in der Mitte (Caroline 29.12.2026):
+# Schräge Wand im Kopfbereich, Bilder aus bilder/start/ganz/. Walda steht genau in der Mitte (Caroline 29.12.2026):
 # mittlere Spalte drei Bilder, außen je vier, gut zu sehen sind außen nur das zweite und dritte.
-START_WAND = [["walda-pause", "wort-start", "mond-kalender", "zahl-start"],
-              ["wort-spiel", "walda-stimmung", "mond-heute"],
-              ["walda-garderobe", "zahl-spiel", "merkt-zuhause", "merkt-kassenband"]]
+START_WAND = [["mond-heute", "zahl-spiel"],
+              ["merkt-zuhause", "wort-spiel", "walda-stimmung"],
+              ["zahl-start", "walda-pause", "mond-kalender"],
+              ["walda-garderobe", "merkt-nachbarn", "wort-start"],
+              ["walda-heute", "merkt-kassenband"]]
+# Breite und Höhe je Bild: ganze Bildschirme, nichts abgeschnitten (Caroline 30.12.2026)
+WAND_MASS = {'walda-stimmung': (560, 1275), 'walda-heute': (417, 905), 'walda-pause': (417, 905), 'walda-garderobe': (417, 905), 'merkt-zuhause': (560, 1219), 'merkt-kassenband': (560, 1219), 'merkt-nachbarn': (560, 1219), 'mond-heute': (560, 1320), 'mond-kalender': (560, 1320), 'wort-start': (560, 1317), 'wort-spiel': (560, 1317), 'zahl-start': (560, 1317), 'zahl-spiel': (560, 1317)}
 
 
 # Zu welcher App ein Bild gehört: erster Teil des Dateinamens
@@ -659,7 +663,7 @@ def deutsche_startseite():
     ziel = {a[0]: a[3] for a in START_APPS}
     # Jedes Bild führt zu seiner App. Für Tastatur und Vorleser gibt es dieselben Links bei den Karten darunter.
     wand = "".join("<div>" + "".join(f'<a href="{ziel[WAND_APP[b.split("-")[0]]]}" tabindex="-1">'
-                                     f'<img src="bilder/start/{b}.webp" alt="" width="560" height="907"></a>' for b in spalte) + "</div>"
+                                     f'<img src="bilder/start/ganz/{b}.webp" alt="" width="{WAND_MASS[b][0]}" height="{WAND_MASS[b][1]}"></a>' for b in spalte) + "</div>"
                    for spalte in START_WAND)
     filter_html = "".join(f'<input type="radio" name="thema" id="f-{i}"{" checked" if i == "alle" else ""}><label for="f-{i}">{t}</label>'
                           for i, t in START_THEMEN)
@@ -671,7 +675,7 @@ def deutsche_startseite():
         for name, was, symbol, link, thema, bild in START_APPS)
     inhalt = html_kopf("Lupen-Apps: Apps in großer Schrift – Wortsuche, Sudoku & mehr", besch, url, "", TEILEN_DE, (website,), de=True,
                        farben='<meta name="color-scheme" content="light">\n<meta name="theme-color" content="#D0D1F6">',
-                       schrift=600, css="startseite.css?v=8") + f"""</head><body>
+                       schrift=600, css="startseite.css?v=9") + f"""</head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="buehne">
