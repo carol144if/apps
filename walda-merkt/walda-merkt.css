@@ -29,7 +29,7 @@ section{position:relative}
 
 .start{text-align:center;padding:clamp(1.6rem,3vw,3rem) var(--rand) clamp(3rem,6vw,5rem)}
 .start>p{max-width:36rem;margin:1.4rem auto 0}
-.start .termin{color:var(--tinte);font-weight:600;margin-top:.7rem}
+.start .termin{max-width:44rem;color:var(--tinte);font-weight:600;margin-top:.7rem}
 .buehne{position:relative;max-width:84rem;margin:clamp(2rem,4vw,3.2rem) auto 0}
 .handys{display:flex;justify-content:center;align-items:center}
 .handy{filter:drop-shadow(0 1.4rem 1.6rem #4c4c8c4d)}

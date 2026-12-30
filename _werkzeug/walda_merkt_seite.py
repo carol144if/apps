@@ -5,7 +5,7 @@ Farben und Schrift wie die Startseite (startseite.css: Flieder), sonst Farbe nur
 Schreibt walda-merkt/index.html und walda-merkt/llms.txt. Aussehen: walda-merkt/walda-merkt.css.
 Aufruf: python3 _werkzeug/walda_merkt_seite.py
 
-Vorbestellen: Sobald die Vorregistrierung bei Google Play läuft, PLAY eintragen und neu bauen.
+Vorbestellen: Sobald die Vorregistrierung bei Google Play läuft, PLAY eintragen und neu bauen. Für den App Store (Start am selben Tag, Caroline 30.12.2026) fehlt noch ein eigener Link.
 Am Start: GESTARTET = True, in datenschutz.html und privacy.html „noindex“ entfernen.
 Das kleine Spiel läuft ohne JavaScript (Kästchen und :has() in der CSS-Datei), damit die strenge CSP aus _headers bleibt.
 """
@@ -15,13 +15,13 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 ZIEL = WURZEL / "walda-merkt"
 URL = "https://lupenapps.com/walda-merkt/"
-CSS = 10
+CSS = 11
 PLAY = ""  # z. B. "https://play.google.com/store/apps/details?id=…"
 GESTARTET = False
 
 TITEL = "Walda merkt: 17 ruhige Merkspiele mit Igel Walda"
-BESCHREIBUNG = ("Merkspiele für Android, ab 23. Februar 2027: Einkaufsliste merken, Schafe wiedererkennen, Paare finden. "
-                "Ohne Werbung, ohne Konto, ohne Abo. Gleich ausprobieren.")
+BESCHREIBUNG = ("Merkspiele für iPhone, iPad und Android, ab 23. Februar 2027: Einkaufsliste merken, Schafe wiedererkennen, Paare finden. "
+                "Ohne Werbung, ohne Konto, ohne Abo.")
 
 GRUPPEN = [
     ("Beim Einkaufen", [
@@ -56,9 +56,9 @@ FRAGEN = [
     ("Was ist „Walda merkt“?",
      "„Walda merkt“ ist eine App mit 17 ruhigen Merkspielen. Sie helfen dem vergesslichen Igel Walda, sich Einkaufslisten, "
      "Wege, Namen und Reihenfolgen zu merken. Die App kommt ohne Werbung, ohne Konto und ohne Abo aus."),
-    ("Ab wann gibt es „Walda merkt“?", "Ab 23. Februar 2027 bei Google Play."),
+    ("Ab wann gibt es „Walda merkt“?", "Ab 23. Februar 2027 im App Store und bei Google Play."),
     ("Auf welchen Geräten läuft die App?",
-     "Zum Start auf Handys und Tablets mit Android, hochkant und quer. Eine Fassung für iPhone und iPad ist in Arbeit."),
+     "Auf iPhone und iPad sowie auf Handys und Tablets mit Android, hochkant und quer."),
     ("Was kostet „Walda merkt“?",
      "Die App ist gratis. Dazu gehören die Liste des Tages, vier Spiele, drei Stufen und die ersten 15 Etappen der Reise. "
      "Fünf weitere Spiele können Sie jeden Tag einmal ausprobieren. „Walda merkt Pro“ öffnet alles und kostet einmalig "
@@ -102,7 +102,7 @@ def daten():
     app = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Walda merkt", "alternateName": "Walda merkt: Merkspiele",
            "url": URL, "description": BESCHREIBUNG, "image": URL + "symbol.png",
            "screenshot": [URL + f"bilder/handy-{n}.webp" for n in ("zuhause", "kassenband", "schafe", "nachbarn", "reise")],
-           "operatingSystem": "Android", "applicationCategory": "GameApplication", "genre": "Merkspiele", "inLanguage": "de",
+           "operatingSystem": "iOS, iPadOS, Android", "applicationCategory": "GameApplication", "genre": "Merkspiele", "inLanguage": "de",
            "datePublished": "2027-02-23",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availabilityStarts": "2027-02-23",
                       "availability": "https://schema.org/" + ("InStock" if GESTARTET else "PreOrder")},
@@ -167,7 +167,7 @@ def seite():
 <section class="start">
 <h1>Was war da noch?</h1>
 <p>Igel Walda vergisst alles. Helfen Sie ihm mit 17 ruhigen Merkspielen, ohne Werbung, ohne Abo und auch ohne Internet.</p>
-<p class="termin">Ab 23. Februar 2027 gratis bei Google Play</p>
+<p class="termin">Ab 23. Februar 2027 gratis im App Store und bei Google Play.<br>Für iPhone, iPad und Android.</p>
 {laden_knopf()}<a class="knopf{" linie" if PLAY else ""}" href="#memo">Gleich ausprobieren</a>
 <div class="buehne">
 <div class="handys">{handy("voegel-links", "", "links", False)}{handy("zuhause", "Walda merkt am Handy: Igel Walda und Rabe Memo sitzen zu Hause am Tisch und spielen Karten.", "mitte", False)}{handy("schafe-rechts", "", "rechts", False)}</div>
@@ -228,7 +228,7 @@ def llms():
     fragen = "\n\n".join(f"### {f}\n{a}" for f, a in FRAGEN)
     return f"""# Walda merkt
 
-> „Walda merkt“ ist eine App mit 17 ruhigen Merkspielen rund um den vergesslichen Igel Walda und den Raben Memo. Sie erscheint am 23. Februar 2027 bei Google Play, ist gratis nutzbar, ohne Werbung, ohne Konto und ohne Abo. Gespielt wird auch ohne Internet, allein oder zu zweit an einem Gerät. „Walda merkt Pro“ kostet einmalig 9,99 € (Schweiz 8,00 CHF). Entwickelt von Caroline Tomanik, Lupen-Apps (Immografik e.U.), Österreich.
+> „Walda merkt“ ist eine App mit 17 ruhigen Merkspielen rund um den vergesslichen Igel Walda und den Raben Memo. Sie erscheint am 23. Februar 2027 im App Store und bei Google Play, für iPhone, iPad und Android, ist gratis nutzbar, ohne Werbung, ohne Konto und ohne Abo. Gespielt wird auch ohne Internet, allein oder zu zweit an einem Gerät. „Walda merkt Pro“ kostet einmalig 9,99 € (Schweiz 8,00 CHF). Entwickelt von Caroline Tomanik, Lupen-Apps (Immografik e.U.), Österreich.
 
 Die Spiele sind Unterhaltung, kein Medizinprodukt. „Walda merkt“ ist nicht dieselbe App wie „Walda“ (Stimmungstagebuch, https://walda.lupenapps.com/).
 
