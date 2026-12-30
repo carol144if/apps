@@ -1,0 +1,31 @@
+/* Nur Startseite von Walda, lädt nach walda.css: heller Grund, eine Akzentfarbe, immer nur eine App-Ansicht.
+   PC: Auswahl über Radioknöpfe (ohne JavaScript, die CSP sperrt es). Handy: seitlich wischen. */
+.abzeichen{background:var(--lila-zart);border-color:transparent}
+.ansicht{display:grid;grid-template-columns:1fr 24rem;gap:0 5rem;align-items:center;max-width:62rem;margin:0 auto;padding:2rem 0}
+.ansicht input{position:absolute;opacity:0;pointer-events:none}
+.wahl h2{margin-bottom:1.8rem}
+.wahl label{display:block;cursor:pointer;padding:1rem 0 1rem 1.4rem;border-left:3px solid var(--linie);min-height:48px;color:var(--leise)}
+.wahl strong{display:block;font:700 1.35rem/1.3 "Nunito",sans-serif}
+.wahl span{display:none;margin-top:.25rem;max-width:26rem}
+.wahl label:hover{color:var(--text)}
+.handy img{display:none;width:100%}
+#a-heute:checked~.wahl [for=a-heute],#a-stimmung:checked~.wahl [for=a-stimmung],#a-abendfrage:checked~.wahl [for=a-abendfrage],#a-garderobe:checked~.wahl [for=a-garderobe],#a-verlauf:checked~.wahl [for=a-verlauf]{border-color:var(--marke);color:var(--text)}
+#a-heute:checked~.wahl [for=a-heute] span,#a-stimmung:checked~.wahl [for=a-stimmung] span,#a-abendfrage:checked~.wahl [for=a-abendfrage] span,#a-garderobe:checked~.wahl [for=a-garderobe] span,#a-verlauf:checked~.wahl [for=a-verlauf] span{display:block}
+#a-heute:checked~.handy img:nth-child(1),#a-stimmung:checked~.handy img:nth-child(2),#a-abendfrage:checked~.handy img:nth-child(3),#a-garderobe:checked~.handy img:nth-child(4),#a-verlauf:checked~.handy img:nth-child(5){display:block}
+.ansicht:has(input:focus-visible) .wahl{outline:3px solid var(--fokus);outline-offset:10px;border-radius:6px}
+.wischen{display:none}
+.dazu{display:grid;grid-template-columns:1fr 1fr;gap:2rem 5rem;max-width:62rem;margin:4rem auto 0;padding-top:2.5rem;border-top:1px solid var(--linie)}
+.dazu p{color:var(--leise);margin:0}
+.abschnitt{padding:6rem 0}
+@media (max-width:52rem){
+ .abschnitt{padding:4rem 0}
+ .ansicht{display:block;padding:0;text-align:center}
+ .wahl label,.handy{display:none}.wahl h2{margin-bottom:1.5rem}
+ .wischen{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 11vw}
+ .wischen::-webkit-scrollbar{display:none}
+ .wischen figure{flex:none;width:100%;margin:0;scroll-snap-align:center;text-align:center}
+ .wischen img{width:min(100%,20rem);margin:0 auto}
+ .wischen figcaption{max-width:16rem;margin:0 auto;padding:1.2rem 0 0;color:var(--leise)}
+ .wischen strong{display:block;color:var(--text);font:700 1.4rem/1.3 "Nunito",sans-serif;margin-bottom:.3rem}
+ .dazu{grid-template-columns:1fr;margin-top:3rem}
+}
