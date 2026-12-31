@@ -507,7 +507,7 @@ PRESSE_APPS = [
     ("Wortlupe", "wortlupe/symbol.png", "Tägliche Wortsuche in großer Schrift",
      "Deutsch · Start 1. Jänner 2027", "wortlupe/", "Zur App-Seite", ""),
     ("Zahlenlupe", "zahlenlupe/symbol.png", "Tägliches Sudoku mit großen Zahlen und Tasten",
-     "Deutsch · Start 1. Jänner 2027", "zahlenlupe/", "Zur App-Seite", ""),
+     "Deutsch · Start Jänner 2027", "zahlenlupe/", "Zur App-Seite", ""),
 ]
 
 
