@@ -41,6 +41,12 @@ a:hover{text-decoration-thickness:.14em}
 .kopf .huelle{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1.5rem;min-height:4.75rem}
 .marke{display:inline-flex;align-items:center;gap:.65rem;font-weight:700;font-size:1.3rem;color:var(--text);text-decoration:none;min-height:48px}
 .marke img{border-radius:22%}
+/* Schriftzug „Lupen-Apps“ als Bild */
+.marke.schriftzug picture{display:flex}
+.marke.schriftzug picture{min-width:0}
+.marke.schriftzug picture img{width:155px;max-width:100%;height:auto;border-radius:0}
+.marke.schriftzug .zeichen{flex:none;width:40px;height:40px;border-radius:22%}
+.marke.schriftzug{gap:.6rem}
 .kopf ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:0;padding:0}
 .kopf nav a{display:inline-flex;align-items:center;min-height:48px;color:var(--text);font-weight:600;text-decoration:none}
 .kopf nav a:hover{text-decoration:underline}
@@ -414,3 +420,12 @@ details p{padding:0 1.25rem 1.1rem;margin:0;color:var(--leise)}
 .kopf:has(+ main > .start){background:#FFFFFF;border-bottom:0}
 @media (prefers-color-scheme: dark){.kopf:has(+ main > .start){background:#121214}}
 @media (prefers-contrast: more) and (prefers-color-scheme: dark){.kopf:has(+ main > .start){background:#000}}
+
+/* Hinweisband „Bald neu“ auf der Startseite (en_seite.py, BALD_DE) */
+.bald-band{background:#D5E0C6;color:#26364D}
+.bald-band a{display:flex;align-items:center;gap:1rem;min-height:5rem;padding:.8rem 0;color:inherit;text-decoration:none;font-size:1.2rem;line-height:1.35}
+.bald-band a:hover span{text-decoration:underline}
+.bald-band img{border-radius:.9rem;flex:none}
+.bald-band strong{display:block}
+.bald-band svg{flex:none;width:1.6rem;height:1.6rem;margin-left:auto}
+@media (min-width:56rem){.bald-band a{justify-content:center}.bald-band strong{display:inline;margin-right:.4rem}.bald-band strong::after{content:"."}.bald-band svg{margin-left:0}}

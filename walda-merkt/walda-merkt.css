@@ -1,0 +1,122 @@
+/* Walda merkt: gleiche Welt wie die Startseite (startseite.css): Flieder, weiße Karten, Hanken Grotesk. Farbe sonst nur aus den Zeichnungen. */
+@font-face{font-family:"Hanken Grotesk";font-weight:500;font-display:swap;src:url(../schrift/hanken-500.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url(../schrift/hanken-600.woff2) format("woff2")}
+:root{color-scheme:light;--grund:#F3F2FC;--oben:#D0D1F6;--karte2:#E0DFF9;--tinte:#28235C;--leise:#4A4678;--kachel:#FFF;--linie:#C9C6E8;--strich:#77739F;--fokus:#A33E00;--knopf:#352D7D;--rand:max(1.125rem,(100vw - 78rem)/2);--luecke:clamp(.75rem,1.6vw,1.25rem);--rund:clamp(1.6rem,2.6vw,2.2rem)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{font:500 1.1875rem/1.5 "Hanken Grotesk",-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinte);background:var(--grund);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+ul{list-style:none;padding:0}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(3rem,1.2rem + 7.4vw,7rem);line-height:.96}
+h2{font-size:clamp(2.3rem,1.5rem + 3vw,4.4rem)}
+p{text-wrap:pretty;color:var(--leise);font-size:clamp(1.1875rem,1.08rem + .45vw,1.45rem)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:4px;border-radius:.6rem}
+.skip{position:absolute;left:-999rem}.skip:focus{left:1rem;top:1rem;z-index:9;background:#fff;padding:.8rem 1.2rem}
+header,.start{background:var(--oben)}.start{background:linear-gradient(180deg,var(--oben),var(--grund))}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:5rem;padding:.8rem var(--rand)}
+.marke{display:flex;align-items:center;gap:.7rem;font-weight:600;font-size:1.3rem;text-decoration:none;min-height:3rem;white-space:nowrap}
+.marke img{border-radius:22%}
+.knopf{display:inline-flex;align-items:center;min-height:56px;margin-top:1.6rem;padding:0 1.7rem;border-radius:99px;background:var(--knopf);color:#fff;font-weight:600;text-decoration:none}
+.knopf.linie{background:none;color:var(--tinte);box-shadow:inset 0 0 0 1.5px var(--strich);margin-left:.6rem}
+.knopf:hover{text-decoration:underline}
+nav{display:flex;flex-wrap:wrap;gap:0 1.8rem}
+nav a{display:inline-flex;align-items:center;min-height:3rem;text-decoration:none}
+nav a:hover{text-decoration:underline}
+@media (max-width:44rem){.breit{display:none}}
+section{position:relative}
+
+.start{text-align:center;padding:clamp(1.6rem,3vw,3rem) var(--rand) clamp(3rem,6vw,5rem)}
+.start>p{max-width:36rem;margin:1.4rem auto 0}
+.start .termin{max-width:44rem;color:var(--tinte);font-weight:600;margin-top:.7rem}
+.buehne{position:relative;max-width:84rem;margin:clamp(2rem,4vw,3.2rem) auto 0}
+.handys{display:flex;justify-content:center;align-items:center}
+.handy{filter:drop-shadow(0 1.4rem 1.6rem #4c4c8c4d)}
+.handys .handy{flex:none;width:min(21rem,46vw)}
+.handys .links,.handys .rechts{width:min(17rem,36vw)}
+.handys .links{margin-right:max(-4.5rem,-11vw)}.handys .rechts{margin-left:max(-4.5rem,-11vw)}
+.handys .mitte{position:relative;z-index:1}
+
+.weide,.kachel,.taeglich{background:var(--kachel);border-radius:var(--rund);margin:0 var(--rand);overflow:clip}
+.weide{background:linear-gradient(180deg,#fff 20%,var(--karte2));text-align:center;padding-top:clamp(2.8rem,5vw,4.6rem)}
+.weide>p{max-width:34rem;margin:1.1rem auto 0;padding:0 1.2rem}
+.herde{position:relative;height:clamp(17rem,34vw,31rem);margin-top:1rem}
+.herde::after{content:"";position:absolute;inset:auto 0 0;height:clamp(5rem,9vw,8rem);background:url(bilder/zaun.svg) center bottom/auto 100% repeat-x}
+.herde img{position:absolute;width:clamp(9rem,18.5vw,18rem)}
+.s1{left:2%;bottom:15%}.s2{left:20%;bottom:36%}.s3{left:40%;bottom:56%}.s4{left:61%;bottom:37%}.s5{right:2%;bottom:15%}
+@media (max-width:44rem){.herde{height:20rem}.herde .s1,.herde .s5{display:none}.herde .s2{left:2%;bottom:26%}.herde .s3{left:30%;bottom:58%}.herde .s4{left:auto;right:2%;bottom:26%}.herde img{width:42%}}
+.halt{display:none;position:absolute;z-index:1;right:1rem;bottom:1rem;width:3rem;height:3rem;place-items:center;border-radius:50%;background:var(--grund);box-shadow:inset 0 0 0 1.5px var(--strich);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.halt input{position:absolute;opacity:0;width:1px;height:1px}
+.halt span{width:.95rem;height:1.1rem;border:solid var(--knopf);border-width:0 .3rem}
+.halt :checked+span{width:0;height:0;margin-left:.2rem;border-color:transparent transparent transparent var(--knopf);border-width:.6rem 0 .6rem .95rem}
+.halt:has(:focus-visible){outline:3px solid var(--fokus);outline-offset:3px}
+
+.paar{display:grid;gap:var(--luecke);margin:var(--luecke) var(--rand)}
+@media (min-width:60rem){.paar{grid-template-columns:1fr 1fr}}
+.kachel{margin:0;padding:clamp(2rem,3.4vw,3.4rem) clamp(1.3rem,3vw,3rem);display:flex;flex-direction:column;text-align:center}
+.kachel h2{font-size:clamp(2.1rem,1.4rem + 2vw,3.3rem)}
+.kachel p{margin-top:.8rem}
+.kachel ul{margin-top:auto;padding-top:2.4rem}
+.treffer{display:none}
+.kachel:has(.da:checked) .treffer{display:block;color:var(--tinte);font-weight:600}
+.kachel:has(.da:checked) .hinweis{display:none}
+.huete{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.4rem,1.4vw,1.4rem)}
+.huete label{position:relative;display:grid;align-items:end;justify-items:center;height:clamp(12.5rem,24vw,20rem);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.huete label>*{grid-area:1/1}
+.huete input{position:absolute;opacity:0;width:1px;height:1px}
+.huete label:has(:focus-visible){outline:3px solid var(--fokus);outline-offset:3px;border-radius:1.2rem}
+.hut{position:relative;width:100%;max-width:13rem;transition:transform .5s cubic-bezier(.2,.9,.3,1.15)}
+.drunter{width:auto;height:46%;max-width:78%;object-fit:contain;visibility:hidden}
+.huete :checked~.drunter{visibility:visible}
+.huete :checked~.hut{transform:translateY(-102%) rotate(-9deg) scale(.92)}
+.huete label:hover .hut{transform:translateY(-4%)}
+.huete label:hover :checked~.hut{transform:translateY(-102%) rotate(-9deg) scale(.92)}
+.nachbarn{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1vw,.9rem)}
+.nachbarn li{background:var(--grund);border-radius:1.4rem;overflow:hidden;padding-top:.7rem}
+.nachbarn img{width:70%;margin:auto}
+.nachbarn span{display:block;padding:.45rem;font-weight:600;color:var(--tinte);border-top:1px solid var(--linie)}
+
+.taeglich{display:grid;gap:2.4rem;justify-items:center;padding:clamp(2.6rem,5vw,4.5rem) clamp(1.3rem,5vw,5rem);text-align:center}
+.taeglich p{margin-top:1.2rem;max-width:30rem}
+.taeglich .handy{width:min(17rem,66vw)}
+.taeglich .handy:last-child{display:none}
+@media (min-width:52rem){.taeglich{grid-template-columns:1.25fr auto auto;align-items:center;text-align:left;justify-items:start;gap:2.6rem}.taeglich .handy{width:clamp(12rem,19vw,18rem)}.taeglich .handy:last-child{display:block}}
+
+.zweit{background:linear-gradient(180deg,#fff 20%,var(--karte2));border-radius:var(--rund);margin:var(--luecke) var(--rand) 0;text-align:center;padding:clamp(2.8rem,5vw,4.6rem) clamp(1rem,4vw,4rem)}
+.zweit>p{max-width:36rem;margin:1.1rem auto 0}
+.geraete{display:flex;align-items:center;justify-content:center;gap:2%;max-width:62rem;margin:clamp(1.8rem,4vw,3rem) auto 0;filter:drop-shadow(0 1rem 1.2rem #4c4c8c40)}
+.geraete .tablet{width:75%}.geraete .telefon{width:23%}
+
+.preis{text-align:center;padding:clamp(4.5rem,9vw,8rem) var(--rand)}
+.preis p{max-width:42rem;margin:1.5rem auto 0}
+.fragen{max-width:60rem;margin:auto;padding:0 var(--rand) clamp(4rem,8vw,7rem)}
+.fragen h2{text-align:center;margin-bottom:1.6rem}
+details{border-top:1px solid var(--linie)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;font-weight:600;font-size:1.35rem;line-height:1.25;min-height:4.2rem;padding:.9rem 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;font-size:2rem;font-weight:400;line-height:1}
+details[open]>summary::after{content:"–"}
+details p{padding-bottom:1.4rem;font-size:1.25rem}
+.kontakt{border-top:1px solid var(--linie);padding-top:1.4rem}
+footer{padding:1.4rem var(--rand) 2.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 2rem;border-top:1px solid var(--linie)}
+footer p,footer nav{font-size:1.1rem}
+
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  /* Die Herde hüpft hintereinander von links nach rechts. Ohne Bewegung bleibt der stehende Bogen von oben. */
+  .herde{--schaf:clamp(9rem,18.5vw,18rem);--weg:max(100cqw + var(--schaf),var(--schaf)*5.8);--runde:15s;container-type:size}
+  .herde img[class]{display:block;width:var(--schaf);left:calc(var(--schaf)*-1);right:auto;bottom:15%;transform-origin:50% 100%;
+    animation:lauf var(--runde) linear infinite,sprung 1.5s infinite;animation-delay:calc(var(--runde)/-5*var(--n)),calc(var(--n)*-.4s)}
+  .herde .s1{--n:.6}.herde .s2{--n:1.6}.herde .s3{--n:2.6}.herde .s4{--n:3.6}.herde .s5{--n:4.6}
+  .herde:has(:checked) img{animation-play-state:paused}
+  .herde .halt{display:grid}
+}
+@keyframes lauf{to{translate:var(--weg)}}
+@keyframes sprung{
+  0%,100%{transform:scale(1.05,.93);animation-timing-function:ease-in}
+  12%{transform:rotate(-5deg) scale(.98,1.03);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  50%{transform:translateY(-32cqh);animation-timing-function:cubic-bezier(.6,0,.8,.4)}
+  88%{transform:rotate(4deg) scale(.98,1.03);animation-timing-function:ease-out}
+}
+@media (prefers-contrast:more){:root{--leise:var(--tinte);--linie:var(--tinte)}}

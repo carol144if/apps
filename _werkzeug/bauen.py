@@ -397,17 +397,22 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
         for n, h in fuss)
     # Kopfleiste: Marke links, die Apps der Seitensprache und der Sprachwechsel rechts
     start = f"{hoch}index.html" if sprache == "de" else f"{hoch}en/index.html"
-    marke = "Lupen-Apps" if sprache == "de" else "Loupe Apps"
+    # Deutsch: L-Symbol und Schriftzug (dunkler Modus: weiß), Englisch: Symbol und „Loupe Apps“
+    marke = (f'<a class="marke schriftzug" href="{start}"><img class="zeichen" src="{hoch}favicon.png?v=2" alt="" width="40" height="40"><picture><source srcset="{hoch}bilder/logo-lupenapps-hell.svg" media="(prefers-color-scheme: dark)"><img src="{hoch}bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="186" height="36"></picture></a>' if sprache == "de" else
+             f'<a class="marke" href="{start}"><img src="{hoch}favicon.png?v=2" alt="" width="40" height="40">Loupe Apps</a>')
     oben = [(a["name"], f"{hoch}{a['ordner']}/index.html", a["sprache"]) for a in SICHTBAR if a["sprache"] == sprache]
     oben.append(fuss[-1] + ("en" if sprache == "de" else "de",))
     ordner_hier = pfad.split("/")[0]
+    # Browser-Tab: Seiten einer App zeigen das Symbol der App, alle anderen das von Lupen-Apps
+    eigenes = "/" in pfad and (WURZEL / ordner_hier / "symbol.png").exists()
+    tab = f"{hoch}{ordner_hier}/symbol.png" if eigenes else f"{hoch}favicon.png?v=2"
+    touch = tab if eigenes else f"{hoch}apple-touch-icon.png?v=2"
     def oben_link(n, h, spr):
         attr = f' lang="{spr}" hreflang="{spr}"' if spr != sprache else ""
         if h.endswith(f"{ordner_hier}/index.html") and spr == sprache:
             attr += ' aria-current="page"'
         return f'<li><a href="{h}"{attr}>{n}</a></li>'
-    leiste = (f'<header class="leiste"><div class="huelle"><a class="marke" href="{start}">'
-              f'<img src="{hoch}favicon.png" alt="" width="40" height="40">{marke}</a>'
+    leiste = (f'<header class="leiste"><div class="huelle">{marke}'
               f'<nav aria-label="{"Hauptmenü" if sprache == "de" else "Main menu"}"><ul>'
               + "".join(oben_link(*o) for o in oben) + '</ul></nav></div></header>')
     fuss_text = ("Rätsel-Apps in großer Schrift, gemacht in Österreich." if sprache == "de"
@@ -442,8 +447,8 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
 <meta name="theme-color" content="#161B1D" media="(prefers-color-scheme: dark)">
 <title>{titel}</title>
 {meta_b}<link rel="canonical" href="{kanon}">
-{alt}{og}{ld}<link rel="icon" href="{hoch}favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="{hoch}favicon.png">
+{alt}{og}{ld}<link rel="icon" href="{tab}" type="image/png">
+<link rel="apple-touch-icon" href="{touch}">
 <link rel="stylesheet" href="{hoch}stil.css?v={stil_version()}">
 </head><body{thema}>
 <!--email_off-->
@@ -668,7 +673,7 @@ def fragen_html(a):
 # wordloupe -> _werkzeug/wordloupe_seite.py
 EIGENE_SEITE = {"wordloupe"}
 # Einzelne Seiten aus eigenen Skripten: en/index.html -> _werkzeug/en_seite.py, wordloupe/index.html -> wordloupe_seite.py
-EIGENE_PFADE = {"index.html", "en/index.html", "wordloupe/index.html", "wortlupe/index.html", "zahlenlupe/index.html"}
+EIGENE_PFADE = {"index.html", "walda-merkt/index.html", "en/index.html", "wordloupe/index.html", "wortlupe/index.html", "zahlenlupe/index.html"}
 
 
 def app_seiten():
@@ -838,13 +843,13 @@ WEBSEITE_EN = """<h2>{nr}. This website</h2>
 
 
 def datenschutz_de():
-    """Übernimmt die bestehenden deutschen Erklärungen und ersetzt nur Abschnitt 9 (Webseite)."""
+    """Übernimmt die bestehenden deutschen Erklärungen und ersetzt nur Abschnitt 10 (Webseite)."""
     import re
     for o in ("wortlupe", "zahlenlupe"):
         p = WURZEL / o / "datenschutz.html"
         alt = p.read_text(encoding="utf-8")
         main = re.search(r"<main[^>]*>(.*?)(?:<nav class=\"fuss\"|</main>)", alt, re.S).group(1)
-        main = re.sub(r"<h2>9\. Diese Webseite</h2>\s*<p>.*?</p>", WEBSEITE_DE.format(nr=9), main, flags=re.S)
+        main = re.sub(r"<h2>10\. Diese Webseite</h2>\s*<p>.*?</p>", WEBSEITE_DE.format(nr=10), main, flags=re.S)
         main = main.replace(ALT_MAIL, MAIL)
         main = main.replace('<p class="leise" style="margin:.2rem 0 0">', '<p class="leise unter">')
         main = main.replace('<img src="symbol.png" alt="">', '<img src="symbol.png" alt="" width="64" height="64">')
@@ -1011,7 +1016,7 @@ def rechtliches():
     seite("impressum.html", "Impressum – Lupen-Apps", f"""
 <h1>Impressum</h1>
 <p>Angaben nach § 5 E-Commerce-Gesetz und Offenlegung nach § 25 Mediengesetz</p>
-<div class="karte"><strong>Caroline Tomanik</strong><br>{ANSCHRIFT_DE.split('<br>', 1)[1]}</div>
+<div class="karte"><strong>Immografik e.U.</strong><br>Inhaberin: Caroline Tomanik<br>{ANSCHRIFT_DE.split('<br>', 1)[1]}<br><br>Firmenbuchnummer: FN 557712s<br>Firmenbuchgericht: Landesgericht Korneuburg</div>
 <p>Tätigkeit: Entwicklung und Veröffentlichung der Apps {namen}.</p>
 <p>Grundlegende Richtung: Information zu den Apps, Hilfe und Datenschutz.</p>
 """, "de", andere=("en", "en/legal.html"))
@@ -1020,7 +1025,7 @@ def rechtliches():
     seite("en/legal.html", "Legal notice – Loupe Apps", f"""
 <h1>Legal notice</h1>
 <p>Information under § 5 of the Austrian E-Commerce Act and § 25 of the Austrian Media Act</p>
-<div class="karte"><strong>Caroline Tomanik</strong><br>{ANSCHRIFT_EN.split('<br>', 1)[1]}</div>
+<div class="karte"><strong>Immografik e.U.</strong><br>Owner: Caroline Tomanik<br>{ANSCHRIFT_EN.split('<br>', 1)[1]}<br><br>Commercial register number: FN 557712s<br>Register court: Landesgericht Korneuburg</div>
 <p>Activity: development and publication of the apps {names_en}.</p>
 <p>Purpose of this website: information about the apps, help and privacy.</p>
 """, "en", andere=("de", "impressum.html"))
@@ -1032,7 +1037,7 @@ def rechtliches():
 <p>Wir richten uns nach den Regeln WCAG 2.2, Stufe AA. Bei den Farben erreichen wir die strengere Stufe AAA (Kontrast mindestens 7 zu 1).</p>
 <ul>
 <li>Große Grundschrift. Sie können die Seite im Browser bis 400 % vergrößern, ohne seitlich scrollen zu müssen.</li>
-<li>Heller und dunkler Modus nach Ihrer Geräte-Einstellung, dazu mehr Kontrast, wenn Sie „Kontrast erhöhen“ eingeschaltet haben.</li>
+<li>Heller und dunkler Modus nach Ihrer Geräte-Einstellung (die Startseite ist immer hell), dazu mehr Kontrast, wenn Sie „Kontrast erhöhen“ eingeschaltet haben.</li>
 <li>Alle Links sind groß genug zum Antippen und mit der Tastatur erreichbar. Der Fokus ist deutlich sichtbar.</li>
 <li>Klare Überschriften, damit Vorlese-Programme die Seite gut gliedern können. Bilder ohne Inhalt werden nicht vorgelesen.</li>
 <li>Nur eine kurze Bildvorschau im Handy beim Öffnen der Seite (unter 3 Sekunden). Bei „Bewegungen reduzieren“ entfällt sie. Keine Zeitlimits, keine Cookies.</li>
@@ -1099,7 +1104,8 @@ def rechtliches():
     seiten = sorted(p.relative_to(WURZEL).as_posix() for p in WURZEL.rglob("*.html")
                     if p.name != "404.html" and not p.name.startswith("google")
                     and p.relative_to(WURZEL).parts[0] not in VERSTECKT
-                    and p.relative_to(WURZEL).parts[0] != "walda-merkt"  # noindex, bis die App im Store ist
+                    and (p.relative_to(WURZEL).parts[0] not in ("walda-merkt", "walda-1x1")  # noindex, bis die App im Store ist
+                         or p.relative_to(WURZEL).as_posix() == "walda-merkt/index.html")  # Ankündigung, darf gefunden werden
                     and not p.relative_to(WURZEL).as_posix().startswith(("_", "."))
                     and "/neu/" not in p.relative_to(WURZEL).as_posix()  # Vorschauseiten (lupe_seiten.py, noindex)
                     # Walda hat eigene Adresse + Sitemap (walda.lupenapps.com/sitemap.xml). Die Kopien unter

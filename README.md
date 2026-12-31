@@ -51,5 +51,10 @@ Links ≥ 48 px hoch, keine Animationen, kein seitliches Scrollen bis 400 % Zoom
 ## Word Loupe: eigene Startseite
 - `wordloupe/index.html` und `wordloupe/llms.txt` entstehen aus `_werkzeug/wordloupe_seite.py` (blau, Aufbau wie Walda, Vorschauvideo `wordloupe/vorschau.mp4`, Bilder in `wordloupe/bilder/`). `bauen.py` lässt diese eine Datei aus (`EIGENE_SEITE`), Hilfe und Datenschutz baut es weiter.
 - Am Store-Start in `wordloupe_seite.py` `PLAY` und `APPSTORE` auf `True` setzen und neu bauen.
-- Deutsche Startseite `index.html` (grün, alle Apps + Über uns) entsteht ebenfalls aus `_werkzeug/en_seite.py`.
+- Deutsche Startseite `index.html` (Flieder, schräge Wand aus App-Bildern) entsteht ebenfalls aus `_werkzeug/en_seite.py`, Aussehen in `startseite.css`, Bilder in `bilder/start/`. Neue App: eine Zeile in `START_APPS`.
 - Englische Startseite `en/index.html` und Word-Loupe-Pressebereich `wordloupe/press/` entstehen aus `_werkzeug/en_seite.py` (alle Apps, Englisch zuerst; Caroline 17.12.2026). `bauen.py` lässt `en/index.html` aus (`EIGENE_PFADE`). Nach `en_seite.py` noch einmal `bauen.py` laufen lassen (Sitemap).
+
+## Walda merkt (Ankündigung, Start 23. Februar 2027)
+- `walda-merkt/index.html` und `walda-merkt/llms.txt` entstehen aus `_werkzeug/walda_merkt_seite.py`, Aussehen in `walda-merkt/walda-merkt.css`. Das kleine Spiel läuft ohne JavaScript (Kästchen + `:has()`).
+- Hinweisband und Reihe auf der Startseite: `BALD_DE` in `_werkzeug/en_seite.py`.
+- Vorregistrierung bei Google Play: Link in `PLAY` eintragen. Am Start: `GESTARTET = True`, `noindex` in den Datenschutzseiten entfernen, `BALD_DE` nach `APPS_DE`/`STORE` umziehen.

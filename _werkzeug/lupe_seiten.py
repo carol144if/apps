@@ -70,6 +70,7 @@ APPS = {
     ),
     "zahlenlupe": dict(
         name="Zahlenlupe", thema="thema-zahlenlupe", genre="Sudoku",
+        start="Bald",  # Caroline 31.12.2026: startet ein paar Tage nach Wortlupe, noch kein festes Datum
         titel="Zahlenlupe: Sudoku mit großen Zahlen – gratis App",
         beschreibung="Sudoku mit großen Zahlen und großen Tasten: jeden Tag ein neues Sudoku für Android und iPhone, von leicht bis knifflig. "
                      "Gratis, ohne Konto, gut lesbar für Seniorinnen und Senioren.",
@@ -85,7 +86,7 @@ APPS = {
             dict(pill="TAGESRÄTSEL", h2='Jeden Tag ein neues <span class="hl">Sudoku</span>',
                  text="Morgens wartet das Sudoku des Tages. Sie sehen auf einen Blick, wie viele Felder noch offen sind, "
                       "und spielen später einfach weiter.",
-                 liste=["Leicht, Mittel oder Knifflig", "Freies Spiel: so viele Rätsel, wie Sie möchten"],
+                 liste=["Leicht, Mittel oder Knifflig", "Freies Spiel: jeden Tag ein weiteres Sudoku in Ihrer Wunschstufe, mit Kauf unbegrenzt"],
                  bild=handy("../bilder/handy/zahlenlupe-start.webp", "Startseite: Sudoku des Tages, noch 35 von 49 Feldern offen, darunter Frühere Tagesrätsel und der Sudoku-Adventkalender")),
             dict(pill="GROSSE TASTEN", h2='Feld antippen, Zahl <span class="hl">antippen</span>',
                  text="Die Ziffern sind groß und klar, die Tasten breit genug für jeden Finger. "
@@ -100,7 +101,7 @@ APPS = {
                  bild=handy("../bilder/handy/zahlenlupe-fortschritt.webp", "Fortschritt: 4 Tage in Folge, Kalender Dezember 2026 mit zwei gelösten Tagesrätseln, gelöste Rätsel je Stufe")),
         ],
         pro=["Keine Werbung mehr, auch kein Video nach dem Rätsel", "Ganz ohne Internet spielbar: zu Hause, im Zug, im Urlaub",
-             "Frühere Tagesrätsel nachspielen, ein ganzes Jahr zurück", "Lösungshilfe sofort, ganz ohne Video"],
+             "Unbegrenzt Sudokus spielen, auch frühere Tagesrätsel, ein ganzes Jahr zurück", "Lösungshilfe sofort, ganz ohne Video"],
         fragen=[
             ("Ist Zahlenlupe kostenlos?", "Ja. Zahlenlupe ist gratis und wird durch Werbung finanziert. Mit einem einmaligen Kauf um 5,99 € spielen Sie ohne Werbung und ganz ohne Internet. Es ist kein Abo."),
             ("Brauche ich ein Konto?", "Nein. Es gibt keine Anmeldung. Sie öffnen die App und spielen."),
@@ -170,8 +171,8 @@ def seite(ordner, a):
 <meta property="og:image" content="{url}symbol.png">
 <meta property="og:url" content="{url}">
 {ld}
-<link rel="icon" href="{tiefe}favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="{tiefe}favicon.png">
+<link rel="icon" href="{app}symbol.png" type="image/png">
+<link rel="apple-touch-icon" href="{app}symbol.png">
 <link rel="stylesheet" href="{tiefe}lupe-seite.css?v=4">
 </head>
 <body class="{a['thema']}">
@@ -188,7 +189,7 @@ def seite(ordner, a):
   <span class="pill">{a['pill']}</span>
   <h1>{a['h1']}</h1>
   <p class="lead">{a['lead']}</p>
-  <p class="bald">Ab 1. Jänner 2027 gratis bei Google Play und im App Store.</p>
+  <p class="bald">{a.get("start", "Ab 1. Jänner 2027")} gratis bei Google Play und im App Store.</p>
   <p class="klein">Kostenlos · ohne Konto · ohne Zeitdruck · gemacht in Österreich</p>
  </div>
  {handy(pfad(held_src), held_alt, lazy=False)}
