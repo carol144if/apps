@@ -47,9 +47,11 @@ a:hover{text-decoration-thickness:3px}
 .held h1 .wortmarke{display:block;color:var(--marke);font-size:clamp(4rem,2.6rem + 5vw,6.5rem);line-height:1;letter-spacing:-.02em;margin-bottom:.4rem}
 .einstieg{font-size:1.3rem;color:var(--leise);max-width:34rem}
 .held .knopf{margin-top:1.2rem}
-.store-knoepfe{display:flex;flex-wrap:wrap;gap:.8rem;}
+/* Offizielle Store-Abzeichen: nicht verändern, gleich hoch, rundum mind. 15 px frei */
+.store-knoepfe{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px}
+.store-logo{display:block;border-radius:10px;line-height:0}
+.store-knoepfe .store-logo img{display:block;width:auto;height:60px;margin:0}
 .schluss .store-knoepfe{justify-content:center}
-.held .store-knoepfe .knopf{margin-top:0}
 .held .store-knoepfe{margin-top:1.2rem}
 .hinweis{font-size:1rem;margin-top:.7rem}
 .punkte{display:flex;gap:.7rem;margin-top:2rem}
@@ -202,9 +204,7 @@ a:hover{text-decoration-thickness:3px}
 @media (max-width:52rem){.vorlagen{grid-template-columns:1fr 1fr}}
 .vorbestellen-kurz{margin:1.5rem 0 2rem;padding:1.2rem 1.3rem;border:1px solid var(--linie);border-radius:22px;background:var(--gruen-zart)}
 .vorbestellen-kurz p{margin:0 0 .9rem}
-.store-knoepfe .knopf{margin-top:0}
 [data-geraet="ios"] .knopf-ios,[data-geraet="android"] .knopf-android{order:-1}
-[data-geraet="ios"] .knopf-android,[data-geraet="android"] .knopf-ios{background:transparent;color:var(--akzent);box-shadow:inset 0 0 0 2px var(--akzent)}
 .abzeichen.gratis{background:var(--pfirsich-zart);border-color:var(--pfirsich)}
 
 /* Lange Wörter (z. B. Dankbarkeitstagebuch) bei großer Schrift am schmalen Handy umbrechen */
