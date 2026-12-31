@@ -20,8 +20,6 @@ APPSTORE = "https://apps.apple.com/app/id6844600222"
 SVG_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>'
 SVG_TT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.7"/></svg>'
 SVG_YT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z"/></svg>'
-SVG_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5v17l14-8.5z"/></svg>'
-SVG_IPHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>'
 
 # Wer schreibt, seit wann, Stand: Google und KI-Suchen werten Autorin und Aktualität aus (sichtbar + schema.org).
 ERSCHIENEN = "2026-12-11"
@@ -34,9 +32,10 @@ VERLAG = {"@type": "Organization", "@id": "https://lupenapps.com/#organisation",
 
 # Beide Knöpfe immer da. functions/_middleware.js setzt je nach Handy data-geraet="ios|android"
 # am <body>, dann rückt per CSS der passende Knopf nach vorn (Seite hat kein JavaScript).
+# Offizielle Abzeichen (Caroline 1.1.2027): nicht verändern, nur mit Link in den Store verwenden.
 STORE_KNOEPFE = (
-    f'<div class="store-knoepfe"><a class="knopf knopf-ios" href="{APPSTORE}">{SVG_IPHONE}Im App Store laden</a>'
-    f'<a class="knopf knopf-android" href="{PLAY}">{SVG_PLAY}Bei Google Play laden</a></div>'
+    f'<div class="store-knoepfe"><a class="store-logo knopf-ios" href="{APPSTORE}"><img src="../bilder/app-store-de.svg" alt="Laden im App Store" width="180" height="60"></a>'
+    f'<a class="store-logo knopf-android" href="{PLAY}"><img src="../bilder/google-play-de.png" alt="Jetzt bei Google Play" width="202" height="60"></a></div>'
 )
 
 # Reihenfolge = Reihenfolge der Links auf der Startseite und unter jeder Seite.
@@ -366,7 +365,7 @@ def kopf(s):
 {ld_txt}<link rel="icon" href="../bilder/symbol-192.png?v=2" type="image/png">
 <link rel="apple-touch-icon" href="../bilder/apple-touch-icon.png?v=2">
 <link rel="preload" href="../schrift/nunito-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../walda.css?v=11">
+<link rel="stylesheet" href="../walda.css?v=12">
 </head><body>
 <!--email_off-->
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
