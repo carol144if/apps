@@ -1,6 +1,6 @@
 # Walda: Kleine Schritte
 
-> Walda ist eine deutschsprachige App für Wohlbefinden und Selbstfürsorge im Alltag, für die mentale Gesundheit. Ein freundlicher Igel begleitet beim Stimmungstagebuch, bei kleinen Zielen, Abendfragen und kurzen Atemübungen. Kostenlos nutzbar ohne Abo-Zwang, ohne Konto, ohne Werbung. Ab 1. Januar 2027 für Android (Google Play) und iPhone (App Store) in Deutschland, Österreich, der Schweiz und weiteren europäischen Ländern; schon jetzt vorbestellbar.
+> Walda ist eine deutschsprachige App für Wohlbefinden und Selbstfürsorge im Alltag, für die mentale Gesundheit. Ein freundlicher Igel begleitet beim Stimmungstagebuch, bei kleinen Zielen, Abendfragen und kurzen Atemübungen. Kostenlos nutzbar ohne Abo-Zwang, ohne Konto, ohne Werbung. Seit 1. Januar 2027 für Android (Google Play) sowie iPhone und iPad (App Store), in Deutschland, Österreich, der Schweiz, Liechtenstein, Luxemburg, Belgien und Italien (Südtirol).
 
 Walda ist kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe. Entwickelt von Caroline Tomanik, Entwicklerin aus Österreich (Lupen-Apps, Immografik e.U.).
 
@@ -9,7 +9,7 @@ Walda ist kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische H
 - Funktionen: Stimmungstagebuch mit einem Tipp, 150 Vorschläge für kleine Ziele oder eigene Ziele, jeden Abend eine neue Frage, Verlauf in Farben, Atemübungen, Mutglas, Farbwelten und Dunkelmodus
 - Ohne Druck: keine Serien, die abreißen, keine Strafen bei Pausen
 - Datenschutz: kein Konto, keine Cloud, alle Einträge bleiben auf dem Handy, keine Werbung
-- Preis: kostenlos nutzbar; Walda Plus 5,99 € im Monat oder 39,99 € im Jahr (Schweiz 5,90 CHF / 39,00 CHF), Jahresabo 7 Tage gratis testen
+- Preis: kostenlos nutzbar; Walda Plus 5,99 € im Monat oder 39,99 € im Jahr (Schweiz 5,90 CHF / 39,00 CHF), am iPhone und iPad erster Monat 0,99 €, bei Android Jahresabo 7 Tage gratis testen
 - Sprache: Deutsch
 
 ## Seiten
