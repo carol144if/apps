@@ -35,8 +35,8 @@ VERLAG = {"@type": "Organization", "@id": "https://lupenapps.com/#organisation",
 # Beide Knöpfe immer da. functions/_middleware.js setzt je nach Handy data-geraet="ios|android"
 # am <body>, dann rückt per CSS der passende Knopf nach vorn (Seite hat kein JavaScript).
 STORE_KNOEPFE = (
-    f'<div class="store-knoepfe"><a class="knopf knopf-ios" href="{APPSTORE}">{SVG_IPHONE}Fürs iPhone vorbestellen</a>'
-    f'<a class="knopf knopf-android" href="{PLAY}">{SVG_PLAY}Für Android vorbestellen</a></div>'
+    f'<div class="store-knoepfe"><a class="knopf knopf-ios" href="{APPSTORE}">{SVG_IPHONE}Im App Store laden</a>'
+    f'<a class="knopf knopf-android" href="{PLAY}">{SVG_PLAY}Bei Google Play laden</a></div>'
 )
 
 # Reihenfolge = Reihenfolge der Links auf der Startseite und unter jeder Seite.
@@ -74,7 +74,7 @@ SEITEN = [
               "Walda und die Übungen auf dieser Seite sind für dein Wohlbefinden im Alltag gedacht. Walda ist kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe."]),
         ],
         "fragen": [
-            ("Welche Selbsthilfe-App ist kostenlos?", "Es gibt mehrere. Walda ist zum Beispiel kostenlos nutzbar, ohne Konto und ohne Werbung: mit Stimmungstagebuch, kleinen Zielen, Abendfrage und ersten Ruheübungen. Ab 1. Januar 2027 für Android und iPhone. Walda Plus mit zusätzlichen Inhalten ist freiwillig."),
+            ("Welche Selbsthilfe-App ist kostenlos?", "Es gibt mehrere. Walda ist zum Beispiel kostenlos nutzbar, ohne Konto und ohne Werbung: mit Stimmungstagebuch, kleinen Zielen, Abendfrage und ersten Ruheübungen. Für Android, iPhone und iPad. Walda Plus mit zusätzlichen Inhalten ist freiwillig."),
             ("Was kann ich selbst für meine Psyche tun?", "Fang klein an: ruhig atmen, kurz rausgehen, mit jemandem reden, die Stimmung aufschreiben und abends etwas Schönes festhalten. Eine Sache am Tag genügt."),
             ("Ersetzt Selbsthilfe eine Therapie?", "Nein. Selbsthilfe kann dich im Alltag begleiten. Wenn es dir länger schlecht geht, sprich mit deiner Hausärztin oder deinem Hausarzt."),
             ("Wo bekomme ich sofort kostenlos Hilfe?", "In Österreich bei der Telefonseelsorge unter 142, in Deutschland bei der Telefonseelsorge unter 0800 111 0 111 und in der Schweiz bei der Dargebotenen Hand unter 143, rund um die Uhr."),
@@ -178,9 +178,9 @@ SEITEN = [
              ["Für Erwachsene, die sich im Alltag etwas Gutes tun möchten, an guten und an schweren Tagen. Walda ist kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe."]),
         ],
         "fragen": [
-            ("Was kostet Walda?", "Walda ist kostenlos. Walda Plus kostet 5,99 € im Monat oder 39,99 € im Jahr, in der Schweiz 5,90 CHF oder 39,00 CHF. Das Jahresabo kannst du 7 Tage kostenlos ausprobieren."),
+            ("Was kostet Walda?", "Walda ist kostenlos. Walda Plus kostet 5,99 € im Monat oder 39,99 € im Jahr, in der Schweiz 5,90 CHF oder 39,00 CHF. Am iPhone und iPad kostet der erste Monat in beiden Abos nur 0,99 € (in der Schweiz 1,00 CHF). Bei Android kannst du das Jahresabo zuerst 7 Tage kostenlos ausprobieren."),
             ("Ist Walda eine App für mentale Gesundheit?", "Walda unterstützt dein Wohlbefinden und deine Selbstfürsorge im Alltag. Sie ist aber kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe. Wenn es dir sehr schlecht geht: in Deutschland 0800 111 0 111, in Österreich 142, in der Schweiz 143, rund um die Uhr."),
-            ("Gibt es Walda für Android und iPhone?", "Ja, ab 1. Januar 2027 bei Google Play und im App Store, in Deutschland, Österreich und der Schweiz."),
+            ("Gibt es Walda für Android und iPhone?", "Ja, bei Google Play für Android und im App Store für iPhone und iPad, in Deutschland, Österreich, der Schweiz, Liechtenstein, Luxemburg, Belgien und Italien (Südtirol)."),
             ("Wer steckt hinter Walda?", "Walda kommt von Lupen-Apps, einer kleinen App-Schmiede aus Österreich. Entwickelt hat sie Caroline Tomanik."),
         ],
     },
@@ -433,7 +433,7 @@ def seite(s):
     if s.get("hilfe_zuerst"):
         teile.append(abschnitt_html(*abschnitte[0]))
         abschnitte = abschnitte[1:]
-    teile.append(f'<div class="vorbestellen-kurz"><p><strong>Jetzt vorbestellen.</strong> Walda kommt am 1. Januar 2027, kostenlos und ohne Werbung.</p>{STORE_KNOEPFE}</div>\n')
+    teile.append(f'<div class="vorbestellen-kurz"><p><strong>Jetzt laden.</strong> Walda ist kostenlos und ohne Werbung.</p>{STORE_KNOEPFE}</div>\n')
     if s.get("bild"):
         datei, alt, farbe = s["bild"]
         breite, hoehe = (900, 1600) if datei.startswith("neu-") else (600, 1000)
@@ -445,7 +445,7 @@ def seite(s):
     for f, a in s["fragen"]:
         teile.append(f'<details><summary>{e(f)}</summary><p>{e(a)}</p></details>\n')
     teile.append('</div>\n')
-    teile.append(f'<div class="ratgeber-schluss gruen-zart"><h2>Jetzt vorbestellen</h2><p>Kostenlos, ohne Werbung, ohne Konto. Am 1. Januar 2027 ist Walda auf deinem Handy.</p>{STORE_KNOEPFE}</div>\n')
+    teile.append(f'<div class="ratgeber-schluss gruen-zart"><h2>Jetzt kostenlos laden</h2><p>Ohne Werbung, ohne Konto. Walda wartet schon auf dich.</p>{STORE_KNOEPFE}</div>\n')
     teile.append(f'<nav class="mehr-themen" aria-label="Mehr zu Walda"><h2>Mehr zu Walda</h2>{themen_liste(s["pfad"])}</nav>\n')
     teile.append('</article>\n</div>\n</main>\n')
     teile.append(fuss())
