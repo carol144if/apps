@@ -177,7 +177,7 @@ SEITEN = [
              ["Für Erwachsene, die sich im Alltag etwas Gutes tun möchten, an guten und an schweren Tagen. Walda ist kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe."]),
         ],
         "fragen": [
-            ("Was kostet Walda?", "Walda ist kostenlos. Walda Plus kostet 5,99 € im Monat oder 39,99 € im Jahr, in der Schweiz 5,90 CHF oder 39,00 CHF. Am iPhone und iPad kostet der erste Monat in beiden Abos nur 0,99 € (in der Schweiz 1,00 CHF). Bei Android kannst du das Jahresabo zuerst 7 Tage kostenlos ausprobieren."),
+            ("Was kostet Walda?", "Walda ist kostenlos. Walda Plus kostet 5,99 € im Monat oder 39,99 € im Jahr, in der Schweiz 5,90 CHF oder 39,00 CHF. Der erste Monat kostet in beiden Abos nur 0,99 € (in der Schweiz und in Liechtenstein 1,00 CHF), wenn du noch kein Walda-Plus-Abo hattest."),
             ("Ist Walda eine App für mentale Gesundheit?", "Walda unterstützt dein Wohlbefinden und deine Selbstfürsorge im Alltag. Sie ist aber kein Medizinprodukt und ersetzt keine ärztliche oder therapeutische Hilfe. Wenn es dir sehr schlecht geht: in Deutschland 0800 111 0 111, in Österreich 142, in der Schweiz 143, rund um die Uhr."),
             ("Gibt es Walda für Android und iPhone?", "Ja, bei Google Play für Android und im App Store für iPhone und iPad, in Deutschland, Österreich, der Schweiz, Liechtenstein, Luxemburg, Belgien und Italien (Südtirol)."),
             ("Wer steckt hinter Walda?", "Walda kommt von Lupen-Apps, einer kleinen App-Schmiede aus Österreich. Entwickelt hat sie Caroline Tomanik."),
