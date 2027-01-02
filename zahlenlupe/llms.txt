@@ -1,0 +1,28 @@
+# Zahlenlupe
+
+> Zahlenlupe ist eine kostenlose Sudoku-App mit großen Zahlen und großen Tasten auf Deutsch. Sie ist vor allem für Menschen ab 50 gemacht und für alle, die in Ruhe und gut lesbar rätseln möchten. Entwickelt wird sie von Caroline Tomanik (Lupen-Apps, Immografik e.U.) in Österreich.
+
+## Fakten
+- Art: Sudoku 9 mal 9, jeden Tag ein neues Tagesrätsel
+- Plattform: Android-Handys und Android-Tablets, bei Google Play. Die Fassung für iPhone und iPad ist in Vorbereitung (Stand: Jänner 2027).
+- Sprache: Deutsch
+- Preis: kostenlos mit Werbung. Einmaliger Kauf „Ohne Werbung“ um 5,99 €, kein Abo.
+- Gratis: jeden Tag das Tagesrätsel und ein freies Sudoku in der Wunschstufe
+- Mit dem Kauf: unbegrenzt viele Sudokus, frühere Tagesrätsel und Spielen ohne Internet
+- Stufen: Leicht, Mittel, Knifflig
+- Hilfe in drei Schritten, die erklärt, warum eine Zahl passt
+- Drei Schriftgrößen bis Riesig, heller und dunkler Modus, für TalkBack beschriftet
+- Kein Zeitdruck, keine Rangliste
+- Kein Konto, keine Anmeldung. Der Spielstand bleibt auf dem Gerät.
+
+## Wichtige Seiten
+- [Zahlenlupe](https://lupenapps.com/zahlenlupe/): App-Seite mit Funktionen, Preis und Fragen
+- [Sudoku zum Ausdrucken mit großen Zahlen](https://lupenapps.com/zahlenlupe/sudoku-zum-ausdrucken/): 6 Sudokus mit großen Zahlen zum Ausdrucken: gratis PDF mit Lösungen, leicht, mittel und knifflig. Ohne Anmeldung, ein Sudoku je A4-Seite.
+- [So geht Sudoku: die Regeln einfach erklärt](https://lupenapps.com/zahlenlupe/sudoku-regeln/): Die Sudoku-Regeln in einfachen Worten: In jeder Zeile, jeder Spalte und jedem Block steht jede Zahl von 1 bis 9 genau einmal. Mit Anleitung für den Anfang.
+- [Sudoku-Tipps für Anfänger: 6 einfache Kniffe](https://lupenapps.com/zahlenlupe/sudoku-tipps/): Sudoku leichter lösen: 6 einfache Tipps für Anfänger, von der häufigsten Zahl bis zu kleinen Notizen. Ohne Raten und ohne Fachwörter.
+- [Woran Sie eine gute Sudoku-App erkennen](https://lupenapps.com/zahlenlupe/gute-sudoku-app/): Woran Sie eine gute Sudoku-App erkennen: große Zahlen, große Tasten, verständliche Hilfe, faire Kosten. 7 Punkte zum Prüfen vor dem Laden.
+- [Hilfe](https://lupenapps.com/zahlenlupe/hilfe)
+- [Datenschutz](https://lupenapps.com/zahlenlupe/datenschutz)
+
+## Laden
+- [Google Play](https://play.google.com/store/apps/details?id=at.zahlenlupe.app)

@@ -58,3 +58,9 @@ Links ≥ 48 px hoch, keine Animationen, kein seitliches Scrollen bis 400 % Zoom
 - `walda-merkt/index.html` und `walda-merkt/llms.txt` entstehen aus `_werkzeug/walda_merkt_seite.py`, Aussehen in `walda-merkt/walda-merkt.css`. Das kleine Spiel läuft ohne JavaScript (Kästchen + `:has()`).
 - Hinweisband und Reihe auf der Startseite: `BALD_DE` in `_werkzeug/en_seite.py`.
 - Vorregistrierung bei Google Play: Link in `PLAY` eintragen. Am Start: `GESTARTET = True`, `noindex` in den Datenschutzseiten entfernen, `BALD_DE` nach `APPS_DE`/`STORE` umziehen.
+
+## Wortlupe und Zahlenlupe: Ratgeberseiten und Rätsel zum Ausdrucken
+- `_werkzeug/raetsel_ratgeber.py` erzeugt die Themenseiten unter `wortlupe/` und `zahlenlupe/`, beide `llms.txt` und die Sitemap-Einträge dafür. Texte dort ändern, `STAND` anpassen.
+- `_werkzeug/raetsel_pdf.py` erzeugt die PDFs und Vorschaubilder (braucht reportlab, Pillow, pdftoppm). Es prüft, dass jedes Wort genau einmal im Gitter steht und jedes Sudoku genau eine Lösung hat.
+- Danach `_werkzeug/lupe_seiten.py` laufen lassen, die App-Seiten verlinken die Themen.
+- Sobald die iPhone-Fassung im App Store ist: in `lupe_seiten.py` (Texte, `operatingSystem`, Frage „Gibt es … für das iPhone?“) und in `raetsel_ratgeber.py` (`FAKTEN`, `operatingSystem`) anpassen.
