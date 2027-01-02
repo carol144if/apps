@@ -1,19 +1,20 @@
-"""Englische Startseite (lupenapps.com/en/) und englischer Pressebereich für Word Loupe (lupenapps.com/wordloupe/press/).
+"""Startseite, Presse und Datenschutz des Studios auf Deutsch und Englisch, dazu der Pressebereich für Word Loupe.
 
-Caroline 17.12.2026: Alle Apps zeigen, Englisch zuerst (Word Loupe groß oben), deutsche Apps darunter als „In German“.
-Nutzt das Stylesheet von Word Loupe (wordloupe/wordloupe.css). Ohne JavaScript, ohne style-Attribute.
+Caroline 2.1.2027: Die englische Webseite ist genau die deutsche, nur auf Englisch. Die Startseiten kommen deshalb aus
+EINER Vorlage (studio_startseite, Texte in START_TEXT). Presse und Datenschutz gibt es je Sprache; gleicher_aufbau()
+bricht ab, wenn eine Sprache einen Abschnitt hat, der in der anderen fehlt.
 
     python3 _werkzeug/en_seite.py
-
-bauen.py schreibt en/index.html NICHT mehr (EIGENE_PFADE dort).
 """
 import json
 import os
 import pathlib
+import re
 
 WURZEL = pathlib.Path(__file__).resolve().parent.parent
 DOMAIN = "https://lupenapps.com"
 TEILEN_DE = DOMAIN + "/bilder/teilen-lupenapps.jpg"  # Vorschaubild beim Teilen (1200 × 630), aus _werkzeug/teilen-bild.html
+TEILEN_EN = DOMAIN + "/bilder/teilen-loupeapps.jpg"  # dasselbe auf Englisch, aus _werkzeug/teilen-bild-en.html
 
 
 def json_ld(d):
@@ -39,7 +40,10 @@ HELL_DUNKEL = """<meta name="color-scheme" content="light dark">
 
 
 def html_kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), de=False, farben=HELL_DUNKEL, schrift=700,
-              css="wordloupe/wordloupe.css?v=17"):
+              css="wordloupe/wordloupe.css?v=17", paar=None):
+    """paar: (deutsche Adresse, englische Adresse), wenn es die Seite in beiden Sprachen gibt (hreflang)."""
+    alt = "" if not paar else (f'<link rel="alternate" hreflang="de" href="{paar[0]}">\n'
+                               f'<link rel="alternate" hreflang="en" href="{paar[1]}">\n')
     return f"""<!doctype html>
 <html lang="{'de' if de else 'en'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -48,7 +52,7 @@ def html_kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), de=False, fa
 <title>{titel}</title>
 <meta name="description" content="{beschreibung}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+{alt}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Loupe Apps">
 <meta property="og:locale" content="{'de_AT' if de else 'en_GB'}">
 <meta property="og:title" content="{titel}">
@@ -64,28 +68,27 @@ def html_kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), de=False, fa
 """
 
 
-def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=False):
+def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=False, paar=None, gruen=None):
     if de:
         start = f"{hoch}index.html"
         nav = [("Apps", f"{start}#apps"), ("Über uns", f"{start}#ueber-uns"), ("Presse", f"{hoch}presse/")]
     else:
         nav = [("Apps", f"{hoch}en/index.html#apps"), ("About", f"{hoch}en/index.html#about"),
-               ("Press", f"{hoch}wordloupe/press/")]
+               ("Press", f"{hoch}en/press/")]
     marke = f"{hoch}index.html" if de else f"{hoch}en/index.html"
-    if de:   # L-Symbol und Schriftzug, im dunklen Modus weiß
-        logo = (f'<a class="marke schriftzug" href="{marke}"><img class="zeichen" src="{hoch}favicon.png?v=2" alt="" width="40" height="40"><picture><source srcset="{hoch}bilder/logo-lupenapps-hell.svg" media="(prefers-color-scheme: dark)"><img src="{hoch}bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="186" height="36"></picture></a>')
-    else:
-        logo = f'<a class="marke" href="{marke}"><img src="{hoch}favicon.png?v=2" alt="" width="44" height="44">Loupe Apps</a>'
+    datei, name, breite = ("logo-lupenapps", "Lupen-Apps", 186) if de else ("logo-loupeapps", "Loupe Apps", 190)
+    # L-Symbol und Schriftzug, im dunklen Modus weiß
+    logo = (f'<a class="marke schriftzug" href="{marke}"><img class="zeichen" src="{hoch}favicon.png?v=2" alt="" width="40" height="40"><picture><source srcset="{hoch}bilder/{datei}-hell.svg" media="(prefers-color-scheme: dark)"><img src="{hoch}bilder/{datei}.svg" alt="{name}" width="{breite}" height="36"></picture></a>')
     links = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if n == aktiv else ""}>{n}</a></li>' for n, h in nav)
     sprache = (f'<li><a href="{hoch}en/index.html" lang="en" hreflang="en">English</a></li>' if de
                else f'<li><a href="{hoch}index.html" lang="de" hreflang="de">Deutsch</a></li>')
     liste = f"<ul>{links}{sprache}</ul>"
-    if de:  # am Handy hinter „Menü“ (ohne JavaScript, <details>), am Computer nebeneinander
-        menue = (f'<nav class="nur-breit" aria-label="Hauptmenü">{liste}</nav>'
-                 f'<details class="menue nur-schmal"><summary>Menü</summary><nav aria-label="Hauptmenü">{liste}</nav></details>')
-    else:
-        menue = f'<nav aria-label="Main menu">{liste}</nav>'
-    return html_kopf(titel, beschreibung, url, hoch, bild, extra_daten, de) + f"""</head><body{' class="gruen"' if de else ''}>
+    # am Handy hinter „Menü“ (ohne JavaScript, <details>), am Computer nebeneinander
+    menue_wort, menue_name = ("Menü", "Hauptmenü") if de else ("Menu", "Main menu")
+    menue = (f'<nav class="nur-breit" aria-label="{menue_name}">{liste}</nav>'
+             f'<details class="menue nur-schmal"><summary>{menue_wort}</summary><nav aria-label="{menue_name}">{liste}</nav></details>')
+    gruen = de if gruen is None else gruen
+    return html_kopf(titel, beschreibung, url, hoch, bild, extra_daten, de, paar=paar) + f"""</head><body{' class="gruen"' if gruen else ''}>
 <!--email_off-->
 <a class="skip" href="#inhalt">{'Zum Inhalt springen' if de else 'Skip to content'}</a>
 <header class="kopf"><div class="huelle">
@@ -97,11 +100,17 @@ def kopf(titel, beschreibung, url, hoch, bild, extra_daten=(), aktiv="", de=Fals
 
 def fuss(hoch):
     return f"""<footer class="fuss"><div class="huelle">
-<p>Loupe Apps (Lupen-Apps) · Caroline Tomanik, app developer from Austria.<br>Questions? <a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
+<p>Loupe Apps · Caroline Tomanik, app developer from Austria.<br>Questions? <a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
 <ul>
 <li><a href="{hoch}wordloupe/">Word Loupe</a></li>
-<li><a href="{hoch}wordloupe/press/">Press</a></li>
+<li><a href="{hoch}wortlupe/">Wortlupe</a></li>
+<li><a href="{hoch}zahlenlupe/">Zahlenlupe</a></li>
+<li><a href="https://walda.lupenapps.com/">Walda</a></li>
+<li><a href="{hoch}gaertnermond/">Gärtnermond</a></li>
+<li><a href="{hoch}walda-merkt/">Walda merkt</a></li>
+<li><a href="{hoch}en/press/">Press</a></li>
 <li><a href="{hoch}en/legal.html">Legal notice</a></li>
+<li><a href="{hoch}en/privacy.html">Privacy</a></li>
 <li><a href="{hoch}en/accessibility.html">Accessibility</a></li>
 <li><a href="{hoch}index.html" lang="de" hreflang="de">Deutsch</a></li>
 </ul>
@@ -154,21 +163,23 @@ STORE = {
 STORE_STUDIO = ("", "https://apps.apple.com/developer/id6840541669")
 
 
-def start_abzeichen():
+def start_abzeichen(de=True, hoch=""):
     """Offizielle Store-Abzeichen im Kopfbereich der Startseite (Caroline 29.12.2026: erst ab 1. Jänner 2027)."""
     vorschau = os.environ.get("STORE_VORSCHAU")   # nur für Vorschaubilder, wie in bauen.py
     if not ((STORE_LIVE and all(STORE_STUDIO)) or vorschau):   # erst mit beiden Studio-Links, sonst fehlt Android
         return ""
     teile = ""
-    for link, dateien, alt in ((STORE_STUDIO[1], ("app-store-de.svg", "app-store-en.png"), "Laden im App Store"),
-                               (STORE_STUDIO[0], ("google-play-de.png",), "Jetzt bei Google Play")):
+    for link, dateien, alt in ((STORE_STUDIO[1], ("app-store-de.svg", "app-store-en.png") if de else ("app-store-en.svg", "app-store-en.png"),
+                                "Laden im App Store" if de else "Download on the App Store"),
+                               (STORE_STUDIO[0], ("google-play-de.png",) if de else ("google-play-en.png",),
+                                "Jetzt bei Google Play" if de else "Get it on Google Play")):
         datei = next(d for d in dateien if (WURZEL / "bilder" / "store" / d).exists())
         if link or vorschau:
-            teile += f'<a href="{link or "#"}"><img src="bilder/store/{datei}" alt="{alt}" height="56"></a>'
+            teile += f'<a href="{link or "#"}"><img src="{hoch}bilder/store/{datei}" alt="{alt}" height="56"></a>'
     return f'\n<p class="abzeichen-reihe">{teile}</p>' if teile else ""
 
 
-def store_liste():
+def store_liste(t):
     """Store-Links auf der Startseite: vor dem Start nur, was schon vorbestellbar ist, danach alle Apps mit eingetragenem Link."""
     zeilen = ""
     for a in START_APPS:
@@ -178,85 +189,28 @@ def store_liste():
         play, appstore, vorab = STORE[name]
         if not (STORE_LIVE or vorab):
             continue
-        links = (f'<a href="{appstore}"><span class="unsichtbar">{name} </span>iPhone und iPad</a>' if appstore else "") + (
+        links = (f'<a href="{appstore}"><span class="unsichtbar">{name} </span>{t["iphone"]}</a>' if appstore else "") + (
             f'<a href="{play}"><span class="unsichtbar">{name} </span>Android</a>' if play else "")
         if links:
             zeilen += f"<li><strong>{name}</strong>{links}</li>"
-    text = ("Alle Apps sind gratis. Tippen Sie auf Ihr Gerät, dann sind Sie gleich im Store." if STORE_LIVE else
-            "Ab Jänner 2027 gratis bei Google Play und im App Store. Diese App können Sie schon jetzt vorbestellen:")
+    text = t["laden_live"] if STORE_LIVE else t["laden_bald"]
     return f"<p>{text}</p><ul>{zeilen}</ul>"
 
 
-# Deutsche Apps, auf Englisch beschrieben. Sprache steht immer dabei.
-DEUTSCH = [
-    ("Wortlupe", "wortlupe/symbol.png", "wortlupe/index.html",
-     "The German sister of Word Loupe: a calm daily word search in large print, with German words."),
-    ("Zahlenlupe", "zahlenlupe/symbol.png", "zahlenlupe/index.html",
-     "A calm daily Sudoku with big numbers and big keys, from easy to tricky. Menus in German."),
-    ("Walda", "walda/symbol.png", "https://walda.lupenapps.com/",
-     "A little hedgehog for good days and hard days: mood journal, small goals and evening questions. "
-     "No pressure, no account, no ads."),
-    ("Gärtnermond", "bilder/weitere/gaertnermond.png", "gaertnermond/",
-     "Garden and moon calendar: what to do in the garden or on the balcony each day, with frost warnings. "
-     "For Germany, Austria and Switzerland."),
-]
-
-
-# Große App-Reihen (Caroline 17.12.2026: statt dunkler Box mit kleinen Bildern jede App groß,
-# mit sanfter Bewegung beim Scrollen – nur CSS, abgeschaltet bei „Bewegung reduzieren“).
-APPS_DE = [
-    dict(name="Wortlupe", farbe="sand", symbol="wortlupe/symbol.png", link="wortlupe/",
-         bild=("bilder/handy/wortlupe-spiel.webp", 900, 2116, "Wortlupe am Handy: Wortsuchrätsel zum Thema Pferde mit großen Buchstaben, drei von fünf Wörtern gefunden"),
-         de=("Wortsuche in großer Schrift", "Jeden Tag ein neues Wortsuchrätsel. Ersten Buchstaben antippen, dann den letzten, fertig.",
-             ["Drei Schriftgrößen bis Riesig", "Kein Zeitdruck, kein Konto", "Auch auf Tablet und iPad"]),
-         en=("Word search in large print", "A new German word search every day. Tap the first letter, then the last.",
-             ["Three text sizes up to Huge", "No timer, no account", "Also on tablets and iPad"]),
-         sprache_en="In German"),
-    dict(name="Zahlenlupe", farbe="himmel", symbol="zahlenlupe/symbol.png", link="zahlenlupe/",
-         bild=("bilder/handy/zahlenlupe-spiel.webp", 900, 2116, "Zahlenlupe am Handy: Sudoku mit großen Zahlen und großen Tasten"),
-         de=("Sudoku mit großen Zahlen", "Jeden Tag ein neues Sudoku, von leicht bis knifflig. Feld antippen, Zahl antippen.",
-             ["Große Ziffern, große Tasten", "Tipps, die erklären, warum", "Notizen wie auf Papier"]),
-         en=("Sudoku with big numbers", "A new Sudoku every day, from easy to tricky. Tap a square, tap a number.",
-             ["Big digits, big keys", "Hints that explain why", "Pencil notes like on paper"]),
-         sprache_en="Menus in German"),
-    dict(name="Walda", farbe="flieder", symbol="walda/symbol.png", link="https://walda.lupenapps.com/",
-         bild=("walda/bilder/walda-handy.webp", 600, 1366, "Walda am Handy: Wie fühlst du dich gerade? Der Igel Walda und die Antwort Ganz gut"),
-         de=("Dein Igel für gute und schwere Tage", "Stimmungstagebuch, kleine Ziele und Abendfragen. Ohne Druck, ohne Konto, ohne Werbung.",
-             ["Pausen sind erlaubt", "Daten bleiben am Handy", "Gratis, Walda Plus freiwillig"]),
-         en=("A hedgehog for good days and hard days", "Mood journal, small goals and evening questions. No pressure, no account, no ads.",
-             ["Breaks are allowed", "Data stays on the phone", "Free, Walda Plus optional"]),
-         sprache_en="In German"),
-    dict(name="Gärtnermond", farbe="garten", symbol="bilder/weitere/gaertnermond.png", link="gaertnermond/",
-         bild=("gaertnermond/bilder/handy/01_heute.webp", 600, 1414, "Gärtnermond am Handy: heute ein Fruchttag, Wetter und was im Garten zu tun ist"),
-         de=("Garten- und Mondkalender", "Jeden Tag sehen, was im Garten oder auf dem Balkon zu tun ist.",
-             ["Mond- und Bauernkalender", "Frostwarnung", "Für Deutschland, Österreich und die Schweiz"]),
-         en=("Garden and moon calendar", "See each day what to do in the garden or on the balcony.",
-             ["Moon and farmers’ calendar", "Frost warnings", "For Germany, Austria and Switzerland"]),
-         sprache_en="In German"),
-    dict(name="Word Loupe", farbe="blau", symbol="wordloupe/symbol.png", link="wordloupe/",
-         bild=("bilder/wordloupe-hell.webp", 540, 1282, "Word Loupe on a phone: a word search in large letters, two words already found"),
-         clip=("bilder/handy/wordloupe-clip.mp4", 540, 1288, "bilder/handy/wordloupe-clip-start.webp"),
-         de=("Wortsuche auf Englisch", "Die englische Schwester der Wortlupe, für alle, die Englisch rätseln möchten.",
-             ["Widget am Startbildschirm", "Feiertags-Rätsel je Land", "iPhone, iPad und Android"]),
-         en=("A calm daily word search in large print", "Tap the first and the last letter of a word, and it is found. No timer, no account.",
-             ["Home screen widget", "Holiday puzzles for your country", "iPhone, iPad and Android"]),
-         sprache_de="Auf Englisch"),
-]
-
-
-# Karten der deutschen Startseite: (Name, was es ist, Symbol, Link, Thema, (Bild, Breite, Höhe)). Neue App = eine Zeile mehr.
-# „Walda merkt“ startet am 23. Februar 2027: dann „Bald: “ löschen und die App in STORE eintragen.
+# Karten beider Startseiten: (Name, was es ist (Deutsch, Englisch), Symbol, Link, Thema, (Bild, Breite, Höhe)). Neue App = eine Zeile mehr.
+# „Walda merkt“ startet am 23. Februar 2027: dann „Bald: “ und „Soon: “ löschen und die App in STORE eintragen.
 START_APPS = [
-    ("Walda", "Wohlbefinden", "walda/symbol.png", "https://walda.lupenapps.com/", "wohl", ("bilder/start/karte-walda.webp?v=2", 417, 905)),
-    ("Wortlupe", "Wortsuche", "wortlupe/symbol.png", "wortlupe/", "raetsel", ("bilder/handy/wortlupe-spiel.webp", 900, 2116)),
-    ("Zahlenlupe", "Sudoku", "zahlenlupe/symbol.png", "zahlenlupe/", "raetsel", ("bilder/handy/zahlenlupe-start.webp", 900, 2116)),
-    ("Gärtnermond", "Gartenkalender", "bilder/weitere/gaertnermond.png", "gaertnermond/", "garten",
+    ("Walda", ("Wohlbefinden", "Wellbeing"), "walda/symbol.png", "https://walda.lupenapps.com/", "wohl", ("bilder/start/karte-walda.webp?v=2", 417, 905)),
+    ("Wortlupe", ("Wortsuche", "Word search"), "wortlupe/symbol.png", "wortlupe/", "raetsel", ("bilder/handy/wortlupe-spiel.webp", 900, 2116)),
+    ("Zahlenlupe", ("Sudoku", "Sudoku"), "zahlenlupe/symbol.png", "zahlenlupe/", "raetsel", ("bilder/handy/zahlenlupe-start.webp", 900, 2116)),
+    ("Gärtnermond", ("Gartenkalender", "Garden calendar"), "bilder/weitere/gaertnermond.png", "gaertnermond/", "garten",
      ("gaertnermond/bilder/handy/02_kalender.webp", 600, 1414)),
-    ("Word Loupe", "Auf Englisch", "wordloupe/symbol.png", "wordloupe/", "raetsel", ("bilder/wordloupe-hell.webp", 540, 1282)),
-    ("Walda merkt", "Bald: Merkspiele", "walda-merkt/symbol.png", "walda-merkt/", "raetsel",
+    ("Word Loupe", ("Auf Englisch", "In English"), "wordloupe/symbol.png", "wordloupe/", "raetsel", ("bilder/wordloupe-hell.webp", 540, 1282)),
+    ("Walda merkt", ("Bald: Merkspiele", "Soon: memory games"), "walda-merkt/symbol.png", "walda-merkt/", "raetsel",
      ("bilder/start/karte-walda-merkt.webp", 670, 1458)),
 ]
-START_THEMEN = [("alle", "Alle"), ("raetsel", "Rätsel"), ("wohl", "Wohlfühlen"), ("garten", "Garten")]  # Filter in startseite.css
+START_THEMEN = [("alle", ("Alle", "All")), ("raetsel", ("Rätsel", "Puzzles")), ("wohl", ("Wohlfühlen", "Wellbeing")),
+                ("garten", ("Garten", "Garden"))]  # Filter in startseite.css
 # Schräge Wand im Kopfbereich, Bilder aus bilder/start/ganz/. Walda steht genau in der Mitte (Caroline 29.12.2026):
 # mittlere Spalte drei Bilder, außen je vier, gut zu sehen sind außen nur das zweite und dritte.
 START_WAND = [["mond-heute", "zahl-spiel"],
@@ -270,113 +224,8 @@ WAND_MASS = {'walda-stimmung': (560, 1275), 'walda-heute': (417, 905), 'walda-pa
 
 # Zu welcher App ein Bild gehört: erster Teil des Dateinamens
 WAND_APP = {"walda": "Walda", "wort": "Wortlupe", "zahl": "Zahlenlupe", "mond": "Gärtnermond", "merkt": "Walda merkt"}
-
-
-def app_reihen(hoch):
-    """Große App-Reihen der englischen Startseite, Word Loupe zuerst."""
-    reihe = [APPS_DE[-1]] + APPS_DE[:-1]
-    teile = []
-    for i, a in enumerate(reihe):
-        titel, text, punkte = a["en"]
-        marke = a.get("sprache_en")
-        marke_html = f'<span class="sprache">{marke}</span>' if marke else ""
-        link = a["link"] if a["link"].startswith("http") else hoch + a["link"]
-        mehr = f"About {a['name']}"
-        src, b, h, alt = a["bild"]
-        if a.get("clip"):
-            # Kurzes echtes Bedienvideo (höchstens 5 s, spielt einmal, ohne Ton). Bei „Bewegung reduzieren“ nur das Standbild.
-            clip, vb, vh, poster = a["clip"]
-            bild = (f'<div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>'
-                    f'<video class="clip" src="{hoch}{clip}" poster="{hoch}{poster}" width="{vb}" height="{vh}" autoplay muted playsinline '
-                    f'preload="metadata" aria-label="{alt}"></video>'
-                    f'<img class="standbild" src="{hoch}{src}" alt="{alt}" width="{b}" height="{h}" loading="lazy"></div></div>')
-        else:
-            bild = (f'<div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>'
-                    f'<img src="{hoch}{src}" alt="{alt}" width="{b}" height="{h}" loading="lazy"></div></div>')
-        lis = "".join(f"<li>{p}</li>" for p in punkte)
-        teile.append(f"""<section class="app-reihe {a['farbe']}{' gespiegelt' if i % 2 else ''}" aria-labelledby="app-{i}"><div class="huelle app-reihe-raster">
-<div class="app-reihe-text">
-<p class="app-name"><img src="{hoch}{a['symbol']}" alt="" width="56" height="56"><span id="app-{i}">{a['name']}</span>{marke_html}</p>
-<h3>{titel}</h3>
-<p>{text}</p>
-<ul class="haekchen">{lis}</ul>
-<p><a class="knopf" href="{link}">{mehr} {PFEIL}</a></p>
-
-</div>
-<div class="app-reihe-bild"><span class="kreis" aria-hidden="true"></span>{bild}</div>
-</div></section>""")
-    return "\n".join(teile)
-
-
-def startseite():
-    url = DOMAIN + "/en/"
-    besch = ("Loupe Apps makes calm apps in large print, made in Austria: Word Loupe, a daily word search in English, "
-             "plus Wortlupe, Zahlenlupe, Walda and Gärtnermond in German.")
-    website = {"@context": "https://schema.org", "@type": "WebSite", "name": "Loupe Apps", "alternateName": "Lupen-Apps",
-               "url": url, "inLanguage": "en", "publisher": {"@id": "https://lupenapps.com/#organisation"}}
-    karten = "".join(
-        f'<li class="app-karte"><img src="../{s}" alt="" width="72" height="72">'
-        f'<div><h3>{n} <span class="sprache">In German</span></h3><p>{t}</p>'
-        f'<p><a href="{l if l.startswith("http") else "../" + l}">About {n}</a></p></div></li>'
-        for n, s, l, t in DEUTSCH)
-    werte = [
-        ('<path d="M4 19 9.5 5h1L16 19M6.3 14h7.4"/><path d="M17 11h4M19 9v4"/>', "Large print, for real",
-         "Big text, strong contrast and large buttons. Every app follows the text size of your phone and works with screen readers."),
-        ('<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><rect x="9.5" y="9" width="5" height="4" rx="1"/><path d="M10.5 9V7.8a1.5 1.5 0 0 1 3 0V9"/>',
-         "Your data stays with you", "No account, no sign-in. What you do in our apps stays on your phone."),
-        ('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', "Calm, not pushy",
-         "No timers, no flashing effects, no guilt when you take a break."),
-        ('<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>', "Free to start, fair to keep",
-         "Every app can be used for free. In our puzzle apps one purchase removes the ads for good. "
-         "Walda keeps everything for every day free and offers an optional subscription, Walda Plus."),
-    ]
-    werte_html = "".join(
-        f'<li><span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-        f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{p}</svg></span>'
-        f'<h3>{h}</h3><p>{t}</p></li>' for p, h, t in werte)
-    inhalt = kopf("Loupe Apps: Calm Apps in Large Print, Made in Austria", besch, url, "../",
-                  DOMAIN + "/wordloupe/bilder/teilen.png", (website,)) + f"""
-<main id="inhalt">
-<section class="held"><div class="huelle held-raster">
-<div class="held-text">
-<p class="abzeichen">Independent app studio from Austria</p>
-<h1><span class="wortmarke">Loupe Apps</span> Calm apps in large print</h1>
-<p class="einstieg">We make apps that are easy to read and easy to use: daily puzzles, a gentle companion for good and hard days, and a garden calendar. Made for everyone, and especially for people who prefer big letters.</p>
-<div class="store-knoepfe"><a class="knopf" href="../wordloupe/">Discover Word Loupe {PFEIL}</a><a class="knopf knopf-android" href="#apps">All our apps</a></div>
-</div>
-<div class="held-bild"><div class="geraet"><div class="geraet-rand"><span class="insel" aria-hidden="true"></span>
-<img src="../wordloupe/bilder/handy/start.webp" alt="Word Loupe on a phone: Good morning and today’s theme Christmas Market" width="540" height="1273" fetchpriority="high"></div></div></div>
-</div></section>
-
-<section class="apps-kopf" id="apps" aria-labelledby="titel-apps"><div class="huelle">
-<h2 id="titel-apps">Our apps</h2>
-<p class="einleitung">Word Loupe is in English. Our other apps are in German, and here is what they do.</p>
-</div></section>
-{app_reihen("../")}
-
-<section class="abschnitt zart" aria-labelledby="titel-werte"><div class="huelle">
-<h2 id="titel-werte">What all our apps have in common</h2>
-<ul class="versprechen vier">{werte_html}</ul>
-</div></section>
-
-<section class="abschnitt" id="about" aria-labelledby="titel-about"><div class="huelle ueber">
-<figure><img src="../wordloupe/press/preview/caroline-tomanik.webp" alt="Caroline Tomanik, developer of Loupe Apps" width="480" height="480" loading="lazy"></figure>
-<div>
-<h2 id="titel-about">Who is behind Loupe Apps?</h2>
-<p>Loupe Apps (in German: Lupen-Apps) is the small app studio of Caroline Tomanik, an app developer from Austria. It started with a simple observation: many apps are hard to read and full of pressure. Her apps go the other way: big letters, calm design and nothing that rushes you.</p>
-<p>Accessibility comes first in every app, and so does privacy: no account, and your data stays on your device. Loupe Apps is part of Immografik e.U., based in Austria.</p>
-<p><a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
-</div>
-</div></section>
-
-<section class="schluss" aria-labelledby="titel-presse"><div class="huelle">
-<h2 id="titel-presse">For press and bloggers</h2>
-<p>Facts, texts, the app icon, screenshots, the preview video and a photo of the developer, free to use for coverage.</p>
-<div class="store-knoepfe"><a class="knopf" href="../wordloupe/press/">Word Loupe press kit {PFEIL}</a><a class="knopf knopf-android" href="https://walda.lupenapps.com/presse/#english">Walda press kit</a></div>
-</div></section>
-</main>
-""" + fuss("../")
-    (WURZEL / "en" / "index.html").write_text(inhalt, encoding="utf-8")
+# Auf der englischen Seite steht in der Wand Word Loupe, wo auf der deutschen die Wortlupe steht: gleiche Ansicht, englisches Rätsel.
+WAND_EN = {"wort-start": ("wordloupe/bilder/handy/start.webp", 540, 1273), "wort-spiel": ("bilder/wordloupe-hell.webp", 540, 1282)}
 
 
 IPHONE = ["A new puzzle every day", "Large letters, easy to read", "No timer, share your result",
@@ -408,7 +257,7 @@ def presse():
     ]
     fakten_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in fakten)
     inhalt = kopf("Press Kit | Word Loupe: Large Print Word Search", besch, url, "../../",
-                  DOMAIN + "/wordloupe/bilder/teilen.png", (seite_daten,), aktiv="Press") + f"""
+                  DOMAIN + "/wordloupe/bilder/teilen.png", (seite_daten,)) + f"""
 <main id="inhalt"><div class="huelle presse">
 <section class="presse-kopf" aria-labelledby="titel">
 <h1 id="titel">Word Loupe press kit</h1>
@@ -511,23 +360,31 @@ PRESSE_APPS = [
 ]
 
 
-def presse_zip():
+def presse_zip(de=True):
     """Studio-Paket: Foto, Texte, App-Symbole in 1024 px. Feste Zeitstempel, damit sich die Datei nur bei echten Änderungen ändert."""
     import zipfile
-    ziel = WURZEL / "presse" / "lupen-apps-presse.zip"
-    text = ("Lupen-Apps – Pressetexte\n\nKurz:\n" + PRESSE_KURZ + "\n\nLang:\n" + "\n\n".join(PRESSE_LANG)
-            + "\n\nKontakt: Caroline Tomanik, hallo@lupenapps.com\nWeb: https://lupenapps.com/presse/\n"
-            "Alle Texte und Bilder dürfen für Berichte über Lupen-Apps frei verwendet werden.\n")
+    if de:
+        ziel = WURZEL / "presse" / "lupen-apps-presse.zip"
+        textdatei, ordner = "pressetexte-lupen-apps.txt", "app-symbole"
+        text = ("Lupen-Apps – Pressetexte\n\nKurz:\n" + PRESSE_KURZ + "\n\nLang:\n" + "\n\n".join(PRESSE_LANG)
+                + "\n\nKontakt: Caroline Tomanik, hallo@lupenapps.com\nWeb: https://lupenapps.com/presse/\n"
+                "Alle Texte und Bilder dürfen für Berichte über Lupen-Apps frei verwendet werden.\n")
+    else:
+        ziel = WURZEL / "en" / "press" / "loupe-apps-press-kit.zip"
+        textdatei, ordner = "press-texts-loupe-apps.txt", "app-icons"
+        text = ("Loupe Apps – press texts\n\nShort:\n" + PRESS_SHORT + "\n\nLong:\n" + "\n\n".join(PRESS_LONG)
+                + "\n\nContact: Caroline Tomanik, hallo@lupenapps.com\nWeb: https://lupenapps.com/en/press/\n"
+                "All texts and images may be used freely for coverage of Loupe Apps.\n")
     dateien = [("caroline-tomanik.jpg", "wordloupe/press/caroline-tomanik.jpg"),
-               ("app-symbole/walda-1024.png", "walda/presse/walda-icon-1024.png"),
-               ("app-symbole/gaertnermond-1024.png", "gaertnermond/presse/gaertnermond-icon-1024.png"),
-               ("app-symbole/word-loupe-1024.png", "wordloupe/press/word-loupe-icon-1024.png")]
+               (ordner + "/walda-1024.png", "walda/presse/walda-icon-1024.png"),
+               (ordner + "/gaertnermond-1024.png", "gaertnermond/presse/gaertnermond-icon-1024.png"),
+               (ordner + "/word-loupe-1024.png", "wordloupe/press/word-loupe-icon-1024.png")]
     with zipfile.ZipFile(ziel, "w", zipfile.ZIP_DEFLATED) as z:
         def rein(name, daten):
             info = zipfile.ZipInfo(name, date_time=(2026, 12, 21, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(info, daten)
-        rein("pressetexte-lupen-apps.txt", text.encode("utf-8"))
+        rein(textdatei, text.encode("utf-8"))
         for name, quelle in dateien:
             rein(name, (WURZEL / quelle).read_bytes())
     return max(1, round(ziel.stat().st_size / 1_000_000))
@@ -546,7 +403,7 @@ def deutscher_datenschutz():
     besch = "Datenschutzerklärung der Webseite lupenapps.com: welche Daten beim Besuch verarbeitet werden und welche Rechte Sie haben."
     links = "".join(f'<li><a href="{l}"{" lang=\"en\"" if n == "Word Loupe" else ""}>{n}</a></li>'
                     for n, l in APP_DATENSCHUTZ if (WURZEL / l).exists())
-    inhalt = kopf("Datenschutz | Lupen-Apps", besch, url, "", TEILEN_DE, (), de=True) + f"""
+    inhalt = kopf("Datenschutz | Lupen-Apps", besch, url, "", TEILEN_DE, (), de=True, paar=(url, DOMAIN + "/en/privacy")) + f"""
 <main id="inhalt"><div class="huelle presse">
 <section class="presse-kopf" aria-labelledby="titel">
 <h1 id="titel">Datenschutz</h1>
@@ -608,7 +465,7 @@ def deutsche_presse():
         for n, sym, t, info, l, lt, spr in PRESSE_APPS)
     lang_html = "".join(f"<p>{a}</p>" for a in PRESSE_LANG)
     inhalt = kopf("Presse | Lupen-Apps: ruhige Apps in großer Schrift", besch, url, "../",
-                  TEILEN_DE, (seite_daten,), aktiv="Presse", de=True) + f"""
+                  TEILEN_DE, (seite_daten,), aktiv="Presse", de=True, paar=(url, DOMAIN + "/en/press/")) + f"""
 <main id="inhalt"><div class="huelle presse">
 <section class="presse-kopf" aria-labelledby="titel">
 <p class="abzeichen">Für Presse, Blogs und Partner</p>
@@ -642,90 +499,314 @@ def deutsche_presse():
 
 <section class="presse-block" aria-labelledby="kontakt"><h2 id="kontakt">Kontakt</h2>
 <p>Caroline Tomanik<br><a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
-<p class="leise">Interviews, Testzugänge und weitere Bilder gerne auf Anfrage. English: <a href="../wordloupe/press/" lang="en" hreflang="en">press kit Word Loupe</a>.</p>
+<p class="leise">Interviews, Testzugänge und weitere Bilder gerne auf Anfrage. English: <a href="../en/press/" lang="en" hreflang="en">press kit in English</a>.</p>
 </section>
 </div></main>
 """ + deutscher_fuss("../")
     (WURZEL / "presse" / "index.html").write_text(inhalt, encoding="utf-8")
 
+
+
 # ---------------------------------------------------------------------------
-# Deutsche Startseite (lupenapps.com/) – Caroline 29.12.2026: wie ein App-Studio, alles in Flieder. Aussehen: startseite.css.
+# Englische Studio-Presse (/en/press/) und Datenschutz der Webseite (/en/privacy): Übersetzung der deutschen Seiten oben.
+# Wer oben etwas ändert, ändert es auch hier.
 # ---------------------------------------------------------------------------
-def deutsche_startseite():
-    url = DOMAIN + "/"
-    besch = ("Lupen-Apps aus Österreich: ruhige Apps in großer Schrift. Wortsuche (Wortlupe), Sudoku (Zahlenlupe), "
-             "Walda für Wohlbefinden, Gärtnermond für den Garten und Word Loupe auf Englisch.")
-    website = {"@context": "https://schema.org", "@type": "WebSite", "name": "Lupen-Apps", "alternateName": "Loupe Apps",
-               "url": url, "inLanguage": "de", "publisher": {"@id": "https://lupenapps.com/#organisation"}}
-    nav = ('<ul><li><a href="#apps">Apps</a></li><li><a href="#ueber-uns">Studio</a></li><li><a href="presse/">Presse</a></li>'
-           '<li><a href="en/index.html" lang="en" hreflang="en">English</a></li>'
-           '<li><a href="mailto:hallo@lupenapps.com">Kontakt</a></li></ul>')
+PRESS_SHORT = ("Loupe Apps is the independent app studio of Austrian developer Caroline Tomanik. "
+               "It makes calm apps in large print, mainly for people aged 50 and over: the puzzle apps Wortlupe, "
+               "Zahlenlupe and Word Loupe, the companion Walda and the garden calendar Gärtnermond. "
+               "All apps launch in January 2027 for iPhone, iPad and Android.")
+PRESS_LONG = [
+    "Many apps are hard to read and full of pressure: small print, time limits, flashing ads and accounts you have to "
+    "create. Loupe Apps goes the other way. The apps of this Austrian studio have big letters, strong contrast and large "
+    "buttons, follow the text size of the phone and work with VoiceOver and TalkBack. There is no time pressure and no "
+    "sign-in, and what you do in the apps stays on your device.",
+    "Five apps are part of the launch in January 2027: Wortlupe (word search) and Zahlenlupe (Sudoku) bring a new puzzle "
+    "every day, and Word Loupe is the English sister of Wortlupe. Walda is a little hedgehog for good days and hard days, "
+    "with a mood journal, small goals and evening questions. Gärtnermond tells you every morning what to do in the garden "
+    "or on the balcony. Word Loupe is in English, the other apps are in German. All apps can be used for free. In the "
+    "puzzle apps a one-time purchase removes the ads, and Walda offers an optional subscription.",
+    "Behind Loupe Apps is Caroline Tomanik, a developer from Austria. The studio is part of Immografik e.U.",
+]
+
+PRESS_APPS = [
+    ("Walda", "walda/symbol.png", "Hedgehog companion: mood journal, small goals, evening questions",
+     "German · DE, AT, CH · launch 1 January 2027", "https://walda.lupenapps.com/presse/#english", "Walda press kit", ""),
+    ("Gärtnermond", "bilder/weitere/gaertnermond.png", "Garden and moon calendar with frost warnings",
+     "German · DE, AT, CH, LU · launch January 2027", "gaertnermond/presse/#english", "Gärtnermond press kit", ""),
+    ("Word Loupe", "wordloupe/symbol.png", "Daily word search in large print, in English",
+     "English · worldwide · Android since 1 January, iPhone from 5 January 2027", "wordloupe/press/", "Word Loupe press kit", ""),
+    ("Wortlupe", "wortlupe/symbol.png", "Daily word search in large print",
+     "German · launch 1 January 2027", "wortlupe/", "Go to the app page", "de"),
+    ("Zahlenlupe", "zahlenlupe/symbol.png", "Daily Sudoku with big numbers and keys",
+     "German · launch January 2027", "zahlenlupe/", "Go to the app page", "de"),
+]
+
+
+def englischer_datenschutz():
+    url = DOMAIN + "/en/privacy"
+    besch = "Privacy policy of the website lupenapps.com: which data is processed when you visit and which rights you have."
+    links = "".join(f'<li><a href="../{l}"{"" if n == "Word Loupe" else " lang=\"de\""}>{n}</a></li>'
+                    for n, l in APP_DATENSCHUTZ if (WURZEL / l).exists())
+    inhalt = kopf("Privacy | Loupe Apps", besch, url, "../", TEILEN_EN, (), gruen=True,
+                  paar=(DOMAIN + "/datenschutz", url)) + f"""
+<main id="inhalt"><div class="huelle presse">
+<section class="presse-kopf" aria-labelledby="titel">
+<h1 id="titel">Privacy</h1>
+<p class="einstieg">This policy covers the website lupenapps.com. The apps have their own privacy policies, linked below.</p>
+</section>
+<section class="presse-block" aria-labelledby="d1"><h2 id="d1">1. Who is responsible</h2>
+<p>Caroline Tomanik, Immografik e.U., Austria. You will find the full address in the <a href="legal.html">legal notice</a>. Email: <a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
+</section>
+<section class="presse-block" aria-labelledby="d2"><h2 id="d2">2. Hosting</h2>
+<p>The website is hosted by Cloudflare Pages (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). When you visit, Cloudflare processes technically necessary data such as your IP address to deliver the page and protect it from attacks (Art. 6(1)(f) GDPR). Cloudflare is certified under the EU-US Data Privacy Framework. More in <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
+</section>
+<section class="presse-block" aria-labelledby="d3"><h2 id="d3">3. Visitor statistics</h2>
+<p>We use Cloudflare Web Analytics to see how many people visit which pages. For this, the page loads a small script from Cloudflare. It sets no cookies, stores nothing on your device and creates no profiles. Only aggregated data is evaluated, such as page visited, referring page, browser, device type, country and loading time (Art. 6(1)(f) GDPR, our interest: improving the website).</p>
+</section>
+<section class="presse-block" aria-labelledby="d4"><h2 id="d4">4. No cookies, no ads, no third-party fonts</h2>
+<p>The website sets no cookies, shows no ads and loads its fonts from our own server. There is no contact form and no account.</p>
+</section>
+<section class="presse-block" aria-labelledby="d5"><h2 id="d5">5. When you write to us</h2>
+<p>If you write to hallo@lupenapps.com, we use your message and address only to reply (Art. 6(1)(b) and (f) GDPR) and delete them when they are no longer needed.</p>
+</section>
+<section class="presse-block" aria-labelledby="d6"><h2 id="d6">6. Your rights</h2>
+<p>You have the right to access, rectification, erasure, restriction, data portability and objection. To use these rights, write to hallo@lupenapps.com. You can also lodge a complaint with the Austrian Data Protection Authority (<a href="https://www.dsb.gv.at/">dsb.gv.at</a>).</p>
+</section>
+<section class="presse-block" aria-labelledby="d7"><h2 id="d7">7. Privacy in the apps</h2>
+<ul>{links}</ul>
+<p class="leise">Last updated: 21 December 2026</p>
+</section>
+</div></main>
+""" + fuss("../")
+    (WURZEL / "en" / "privacy.html").write_text(inhalt, encoding="utf-8")
+
+
+def englische_presse():
+    (WURZEL / "en" / "press").mkdir(exist_ok=True)
+    mb = presse_zip(de=False)
+    url = DOMAIN + "/en/press/"
+    besch = ("Press area of Loupe Apps: facts about the studio, ready-to-use press texts, a photo of developer Caroline "
+             "Tomanik and all apps at a glance, free to use.")
+    seite_daten = {"@context": "https://schema.org", "@type": "WebPage", "name": "Press | Loupe Apps", "url": url,
+                   "inLanguage": "en", "dateModified": "2027-01-02", "about": {"@id": "https://lupenapps.com/#organisation"},
+                   "publisher": {"@id": "https://lupenapps.com/#organisation"}}
+    fakten = [
+        ("Name", "Loupe Apps (in German: Lupen-Apps)"),
+        ("What we do", "Calm apps in large print: puzzles, a companion for every day and a garden calendar"),
+        ("For whom", "Mainly people aged 50 and over, and everyone who likes large print"),
+        ("Founded by", "Caroline Tomanik, developer"),
+        ("Based in", "Austria, part of Immografik e.U."),
+        ("Apps", "Wortlupe, Zahlenlupe, Word Loupe, Walda, Gärtnermond"),
+        ("Platforms", "iPhone, iPad and Android"),
+        ("Launch", "January 2027 on Google Play and the App Store"),
+        ("Prices", "All apps can be used for free. Puzzle apps: one-time purchase removes the ads. Walda: optional subscription Walda Plus."),
+        ("Principles", "No account, data stays on the device, no time pressure, large print and strong contrast"),
+    ]
+    fakten_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in fakten)
+    apps_html = "".join(
+        f'<li class="app-karte"><img src="../../{sym}" alt="" width="72" height="72"><div><h3>{n}</h3>'
+        f'<p>{t}</p><p class="leise">{info}</p><p><a href="{l if l.startswith("http") else "../../" + l}"'
+        f'{" hreflang=\"de\"" if spr else ""}>{lt}</a></p></div></li>'
+        for n, sym, t, info, l, lt, spr in PRESS_APPS)
+    lang_html = "".join(f"<p>{a}</p>" for a in PRESS_LONG)
+    inhalt = kopf("Press | Loupe Apps: Calm Apps in Large Print", besch, url, "../../",
+                  TEILEN_EN, (seite_daten,), aktiv="Press", gruen=True, paar=(DOMAIN + "/presse/", url)) + f"""
+<main id="inhalt"><div class="huelle presse">
+<section class="presse-kopf" aria-labelledby="titel">
+<p class="abzeichen">For press, blogs and partners</p>
+<h1 id="titel">Press</h1>
+<p class="einstieg">Everything about Loupe Apps at a glance: facts, ready-to-use texts, a photo of the developer and the press kits of the individual apps. You may use everything freely for coverage.</p>
+<p><a class="knopf" href="loupe-apps-press-kit.zip" download>{LADEN}Download everything (ZIP, {mb} MB)</a></p>
+</section>
+
+<section class="presse-block" aria-labelledby="fakten"><h2 id="fakten">Facts</h2>
+<dl class="fakten">{fakten_html}</dl>
+</section>
+
+<section class="presse-block" aria-labelledby="texte"><h2 id="texte">Press texts to use</h2>
+<h3>Short (one paragraph)</h3>
+<div class="textbox"><p>{PRESS_SHORT}</p></div>
+<h3>Long</h3>
+<div class="textbox">{lang_html}</div>
+</section>
+
+<section class="presse-block" aria-labelledby="apps-presse"><h2 id="apps-presse">The apps</h2>
+<p>Walda, Gärtnermond and Word Loupe have their own press kits with images in print quality. We are happy to send images of Wortlupe and Zahlenlupe on request.</p>
+<ul class="app-karten">{apps_html}</ul>
+</section>
+
+<section class="presse-block entwicklerin" aria-labelledby="caroline">
+<figure><a href="../../wordloupe/press/caroline-tomanik.jpg" download><img src="../../wordloupe/press/preview/caroline-tomanik.webp" alt="Portrait of Caroline Tomanik, black and white" width="480" height="480" loading="lazy"></a><figcaption class="leise">Click the photo to download it</figcaption></figure>
+<div><h2 id="caroline">The developer</h2>
+<p>Caroline Tomanik is an independent app developer from Austria. Under the name Loupe Apps she makes calm, readable apps, mainly for people aged 50 and over, and for everyone who wants an app that is simply easy to read.</p>
+<p>Accessibility comes first: large print, dark mode, increased contrast, reduced motion and never colour alone. Privacy matters just as much: no account, and everything stays on the device.</p>
+</div></section>
+
+<section class="presse-block" aria-labelledby="kontakt"><h2 id="kontakt">Contact</h2>
+<p>Caroline Tomanik<br><a href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a></p>
+<p class="leise">Interviews, test access and more images are available on request. Deutsch: <a href="../../presse/" lang="de" hreflang="de">Pressebereich auf Deutsch</a>.</p>
+</section>
+</div></main>
+""" + fuss("../../")
+    (WURZEL / "en" / "press" / "index.html").write_text(inhalt, encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# Startseite, Deutsch (/) und Englisch (/en/) – Caroline 29.12.2026: wie ein App-Studio, alles in Flieder. Aussehen: startseite.css.
+# Jeder Text steht hier in beiden Sprachen, der Aufbau darunter ist für beide derselbe.
+# ---------------------------------------------------------------------------
+START_TEXT = {
+    "de": dict(
+        pfad="index.html", url="/", hoch="", teilen=TEILEN_DE, name="Lupen-Apps", anders="Loupe Apps",
+        titel="Lupen-Apps: Apps in großer Schrift – Wortsuche, Sudoku & mehr",
+        besch="Lupen-Apps aus Österreich: ruhige Apps in großer Schrift. Wortsuche (Wortlupe), Sudoku (Zahlenlupe), "
+              "Walda für Wohlbefinden, Gärtnermond für den Garten und Word Loupe auf Englisch.",
+        logo=("bilder/logo-lupenapps.svg", 155), skip="Zum Inhalt springen", menue="Menü", hauptmenue="Hauptmenü",
+        anker="ueber-uns", studio="Studio", presse=("Presse", "presse/"),
+        sprache='<a href="en/index.html" lang="en" hreflang="en">English</a>', kontakt="Kontakt",
+        h1="Ruhige Apps in großer Schrift.",
+        unter="Für alle, die am Handy keine Lust auf winzige Buchstaben und Hektik haben.",
+        knopf_apps="Unsere Apps", knopf_studio="Das Studio", apps="Unsere Apps", legende="Apps nach Thema zeigen",
+        laden="Jetzt laden", bald="Bald in den Stores", iphone="iPhone und iPad",
+        laden_live="Alle Apps sind gratis. Tippen Sie auf Ihr Gerät, dann sind Sie gleich im Store.",
+        laden_bald="Ab Jänner 2027 gratis bei Google Play und im App Store. Diese App können Sie schon jetzt vorbestellen:",
+        buch='Aus dem Rätselbuch? Schön, dass Sie da sind. In der App <a href="wortlupe/">Wortlupe</a> wartet jeden Tag ein neues Rätsel in derselben großen Schrift.',
+        regeln_titel="Ein kleines Studio mit klaren Regeln",
+        regeln=[("Große Schrift", "Große Buchstaben, große Tasten und klare Kontraste. Jede App folgt der Schriftgröße Ihres Handys."),
+                ("Ohne Konto", "Keine Anmeldung. Was Sie in der App tun, bleibt auf Ihrem Handy."),
+                ("Ohne Zeitdruck", "Nichts blinkt, nichts drängt. Pausen sind erlaubt."),
+                ("Gratis starten", "Bei den Rätsel-Apps entfernt ein einmaliger Kauf die Werbung. Walda Plus ist ein freiwilliges Abo.")],
+        foto="Caroline Tomanik, Entwicklerin von Lupen-Apps",
+        zitat="Viele Apps sind schwer zu lesen und voller Druck. Lupen-Apps geht den anderen Weg.",
+        rolle="Gründerin und Entwicklerin", schreiben="Schreiben Sie uns.", pressebereich="Pressebereich",
+        firma="Lupen-Apps, Immografik e.U., Österreich",
+        recht=[("Impressum", "impressum.html"), ("Datenschutz", "datenschutz.html"), ("Barrierefreiheit", "barrierefreiheit.html")]),
+    "en": dict(
+        pfad="en/index.html", url="/en/", hoch="../", teilen=TEILEN_EN, name="Loupe Apps", anders="Lupen-Apps",
+        titel="Loupe Apps: Apps in Large Print – Word Search, Sudoku & More",
+        besch="Loupe Apps from Austria: calm apps in large print. Word Loupe, a daily word search in English, plus "
+              "Wortlupe, Zahlenlupe (Sudoku), Walda for wellbeing and Gärtnermond for the garden in German.",
+        logo=("../bilder/logo-loupeapps.svg", 158), skip="Skip to content", menue="Menu", hauptmenue="Main menu",
+        anker="about", studio="Studio", presse=("Press", "press/"),
+        sprache='<a href="../index.html" lang="de" hreflang="de">Deutsch</a>', kontakt="Contact",
+        h1="Calm apps in large print.",
+        unter="For everyone who is tired of tiny letters and hectic apps on their phone.",
+        knopf_apps="Our apps", knopf_studio="The studio", apps="Our apps", legende="Show apps by topic",
+        laden="Download now", bald="Coming soon to the stores", iphone="iPhone and iPad",
+        # Der zweite Satz steht nur auf Englisch: Besucher müssen wissen, dass die meisten Apps auf Deutsch sind.
+        laden_live="All apps are free. Word Loupe is in English, the others are in German. Tap your device to go straight to the store.",
+        laden_bald="Free on Google Play and the App Store from January 2027. You can already pre-order this app:",
+        buch='Here from the puzzle book? Lovely to have you. In the <a href="../wortlupe/" hreflang="de">Wortlupe</a> app, a new puzzle in the same large print is waiting for you every day.',
+        regeln_titel="A small studio with clear rules",
+        regeln=[("Large print", "Big letters, big buttons and clear contrast. Every app follows the text size of your phone."),
+                ("No account", "No sign-in. What you do in the app stays on your phone."),
+                ("No time pressure", "Nothing flashes, nothing rushes you. Breaks are allowed."),
+                ("Free to start", "In the puzzle apps, a one-time purchase removes the ads. Walda Plus is an optional subscription.")],
+        foto="Caroline Tomanik, developer of Loupe Apps",
+        zitat="Many apps are hard to read and full of pressure. Loupe Apps goes the other way.",
+        rolle="Founder and developer", schreiben="Write to us.", pressebereich="Press area",
+        firma="Loupe Apps, Immografik e.U., Austria",
+        recht=[("Legal notice", "legal.html"), ("Privacy", "privacy.html"), ("Accessibility", "accessibility.html")]),
+}
+
+
+def studio_startseite(sprache):
+    de = sprache == "de"
+    i = 0 if de else 1
+    t = START_TEXT[sprache]
+    hoch, url = t["hoch"], DOMAIN + t["url"]
+
+    def zu(link):
+        return link if link.startswith("http") else hoch + link
+    website = {"@context": "https://schema.org", "@type": "WebSite", "name": t["name"], "alternateName": t["anders"],
+               "url": url, "inLanguage": sprache, "publisher": {"@id": "https://lupenapps.com/#organisation"}}
+    nav = (f'<ul><li><a href="#apps">Apps</a></li><li><a href="#{t["anker"]}">{t["studio"]}</a></li>'
+           f'<li><a href="{t["presse"][1]}">{t["presse"][0]}</a></li><li>{t["sprache"]}</li>'
+           f'<li><a href="mailto:hallo@lupenapps.com">{t["kontakt"]}</a></li></ul>')
     ziel = {a[0]: a[3] for a in START_APPS}
+
     # Jedes Bild führt zu seiner App. Für Tastatur und Vorleser gibt es dieselben Links bei den Karten darunter.
-    wand = "".join("<div>" + "".join(f'<a href="{ziel[WAND_APP[b.split("-")[0]]]}" tabindex="-1">'
-                                     f'<img src="bilder/start/ganz/{b}.webp" alt="" width="{WAND_MASS[b][0]}" height="{WAND_MASS[b][1]}"></a>' for b in spalte) + "</div>"
-                   for spalte in START_WAND)
-    filter_html = "".join(f'<input type="radio" name="thema" id="f-{i}"{" checked" if i == "alle" else ""}><label for="f-{i}">{t}</label>'
-                          for i, t in START_THEMEN)
+    def wandbild(b):
+        app, (datei, breite, hoehe) = WAND_APP[b.split("-")[0]], (f"bilder/start/ganz/{b}.webp", *WAND_MASS[b])
+        if not de and b in WAND_EN:
+            app, (datei, breite, hoehe) = "Word Loupe", WAND_EN[b]
+        return f'<a href="{zu(ziel[app])}" tabindex="-1"><img src="{hoch}{datei}" alt="" width="{breite}" height="{hoehe}"></a>'
+    wand = "".join("<div>" + "".join(wandbild(b) for b in spalte) + "</div>" for spalte in START_WAND)
+    filter_html = "".join(f'<input type="radio" name="thema" id="f-{k}"{" checked" if k == "alle" else ""}><label for="f-{k}">{n[i]}</label>'
+                          for k, n in START_THEMEN)
     # Ein Kästchen = ein Link, ohne Pfeil (Caroline, 30.12.2026)
     karten = "".join(
-        f'<li class="{thema}"><a class="karte" href="{link}"><span class="kopfzeile"><img src="{symbol}" alt="" width="52" height="52">'
-        f'<span><strong>{name}</strong><span>{was}</span></span></span>'
-        f'<span class="handy"><img src="{bild[0]}" alt="" width="{bild[1]}" height="{bild[2]}" loading="lazy"></span></a></li>'
+        f'<li class="{thema}"><a class="karte" href="{zu(link)}"><span class="kopfzeile"><img src="{hoch}{symbol}" alt="" width="52" height="52">'
+        f'<span><strong>{name}</strong><span>{was[i]}</span></span></span>'
+        f'<span class="handy"><img src="{hoch}{bild[0]}" alt="" width="{bild[1]}" height="{bild[2]}" loading="lazy"></span></a></li>'
         for name, was, symbol, link, thema, bild in START_APPS)
-    inhalt = html_kopf("Lupen-Apps: Apps in großer Schrift – Wortsuche, Sudoku & mehr", besch, url, "", TEILEN_DE, (website,), de=True,
+    regeln = "\n".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in t["regeln"])
+    recht = "".join(f'<li><a href="{l}">{n}</a></li>' for n, l in t["recht"])
+    inhalt = html_kopf(t["titel"], t["besch"], url, hoch, t["teilen"], (website,), de=de,
                        farben='<meta name="color-scheme" content="light">\n<meta name="theme-color" content="#D0D1F6">',
-                       schrift=600, css="startseite.css?v=9") + f"""</head><body>
+                       schrift=600, css="startseite.css?v=9", paar=(DOMAIN + "/", DOMAIN + "/en/")) + f"""</head><body>
 <!--email_off-->
-<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<a class="skip" href="#inhalt">{t["skip"]}</a>
 <div class="buehne">
 <header class="kopf breite">
-<a class="marke" href="index.html"><img class="zeichen" src="favicon.png?v=2" alt="" width="40" height="40"><img class="wort" src="bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="155" height="30"></a>
-<nav class="gross" aria-label="Hauptmenü">{nav}</nav>
-<details class="klein"><summary>Menü</summary><nav aria-label="Hauptmenü">{nav}</nav></details>
+<a class="marke" href="index.html"><img class="zeichen" src="{hoch}favicon.png?v=2" alt="" width="40" height="40"><img class="wort" src="{t["logo"][0]}" alt="{t["name"]}" width="{t["logo"][1]}" height="30"></a>
+<nav class="gross" aria-label="{t["hauptmenue"]}">{nav}</nav>
+<details class="klein"><summary>{t["menue"]}</summary><nav aria-label="{t["hauptmenue"]}">{nav}</nav></details>
 </header>
-<div class="breite held" id="inhalt"><div class="titel"><h1>Ruhige Apps in großer Schrift.</h1>
-<p class="unter">Für alle, die am Handy keine Lust auf winzige Buchstaben und Hektik haben.</p>
-<p class="knoepfe"><a class="knopf" href="#apps">Unsere Apps</a><a class="knopf linie" href="#ueber-uns">Das Studio</a></p>{start_abzeichen()}</div></div>
+<div class="breite held" id="inhalt"><div class="titel"><h1>{t["h1"]}</h1>
+<p class="unter">{t["unter"]}</p>
+<p class="knoepfe"><a class="knopf" href="#apps">{t["knopf_apps"]}</a><a class="knopf linie" href="#{t["anker"]}">{t["knopf_studio"]}</a></p>{start_abzeichen(de, hoch)}</div></div>
 <div class="wand" aria-hidden="true"><div class="schraeg">{wand}</div></div>
 </div>
 <main>
 <section class="breite apps" id="apps" aria-labelledby="titel-apps">
-<div class="leiste"><h2 id="titel-apps">Unsere Apps</h2>
-<fieldset class="filter"><legend>Apps nach Thema zeigen</legend>{filter_html}</fieldset></div>
+<div class="leiste"><h2 id="titel-apps">{t["apps"]}</h2>
+<fieldset class="filter"><legend>{t["legende"]}</legend>{filter_html}</fieldset></div>
 <ul class="karten">{karten}</ul>
 </section>
 <section class="breite laden" aria-labelledby="titel-laden">
-<h2 id="titel-laden">{"Jetzt laden" if STORE_LIVE else "Bald in den Stores"}</h2>
-<div>{store_liste()}
-<p class="leise">Aus dem Rätselbuch? Schön, dass Sie da sind. In der App <a href="wortlupe/">Wortlupe</a> wartet jeden Tag ein neues Rätsel in derselben großen Schrift.</p></div>
+<h2 id="titel-laden">{t["laden"] if STORE_LIVE else t["bald"]}</h2>
+<div>{store_liste(t)}
+<p class="leise">{t["buch"]}</p></div>
 </section>
-{stimmen_html()}
-<section class="breite studio" id="ueber-uns" aria-labelledby="titel-ueber">
-<h2 id="titel-ueber">Ein kleines Studio mit klaren Regeln</h2>
-<dl><div><dt>Große Schrift</dt><dd>Große Buchstaben, große Tasten und klare Kontraste. Jede App folgt der Schriftgröße Ihres Handys.</dd></div>
-<div><dt>Ohne Konto</dt><dd>Keine Anmeldung. Was Sie in der App tun, bleibt auf Ihrem Handy.</dd></div>
-<div><dt>Ohne Zeitdruck</dt><dd>Nichts blinkt, nichts drängt. Pausen sind erlaubt.</dd></div>
-<div><dt>Gratis starten</dt><dd>Bei den Rätsel-Apps entfernt ein einmaliger Kauf die Werbung. Walda Plus ist ein freiwilliges Abo.</dd></div></dl>
-<div class="person"><img src="wordloupe/press/preview/caroline-tomanik.webp" alt="Caroline Tomanik, Entwicklerin von Lupen-Apps" width="480" height="480" loading="lazy">
-<div><p class="gross-text">Viele Apps sind schwer zu lesen und voller Druck. Lupen-Apps geht den anderen Weg.</p>
-<p><strong>Caroline Tomanik</strong><br>Gründerin und Entwicklerin</p></div></div>
+{stimmen_html() if de else ""}
+<section class="breite studio" id="{t["anker"]}" aria-labelledby="titel-ueber">
+<h2 id="titel-ueber">{t["regeln_titel"]}</h2>
+<dl>{regeln}</dl>
+<div class="person"><img src="{hoch}wordloupe/press/preview/caroline-tomanik.webp" alt="{t["foto"]}" width="480" height="480" loading="lazy">
+<div><p class="gross-text">{t["zitat"]}</p>
+<p><strong>Caroline Tomanik</strong><br>{t["rolle"]}</p></div></div>
 </section>
 </main>
 <footer class="fuss"><div class="breite">
-<div class="fuss-oben"><h2>Schreiben Sie uns.</h2><p class="knoepfe"><a class="knopf" href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a><a class="knopf linie" href="presse/">Pressebereich</a></p></div>
-<div class="fuss-unten"><p>Lupen-Apps, Immografik e.U., Österreich</p><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="barrierefreiheit.html">Barrierefreiheit</a></li></ul></div>
+<div class="fuss-oben"><h2>{t["schreiben"]}</h2><p class="knoepfe"><a class="knopf" href="mailto:hallo@lupenapps.com">hallo@lupenapps.com</a><a class="knopf linie" href="{t["presse"][1]}">{t["pressebereich"]}</a></p></div>
+<div class="fuss-unten"><p>{t["firma"]}</p><ul>{recht}</ul></div>
 </div></footer>
 <!--/email_off-->
 </body></html>
 """
-    (WURZEL / "index.html").write_text(inhalt, encoding="utf-8")
+    (WURZEL / t["pfad"]).write_text(inhalt, encoding="utf-8")
+
+
+def gleicher_aufbau():
+    """Deutsch und Englisch müssen dieselben Bausteine in derselben Reihenfolge haben (Caroline 2.1.2027)."""
+    for a, b in (("index.html", "en/index.html"), ("presse/index.html", "en/press/index.html"),
+                 ("datenschutz.html", "en/privacy.html"), ("barrierefreiheit.html", "en/accessibility.html"),
+                 ("impressum.html", "en/legal.html")):
+        geruest = [re.findall(r'<([a-z][a-z0-9]*)\b(?:[^>]*?\bclass="([^"]*)")?',
+                              re.search(r'id="inhalt".*</main>', (WURZEL / p).read_text(encoding="utf-8"), re.S).group(0))
+                   for p in (a, b)]
+        if geruest[0] != geruest[1]:
+            raise SystemExit(f"Deutsch und Englisch sind verschieden aufgebaut: {a} und {b}")
 
 
 if __name__ == "__main__":
-    startseite()
     presse()
-    deutsche_startseite()
+    studio_startseite("de")
+    studio_startseite("en")
     deutsche_presse()
+    englische_presse()
     deutscher_datenschutz()
-    print("fertig: en/index.html, wordloupe/press/index.html, index.html, presse/index.html")
+    englischer_datenschutz()
+    gleicher_aufbau()
+    print("fertig: Startseite, Presse und Datenschutz auf Deutsch und Englisch, wordloupe/press/index.html")
