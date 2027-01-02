@@ -390,6 +390,7 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
                 (t["barriere"], f"{hoch}barrierefreiheit.html"), ("English", f"{hoch}en/index.html")]
     else:
         fuss = [(t["alle"], f"{hoch}en/index.html"), (t["impressum"], f"{hoch}en/legal.html"),
+                ("Privacy", f"{hoch}en/privacy.html"),
                 (t["barriere"], f"{hoch}en/accessibility.html"), ("Deutsch", f"{hoch}index.html")]
     fuss_html = "".join(
         f'<a href="{h}"' + (' lang="en" hreflang="en"' if n == "English" else
@@ -397,9 +398,10 @@ def seite(pfad, titel, inhalt, sprache="de", beschreibung="", andere=None, bild=
         for n, h in fuss)
     # Kopfleiste: Marke links, die Apps der Seitensprache und der Sprachwechsel rechts
     start = f"{hoch}index.html" if sprache == "de" else f"{hoch}en/index.html"
-    # Deutsch: L-Symbol und Schriftzug (dunkler Modus: weiß), Englisch: Symbol und „Loupe Apps“
-    marke = (f'<a class="marke schriftzug" href="{start}"><img class="zeichen" src="{hoch}favicon.png?v=2" alt="" width="40" height="40"><picture><source srcset="{hoch}bilder/logo-lupenapps-hell.svg" media="(prefers-color-scheme: dark)"><img src="{hoch}bilder/logo-lupenapps.svg" alt="Lupen-Apps" width="186" height="36"></picture></a>' if sprache == "de" else
-             f'<a class="marke" href="{start}"><img src="{hoch}favicon.png?v=2" alt="" width="40" height="40">Loupe Apps</a>')
+    # L-Symbol und Schriftzug in der Sprache der Seite (dunkler Modus: weiß)
+    logo, logo_name, logo_breite = (("logo-lupenapps", "Lupen-Apps", 186) if sprache == "de" else
+                                    ("logo-loupeapps", "Loupe Apps", 190))
+    marke = (f'<a class="marke schriftzug" href="{start}"><img class="zeichen" src="{hoch}favicon.png?v=2" alt="" width="40" height="40"><picture><source srcset="{hoch}bilder/{logo}-hell.svg" media="(prefers-color-scheme: dark)"><img src="{hoch}bilder/{logo}.svg" alt="{logo_name}" width="{logo_breite}" height="36"></picture></a>')
     oben = [(a["name"], f"{hoch}{a['ordner']}/index.html", a["sprache"]) for a in SICHTBAR if a["sprache"] == sprache]
     oben.append(fuss[-1] + ("en" if sprache == "de" else "de",))
     ordner_hier = pfad.split("/")[0]
@@ -1021,7 +1023,7 @@ def rechtliches():
 <p>Grundlegende Richtung: Information zu den Apps, Hilfe und Datenschutz.</p>
 """, "de", andere=("en", "en/legal.html"))
 
-    names_en = ", ".join(a["name"] for a in SICHTBAR[:-1]) + " and " + SICHTBAR[-1]["name"]
+    names_en = ", ".join(alle[:-1]) + " and " + alle[-1]
     seite("en/legal.html", "Legal notice – Loupe Apps", f"""
 <h1>Legal notice</h1>
 <p>Information under § 5 of the Austrian E-Commerce Act and § 25 of the Austrian Media Act</p>
@@ -1057,7 +1059,7 @@ def rechtliches():
 <p>We follow the WCAG 2.2 guidelines, level AA. For colours we meet the stricter level AAA (contrast of at least 7 to 1).</p>
 <ul>
 <li>Large base text. You can zoom the page in your browser up to 400% without scrolling sideways.</li>
-<li>Light and dark mode following your device setting, with more contrast if you have turned on “Increase contrast”.</li>
+<li>Light and dark mode following your device setting (the home page is always light), with more contrast if you have turned on “Increase contrast”.</li>
 <li>All links are large enough to tap and can be reached with the keyboard. The focus is clearly visible.</li>
 <li>Clear headings so that screen readers can structure the page. Decorative images are not read out.</li>
 <li>Only a short preview in the phone picture when the page opens (under 3 seconds). It is turned off with “Reduce motion”. No time limits, no cookies.</li>
