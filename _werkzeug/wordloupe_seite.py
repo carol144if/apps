@@ -145,7 +145,7 @@ def daten():
     video = {"@context": "https://schema.org", "@type": "VideoObject", "name": "Word Loupe in 18 seconds",
              "description": "A short look at Word Loupe: the daily large print word search and a Puzzle Day special.",
              "thumbnailUrl": URL + "bilder/video-bild.webp", "contentUrl": URL + "vorschau.mp4",
-             "uploadDate": "2026-12-17", "duration": "PT18S"}
+             "uploadDate": "2026-12-17T14:10:31+01:00", "duration": "PT18S"}
     faq = {"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": f, "acceptedAnswer": {"@type": "Answer", "text": a}}
                           for f, a in FRAGEN]}
