@@ -63,4 +63,5 @@ Links ≥ 48 px hoch, keine Animationen, kein seitliches Scrollen bis 400 % Zoom
 - `_werkzeug/raetsel_ratgeber.py` erzeugt die Themenseiten unter `wortlupe/` und `zahlenlupe/`, beide `llms.txt` und die Sitemap-Einträge dafür. Texte dort ändern, `STAND` anpassen.
 - `_werkzeug/raetsel_pdf.py` erzeugt die PDFs und Vorschaubilder (braucht reportlab, Pillow, pdftoppm). Es prüft, dass jedes Wort genau einmal im Gitter steht und jedes Sudoku genau eine Lösung hat.
 - Danach `_werkzeug/lupe_seiten.py` laufen lassen, die App-Seiten verlinken die Themen.
+- `_werkzeug/raetsel_pins.py` erzeugt die Pinterest-Pins für beide Apps und `raetsel_pin-plan.json` (Titel, Texte, Termine für Metricool). Die Rätsel sind dieselben wie in den PDFs.
 - Sobald die iPhone-Fassung im App Store ist: in `lupe_seiten.py` (Texte, `operatingSystem`, Frage „Gibt es … für das iPhone?“) und in `raetsel_ratgeber.py` (`FAKTEN`, `operatingSystem`) anpassen.
