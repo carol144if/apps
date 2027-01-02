@@ -28,6 +28,7 @@ def tablet(src, alt, b, h):
 APPS = {
     "wortlupe": dict(
         name="Wortlupe", thema="", genre="Wortsuche",
+        play="https://play.google.com/store/apps/details?id=at.wortlupe.app",  # iPhone: noch nicht im App Store (2.1.2027)
         titel="Wortlupe: Wortsuche in großer Schrift – gratis App",
         beschreibung="Wortsuchrätsel in großer Schrift: jeden Tag ein neues Suchsel (Buchstabensalat) für Android und iPhone. "
                      "Gratis, ohne Konto, gut lesbar für Seniorinnen und Senioren.",
@@ -70,7 +71,7 @@ APPS = {
     ),
     "zahlenlupe": dict(
         name="Zahlenlupe", thema="thema-zahlenlupe", genre="Sudoku",
-        start="Bald",  # Caroline 31.12.2026: startet ein paar Tage nach Wortlupe, noch kein festes Datum
+        play="https://play.google.com/store/apps/details?id=at.zahlenlupe.app",  # iPhone: noch nicht im App Store (2.1.2027)
         titel="Zahlenlupe: Sudoku mit großen Zahlen – gratis App",
         beschreibung="Sudoku mit großen Zahlen und großen Tasten: jeden Tag ein neues Sudoku für Android und iPhone, von leicht bis knifflig. "
                      "Gratis, ohne Konto, gut lesbar für Seniorinnen und Senioren.",
@@ -128,7 +129,7 @@ def seite(ordner, a):
          "applicationCategory": "GameApplication", "genre": a["genre"], "inLanguage": "de",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
          "author": {"@type": "Person", "name": "Caroline Tomanik"},
-         "publisher": {"@id": "https://lupenapps.com/#organisation"}},
+         "publisher": {"@id": "https://lupenapps.com/#organisation"}, "sameAs": [a["play"]]},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": f, "acceptedAnswer": {"@type": "Answer", "text": t}} for f, t in a["fragen"]]},
     ]
@@ -173,7 +174,7 @@ def seite(ordner, a):
 {ld}
 <link rel="icon" href="{app}symbol.png" type="image/png">
 <link rel="apple-touch-icon" href="{app}symbol.png">
-<link rel="stylesheet" href="{tiefe}lupe-seite.css?v=4">
+<link rel="stylesheet" href="{tiefe}lupe-seite.css?v=5">
 </head>
 <body class="{a['thema']}">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -189,7 +190,10 @@ def seite(ordner, a):
   <span class="pill">{a['pill']}</span>
   <h1>{a['h1']}</h1>
   <p class="lead">{a['lead']}</p>
-  <p class="bald">{a.get("start", "Ab 1. Jänner 2027")} gratis bei Google Play und im App Store.</p>
+  <div class="btns" id="laden">
+   <a class="abzeichen" href="{a['play']}"><img src="{tiefe}bilder/store/google-play-de.png" alt="Jetzt bei Google Play" width="202" height="60"></a>
+  </div>
+  <p class="bald">iPhone und iPad: bald im App Store</p>
   <p class="klein">Kostenlos · ohne Konto · ohne Zeitdruck · gemacht in Österreich</p>
  </div>
  {handy(pfad(held_src), held_alt, lazy=False)}
