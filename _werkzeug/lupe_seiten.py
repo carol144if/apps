@@ -174,7 +174,7 @@ def seite(ordner, a):
 {ld}
 <link rel="icon" href="{app}symbol.png" type="image/png">
 <link rel="apple-touch-icon" href="{app}symbol.png">
-<link rel="stylesheet" href="{tiefe}lupe-seite.css?v=5">
+<link rel="stylesheet" href="{tiefe}lupe-seite.css?v=6">
 </head>
 <body class="{a['thema']}">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
