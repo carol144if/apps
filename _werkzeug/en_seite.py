@@ -137,15 +137,15 @@ def deutscher_fuss(hoch):
 # Am Store-Start: STORE_LIVE = True, fehlende Links eintragen, neu bauen (en_seite.py, dann bauen.py).
 # Walda ist schon jetzt vorbestellbar und zeigt deshalb immer die Knöpfe.
 # ---------------------------------------------------------------------------
-STORE_LIVE = False
+STORE_LIVE = True
 STORE = {
     # name: (Google Play, App Store, schon vor dem Start verlinken?)
     "Wortlupe": ("https://play.google.com/store/apps/details?id=at.wortlupe.app", "", False),
-    "Zahlenlupe": ("", "", False),
+    "Zahlenlupe": ("https://play.google.com/store/apps/details?id=at.zahlenlupe.app", "", False),
     "Walda": ("https://play.google.com/store/apps/details?id=at.walda.app", "https://apps.apple.com/app/id6844600222", True),
-    "Gärtnermond": ("", "https://apps.apple.com/app/id6842170813", False),
-    "Word Loupe": ("https://play.google.com/store/apps/details?id=at.wordloupe.app", "https://apps.apple.com/app/id6841494961",
-                   False),
+    "Gärtnermond": ("https://play.google.com/store/apps/details?id=at.gaertnermond.app", "https://apps.apple.com/app/id6842170813", False),
+    # iPhone ab 5.1.2027: "https://apps.apple.com/app/id6841494961" eintragen und neu bauen.
+    "Word Loupe": ("https://play.google.com/store/apps/details?id=at.wordloupe.app", "", False),
 }
 
 
@@ -157,7 +157,7 @@ STORE_STUDIO = ("", "https://apps.apple.com/developer/id6840541669")
 def start_abzeichen():
     """Offizielle Store-Abzeichen im Kopfbereich der Startseite (Caroline 29.12.2026: erst ab 1. Jänner 2027)."""
     vorschau = os.environ.get("STORE_VORSCHAU")   # nur für Vorschaubilder, wie in bauen.py
-    if not (STORE_LIVE or vorschau):
+    if not ((STORE_LIVE and all(STORE_STUDIO)) or vorschau):   # erst mit beiden Studio-Links, sonst fehlt Android
         return ""
     teile = ""
     for link, dateien, alt in ((STORE_STUDIO[1], ("app-store-de.svg", "app-store-en.png"), "Laden im App Store"),
@@ -182,7 +182,7 @@ def store_liste():
             f'<a href="{play}"><span class="unsichtbar">{name} </span>Android</a>' if play else "")
         if links:
             zeilen += f"<li><strong>{name}</strong>{links}</li>"
-    text = ("Alle Apps finden Sie gratis bei Google Play und im App Store." if STORE_LIVE else
+    text = ("Alle Apps sind gratis. Tippen Sie auf Ihr Gerät, dann sind Sie gleich im Store." if STORE_LIVE else
             "Ab Jänner 2027 gratis bei Google Play und im App Store. Diese App können Sie schon jetzt vorbestellen:")
     return f"<p>{text}</p><ul>{zeilen}</ul>"
 

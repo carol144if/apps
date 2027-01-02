@@ -6,7 +6,7 @@
 .thema-zahlenlupe{--text:#1B3A66;--leise:#47506A;--zart:#E5EDF7;--linie:#E0E2EA;--rahmen:#1B3A66}
 @media (prefers-color-scheme:dark){
  :root{--grund:#161B1D;--flaeche:#1F2629;--text:#EEF1F0;--leise:#C2CCD0;--zart:#24342F;--marker:#8A6D1C;--markerHell:#2E2A1C;--linie:#36423F;--fokus:#FFB066;--rahmen:#050708}
- .thema-zahlenlupe{--zart:#1E2A3B;--linie:#34405A}
+ .thema-zahlenlupe{--text:#EEF1F0;--leise:#C2CCD0;--zart:#1E2A3B;--linie:#34405A;--rahmen:#050708}
 }
 @media (prefers-contrast:more){:root,.thema-zahlenlupe{--leise:var(--text);--linie:var(--text)}}
 *{box-sizing:border-box;margin:0}
