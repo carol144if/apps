@@ -5,6 +5,7 @@
 Der Mondkalender gibt überliefertes Gärtnerwissen wieder und ist keine wissenschaftliche Empfehlung. Entwickelt von Caroline Tomanik, Entwicklerin aus Österreich (Lupen-Apps, Immografik e.U.).
 
 ## Fakten
+- App Store (iPhone, iPad): https://apps.apple.com/app/id6842170813
 - Name im Store: Gärtnermond – Mondkalender (Untertitel: Garten, Aussaat & Bauernregeln)
 - Funktionen: Mondkalender mit Mondphase und Tagestyp (Wurzel, Blatt, Blüte, Frucht), Wochenübersicht, „Mein Garten“ mit fast 100 Gemüsen, Kräutern, Blumen und Obstsorten, bis zu drei Aufgaben pro Tag, Erinnerungen, Bauernregeln und Lostage mit Erklärung, Frostwarnung und Gießhinweis nach Postleitzahl (Wetterdaten: MET Norway)
 - Für Garten, Balkon und Terrasse; Pflanzennamen je Land (z. B. Paradeiser und Fisolen in Österreich)
