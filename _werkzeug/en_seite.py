@@ -398,7 +398,7 @@ def presse():
         ("What it is", "A calm daily word search in large print. Tap the first and the last letter of a word to find it."),
         ("Developer", "Caroline Tomanik, Loupe Apps (Lupen-Apps), Austria"),
         ("Platforms", "iPhone, iPad, Android phones and tablets, foldable phones"),
-        ("Launch", "1 January 2027 on the App Store and Google Play, worldwide"),
+        ("Launch", "Google Play: 1 January 2027, App Store: 5 January 2027, worldwide"),
         ("Language", "International English"),
         ("Price", "Free with ads. A one-time purchase removes the ads and allows offline play. No subscription."),
         ("Highlights", "New puzzle every day, text up to Huge, no timer, home screen widget, holiday puzzles by country, "
@@ -503,7 +503,7 @@ PRESSE_APPS = [
     ("Gärtnermond", "bilder/weitere/gaertnermond.png", "Garten- und Mondkalender mit Frostwarnung",
      "Deutsch · DE, AT, CH, LU · Start Jänner 2027", "gaertnermond/presse/", "Pressebereich Gärtnermond", ""),
     ("Word Loupe", "wordloupe/symbol.png", "Tägliche Wortsuche in großer Schrift, auf Englisch",
-     "Englisch · weltweit · Start 1. Jänner 2027", "wordloupe/press/", "Press kit Word Loupe", "en"),
+     "Englisch · weltweit · Android seit 1. Jänner, iPhone ab 5. Jänner 2027", "wordloupe/press/", "Press kit Word Loupe", "en"),
     ("Wortlupe", "wortlupe/symbol.png", "Tägliche Wortsuche in großer Schrift",
      "Deutsch · Start 1. Jänner 2027", "wortlupe/", "Zur App-Seite", ""),
     ("Zahlenlupe", "zahlenlupe/symbol.png", "Tägliches Sudoku mit großen Zahlen und Tasten",

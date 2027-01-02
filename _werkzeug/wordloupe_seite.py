@@ -6,7 +6,7 @@ Texte hier ändern, dann im Hauptordner:
     python3 _werkzeug/wordloupe_seite.py
 
 bauen.py schreibt wordloupe/index.html NICHT mehr (siehe EIGENE_SEITE dort), Hilfe und Datenschutz aber schon.
-Am Store-Start (1.1.2027) unten PLAY und APPSTORE auf True setzen und neu bauen.
+Android ist seit 1.1.2027 da (PLAY = True). Am iPhone-Start (5.1.2027) APPSTORE auf True setzen, „5 January“ suchen und die Texte anpassen, neu bauen.
 """
 import json
 import pathlib
@@ -15,8 +15,8 @@ WURZEL = pathlib.Path(__file__).resolve().parent.parent
 ORDNER = WURZEL / "wordloupe"
 URL = "https://lupenapps.com/wordloupe/"
 
-# Store-Links. False = Knopf zeigt „Coming 1 January 2027“ ohne Link (Seiten gibt es erst ab Start).
-PLAY = False
+# Store-Links. False = Knopf zeigt das Startdatum ohne Link (Seiten gibt es erst ab Start).
+PLAY = True
 APPSTORE = False
 PLAY_URL = "https://play.google.com/store/apps/details?id=at.wordloupe.app"
 APPSTORE_URL = "https://apps.apple.com/app/id6841494961"
@@ -24,7 +24,7 @@ APPLE_ID = "6841494961"
 
 TITEL = "Word Loupe: Large Print Word Search App – Free"
 BESCHREIBUNG = ("Word Loupe is a calm large print word search for iPhone, iPad and Android: a new puzzle every day, "
-                "big letters, no timer, no account. Free from 1 January 2027.")
+                "big letters, no timer, no account. Free to play.")
 
 SVG_IOS = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
            'stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/>'
@@ -44,7 +44,7 @@ def store_knoepfe():
             return f'<a class="knopf {klasse}" href="{url}">{symbol}{text_an}</a>'
         return f'<span class="knopf {klasse} bald">{symbol}{text_aus}</span>'
     return ('<div class="store-knoepfe">'
-            + knopf(APPSTORE, APPSTORE_URL, "knopf-ios", SVG_IOS, "Get it for iPhone and iPad", "iPhone and iPad: from 1 January")
+            + knopf(APPSTORE, APPSTORE_URL, "knopf-ios", SVG_IOS, "Get it for iPhone and iPad", "iPhone and iPad: from 5 January")
             + knopf(PLAY, PLAY_URL, "knopf-android", SVG_PLAY, "Get it on Google Play", "Android: from 1 January")
             + '</div>')
 
@@ -54,9 +54,9 @@ FRAGEN = [
     ("What is Word Loupe?",
      "Word Loupe is a large print word search app for iPhone, iPad and Android. Every day there is a new puzzle "
      "with big, clear letters and no timer: tap the first and the last letter of a word to mark it. Word Loupe is "
-     "free with ads, needs no account and is in English. It is available from 1 January 2027 on the App Store and Google Play."),
+     "free with ads, needs no account and is in English. It is available on Google Play now and on the App Store from 5 January 2027."),
     ("When can I get Word Loupe?",
-     "From 1 January 2027 on the App Store for iPhone and iPad and on Google Play for Android phones and tablets."),
+     "Word Loupe is on Google Play now for Android phones and tablets. It comes to the App Store for iPhone and iPad on 5 January 2027."),
     ("Is Word Loupe free?",
      "Yes. Word Loupe is free and paid for by ads. If you prefer, a one-time purchase removes the ads and lets you "
      "play completely offline. It is not a subscription."),
@@ -209,7 +209,7 @@ def seite():
 <main id="inhalt">
 <section class="held"><div class="huelle held-raster">
 <div class="held-text">
-<p class="abzeichen">From 1 January 2027 on the App Store and Google Play</p>
+<p class="abzeichen">Now on Google Play, on the App Store from 5 January</p>
 <h1><span class="wortmarke">Word Loupe</span> A calm daily word search in large print</h1>
 <p class="einstieg">Every day a new puzzle with big, clear letters. No timer, no rush, no account. Tap the first letter of a word, then the last, and it is found. Made for everyone who loves puzzles and prefers not to reach for their reading glasses.</p>
 {knoepfe}
@@ -323,7 +323,7 @@ def seite():
 <section class="schluss" aria-labelledby="titel-schluss"><div class="huelle">
 <img src="symbol.png" alt="" width="96" height="96">
 <h2 id="titel-schluss">Your daily word search is waiting</h2>
-<p>From 1 January 2027 on the App Store and Google Play.</p>
+<p>Now on Google Play. On the App Store from 5 January 2027.</p>
 {knoepfe}
 </div></section>
 
@@ -353,7 +353,7 @@ def seite():
 def llms():
     return f"""# Word Loupe
 
-> Word Loupe is a calm large print word search app for iPhone, iPad and Android. Every day there is a new puzzle with big, clear letters, no timer and no account. It is free with ads; a one-time purchase removes the ads and allows offline play (no subscription). Available worldwide in English from 1 January 2027 on the App Store and Google Play. Made by Caroline Tomanik, an app developer from Austria (Loupe Apps / Lupen-Apps, Immografik e.U.).
+> Word Loupe is a calm large print word search app for iPhone, iPad and Android. Every day there is a new puzzle with big, clear letters, no timer and no account. It is free with ads; a one-time purchase removes the ads and allows offline play (no subscription). Available worldwide in English on Google Play now and on the App Store from 5 January 2027. Made by Caroline Tomanik, an app developer from Austria (Loupe Apps / Lupen-Apps, Immografik e.U.).
 
 ## Facts
 - Type: word search puzzle game (find hidden words across, down and diagonally)
@@ -378,8 +378,8 @@ def llms():
 - [All Loupe Apps](https://lupenapps.com/en/)
 
 ## Stores
-- App Store: {APPSTORE_URL} (from 1 January 2027)
-- Google Play: {PLAY_URL} (from 1 January 2027)
+- App Store: {APPSTORE_URL} (from 5 January 2027)
+- Google Play: {PLAY_URL} (available now)
 
 ## Contact
 - hallo@lupenapps.com

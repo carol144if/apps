@@ -1,6 +1,6 @@
 # Word Loupe
 
-> Word Loupe is a calm large print word search app for iPhone, iPad and Android. Every day there is a new puzzle with big, clear letters, no timer and no account. It is free with ads; a one-time purchase removes the ads and allows offline play (no subscription). Available worldwide in English from 1 January 2027 on the App Store and Google Play. Made by Caroline Tomanik, an app developer from Austria (Loupe Apps / Lupen-Apps, Immografik e.U.).
+> Word Loupe is a calm large print word search app for iPhone, iPad and Android. Every day there is a new puzzle with big, clear letters, no timer and no account. It is free with ads; a one-time purchase removes the ads and allows offline play (no subscription). Available worldwide in English on Google Play now and on the App Store from 5 January 2027. Made by Caroline Tomanik, an app developer from Austria (Loupe Apps / Lupen-Apps, Immografik e.U.).
 
 ## Facts
 - Type: word search puzzle game (find hidden words across, down and diagonally)
@@ -25,8 +25,8 @@
 - [All Loupe Apps](https://lupenapps.com/en/)
 
 ## Stores
-- App Store: https://apps.apple.com/app/id6841494961 (from 1 January 2027)
-- Google Play: https://play.google.com/store/apps/details?id=at.wordloupe.app (from 1 January 2027)
+- App Store: https://apps.apple.com/app/id6841494961 (from 5 January 2027)
+- Google Play: https://play.google.com/store/apps/details?id=at.wordloupe.app (available now)
 
 ## Contact
 - hallo@lupenapps.com
