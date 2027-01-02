@@ -1104,7 +1104,7 @@ def rechtliches():
     seiten = sorted(p.relative_to(WURZEL).as_posix() for p in WURZEL.rglob("*.html")
                     if p.name != "404.html" and not p.name.startswith("google")
                     and p.relative_to(WURZEL).parts[0] not in VERSTECKT
-                    and (p.relative_to(WURZEL).parts[0] not in ("walda-merkt", "walda-1x1")  # noindex, bis die App im Store ist
+                    and (p.relative_to(WURZEL).parts[0] not in ("walda-merkt", "walda-1x1", "farbenzeit")  # noindex, bis die App im Store ist
                          or p.relative_to(WURZEL).as_posix() == "walda-merkt/index.html")  # Ankündigung, darf gefunden werden
                     and not p.relative_to(WURZEL).as_posix().startswith(("_", "."))
                     and "/neu/" not in p.relative_to(WURZEL).as_posix()  # Vorschauseiten (lupe_seiten.py, noindex)
