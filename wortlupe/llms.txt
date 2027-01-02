@@ -1,0 +1,29 @@
+# Wortlupe
+
+> Wortlupe ist eine kostenlose App mit Wortsuchrätseln (Suchsel, Buchstabensalat) in großer Schrift auf Deutsch. Sie ist vor allem für Menschen ab 50 gemacht und für alle, die in Ruhe und gut lesbar rätseln möchten. Entwickelt wird sie von Caroline Tomanik (Lupen-Apps, Immografik e.U.) in Österreich.
+
+## Fakten
+- Art: Wortsuche, jeden Tag ein neues Rätsel zu einem Thema
+- Plattform: Android-Handys und Android-Tablets, bei Google Play. Die Fassung für iPhone und iPad ist in Vorbereitung (Stand: Jänner 2027).
+- Sprache: Deutsch, mit Wörtern für Österreich, Deutschland oder die Schweiz
+- Preis: kostenlos mit Werbung. Einmaliger Kauf „Ohne Werbung“ um 5,99 €, kein Abo.
+- Mit dem Kauf: unbegrenzt viele Rätsel, frühere Tagesrätsel und Spielen ohne Internet
+- Schrift: drei Größen (Groß, Sehr groß, Riesig), folgt zusätzlich der Schriftgröße des Handys
+- Bedienung: ersten und letzten Buchstaben antippen, kein Wischen nötig
+- Stufen: Leicht (waagrecht und senkrecht), Mittel (auch schräg), Knifflig (auch rückwärts)
+- Kein Zeitdruck, keine Rangliste, heller und dunkler Modus, für TalkBack beschriftet
+- Kein Konto, keine Anmeldung. Der Spielstand bleibt auf dem Handy.
+- Wortlupe gibt es auch als Rätselbuch (Taschenbuch bei Amazon).
+
+## Wichtige Seiten
+- [Wortlupe](https://lupenapps.com/wortlupe/): App-Seite mit Funktionen, Preis und Fragen
+- [Suchsel zum Ausdrucken in großer Schrift](https://lupenapps.com/wortlupe/suchsel-zum-ausdrucken/): 6 Suchsel in großer Schrift zum Ausdrucken: gratis PDF mit Lösungen, von leicht bis knifflig. Ohne Anmeldung, ein Rätsel je A4-Seite.
+- [Winter-Suchsel zum Ausdrucken](https://lupenapps.com/wortlupe/suchsel-winter/): 3 Winter-Suchsel in großer Schrift zum Ausdrucken: Winterzeit, Wintersport und Draußen im Schnee. Gratis PDF mit Lösungen, ohne Anmeldung.
+- [Was ist ein Suchsel?](https://lupenapps.com/wortlupe/was-ist-ein-suchsel/): Ein Suchsel ist ein Buchstabenfeld, in dem Wörter versteckt sind. So funktioniert es, andere Namen wie Buchstabensalat und Wortgitter, mit Beispiel.
+- [Suchsel lösen: 7 Tipps, mit denen Sie Wörter leichter finden](https://lupenapps.com/wortlupe/suchsel-tipps/): Wörter im Suchsel schneller finden: 7 einfache Tipps, von seltenen Buchstaben bis zum Suchen Zeile für Zeile. Für Papier und App.
+- [Woran Sie eine gute Wortsuche-App erkennen](https://lupenapps.com/wortlupe/gute-wortsuche-app/): Woran Sie eine gute Wortsuche-App erkennen: Schriftgröße, Bedienung, Werbung, Kosten und Datenschutz. 7 Punkte zum Prüfen vor dem Laden.
+- [Hilfe](https://lupenapps.com/wortlupe/hilfe)
+- [Datenschutz](https://lupenapps.com/wortlupe/datenschutz)
+
+## Laden
+- [Google Play](https://play.google.com/store/apps/details?id=at.wortlupe.app)

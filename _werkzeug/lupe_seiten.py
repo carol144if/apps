@@ -9,6 +9,8 @@ import html
 import json
 from pathlib import Path
 
+from raetsel_ratgeber import APPS as RATGEBER, AUTORIN, themen_liste
+
 WURZEL = Path(__file__).resolve().parent.parent
 DOMAIN = "https://lupenapps.com"
 VORSCHAU = False
@@ -30,11 +32,11 @@ APPS = {
         name="Wortlupe", thema="", genre="Wortsuche",
         play="https://play.google.com/store/apps/details?id=at.wortlupe.app",  # iPhone: noch nicht im App Store (2.1.2027)
         titel="Wortlupe: Wortsuche in großer Schrift – gratis App",
-        beschreibung="Wortsuchrätsel in großer Schrift: jeden Tag ein neues Suchsel (Buchstabensalat) für Android und iPhone. "
+        beschreibung="Wortsuchrätsel in großer Schrift: jeden Tag ein neues Suchsel (Buchstabensalat) für Android. "
                      "Gratis, ohne Konto, gut lesbar für Seniorinnen und Senioren.",
         pill="WORTSUCHE · GROSSE SCHRIFT · JEDEN TAG NEU",
         h1='Jeden Tag ein Wortsuchrätsel in <span class="hl">großer</span> Schrift.',
-        lead="Wortlupe ist ein ruhiges Wortsuchrätsel für Android, iPhone und iPad. Im Buchstabenfeld verstecken sich Wörter zu einem Thema. "
+        lead="Wortlupe ist ein ruhiges Wortsuchrätsel für Android-Handys und Tablets. Im Buchstabenfeld verstecken sich Wörter zu einem Thema. "
              "Ersten Buchstaben antippen, dann den letzten, gefunden.",
         held=("../bilder/handy/wortlupe-spiel.webp", "Wortlupe am Handy: Rätsel Pferde in großer Schrift, drei von fünf Wörtern gefunden und farbig markiert"),
         kauf=("../bilder/wortlupe-kauf-hell.webp", "Kauf-Bildschirm: Wortlupe ohne Werbung, einmal 5,99 €, auch ohne Internet spielbar"),
@@ -52,8 +54,8 @@ APPS = {
                  liste=["Große, klare Buchstaben", "Tipp zeigen, wenn Sie nicht weiterkommen",
                         "Dunkler Modus, sanft für die Augen am Abend"],
                  bild=handy("../bilder/handy/wortlupe-dunkel.webp", "Rätsel Pferde im dunklen Modus, gefundene Wörter farbig markiert")),
-            dict(pill="TABLET UND IPAD", h2='Noch größer auf dem <span class="hl">Tablet</span>',
-                 text="Wortlupe läuft auch auf Android-Tablets und dem iPad, hochkant und quer. "
+            dict(pill="TABLET", h2='Noch größer auf dem <span class="hl">Tablet</span>',
+                 text="Wortlupe läuft auch auf Android-Tablets, hochkant und quer. "
                       "Im Querformat ordnet sich die App neu an, damit alles groß und gut erreichbar bleibt.",
                  liste=[], bild=tablet("../bilder/tablet-wortlupe.webp", "Wortlupe auf dem Tablet im Querformat", 1024, 768),
                  zitat="Sie kommen aus dem Rätselbuch „Wortlupe“? Schön, dass Sie da sind. In der App wartet jeden Tag ein neues Rätsel in derselben großen Schrift."),
@@ -61,10 +63,14 @@ APPS = {
         pro=["Keine Werbung mehr, auch kein Video nach dem Rätsel", "Unbegrenzt rätseln, auch frühere Tagesrätsel",
              "Ganz ohne Internet spielbar: zu Hause, im Zug, im Urlaub", "Gilt auch auf einem neuen Handy mit demselben Google- oder Apple-Konto"],
         fragen=[
+            ("Was ist Wortlupe?", "Wortlupe ist eine kostenlose App mit Wortsuchrätseln in großer Schrift, auf Deutsch und für Android. Jeden Tag gibt es ein neues Rätsel zu einem Thema. Sie brauchen kein Konto und haben keinen Zeitdruck."),
             ("Ist Wortlupe kostenlos?", "Ja. Wortlupe ist gratis und wird durch Werbung finanziert. Mit einem einmaligen Kauf um 5,99 € spielen Sie ohne Werbung und ganz ohne Internet. Es ist kein Abo."),
             ("Brauche ich ein Konto?", "Nein. Es gibt keine Anmeldung. Sie öffnen die App und spielen."),
             ("Wie groß ist die Schrift?", "Sie wählen zwischen Groß, Sehr groß und Riesig. Zusätzlich folgt die App der Schriftgröße Ihres Handys."),
-            ("Kann ich Wortlupe auf dem Tablet oder iPad spielen?", "Ja. Wortlupe läuft auf Android-Tablets und dem iPad, hochkant und quer."),
+            ("Gibt es Wortlupe für das iPhone?", "Noch nicht. Wortlupe gibt es für Android bei Google Play. Die Fassung für iPhone und iPad ist in Vorbereitung."),
+            ("Kann ich Wortlupe auf dem Tablet spielen?", "Ja. Wortlupe läuft auf Android-Tablets, hochkant und quer."),
+            ("Was ist an Wortlupe anders als an anderen Rätsel-Apps?", "Die Buchstaben sind von Anfang an groß und lassen sich bis Riesig stellen. Sie tippen nur den ersten und den letzten Buchstaben an, statt zu wischen. Es gibt keine Uhr, und Werbung erscheint nie mitten im Rätsel."),
+            ("Wer steckt hinter Wortlupe?", "Wortlupe kommt von Caroline Tomanik, Entwicklerin aus Österreich. Unter dem Namen Lupen-Apps macht sie ruhige Apps in großer Schrift."),
             ("Kann ich Wortlupe ohne Internet spielen?", "Mit dem Kauf „Ohne Werbung“ spielen Sie ganz ohne Internet. In der Gratis-Version braucht ein neues Rätsel kurz eine Internetverbindung."),
             ("Gibt es Wortlupe auch als Buch?", "Ja, das Rätselbuch „Wortlupe“ mit Wortsuchrätseln in großer Schrift gibt es als Taschenbuch bei Amazon."),
         ],
@@ -73,11 +79,11 @@ APPS = {
         name="Zahlenlupe", thema="thema-zahlenlupe", genre="Sudoku",
         play="https://play.google.com/store/apps/details?id=at.zahlenlupe.app",  # iPhone: noch nicht im App Store (2.1.2027)
         titel="Zahlenlupe: Sudoku mit großen Zahlen – gratis App",
-        beschreibung="Sudoku mit großen Zahlen und großen Tasten: jeden Tag ein neues Sudoku für Android und iPhone, von leicht bis knifflig. "
+        beschreibung="Sudoku mit großen Zahlen und Tasten: jeden Tag ein neues Sudoku für Android, leicht bis knifflig. "
                      "Gratis, ohne Konto, gut lesbar für Seniorinnen und Senioren.",
         pill="SUDOKU · GROSSE ZAHLEN · JEDEN TAG NEU",
         h1='Sudoku mit <span class="hl">großen</span> Zahlen und großen Tasten.',
-        lead="Zahlenlupe ist ein ruhiges Sudoku für Android, iPhone und iPad. Jeden Tag gibt es ein neues Tagesrätsel, "
+        lead="Zahlenlupe ist ein ruhiges Sudoku für Android-Handys und Tablets. Jeden Tag gibt es ein neues Tagesrätsel, "
              "von leicht bis knifflig. Feld antippen, Zahl antippen, fertig.",
         held=("../bilder/handy/zahlenlupe-spiel.webp", "Zahlenlupe am Handy: Sudoku mit großen Zahlen, darunter große Tasten 1 bis 9"),
         kauf=("../bilder/zahlenlupe-kauf-hell.webp", "Kauf-Bildschirm: Zahlenlupe ohne Werbung, einmal 5,99 €, auch ohne Internet spielbar"),
@@ -93,7 +99,7 @@ APPS = {
                  text="Die Ziffern sind groß und klar, die Tasten breit genug für jeden Finger. "
                       "Unter jeder Zahl steht, wie oft sie noch fehlt.",
                  liste=["Notizen wie auf Papier", "Hilfe zeigt, welches Feld passt und warum",
-                        "Dunkler Modus, sanft für die Augen am Abend", "Auch auf Tablet und iPad, hochkant und quer"],
+                        "Dunkler Modus, sanft für die Augen am Abend", "Auch auf dem Tablet, hochkant und quer"],
                  bild=handy("../bilder/handy/zahlenlupe-dunkel.webp", "Sudoku im dunklen Modus mit großen Zahlen und den Tasten Zurück, Löschen, Notiz und Hilfe")),
             dict(pill="IHR FORTSCHRITT", h2='Nur für Sie, ohne <span class="hl">Rangliste</span>',
                  text="Sie sehen, wie viele Tage in Folge Sie gerätselt haben, und im Kalender jedes gelöste Tagesrätsel. "
@@ -104,11 +110,15 @@ APPS = {
         pro=["Keine Werbung mehr, auch kein Video nach dem Rätsel", "Ganz ohne Internet spielbar: zu Hause, im Zug, im Urlaub",
              "Unbegrenzt Sudokus spielen, auch frühere Tagesrätsel, ein ganzes Jahr zurück", "Lösungshilfe sofort, ganz ohne Video"],
         fragen=[
+            ("Was ist Zahlenlupe?", "Zahlenlupe ist eine kostenlose Sudoku-App mit großen Zahlen und großen Tasten, auf Deutsch und für Android. Jeden Tag gibt es ein neues Sudoku, leicht, mittel oder knifflig. Sie brauchen kein Konto und haben keinen Zeitdruck."),
             ("Ist Zahlenlupe kostenlos?", "Ja. Zahlenlupe ist gratis und wird durch Werbung finanziert. Mit einem einmaligen Kauf um 5,99 € spielen Sie ohne Werbung und ganz ohne Internet. Es ist kein Abo."),
             ("Brauche ich ein Konto?", "Nein. Es gibt keine Anmeldung. Sie öffnen die App und spielen."),
             ("Welche Schwierigkeiten gibt es?", "Leicht, Mittel und Knifflig. Das Tagesrätsel spielen Sie in der Schwierigkeit Ihrer Wahl."),
             ("Hilft mir die App, wenn ich nicht weiterkomme?", "Ja. Ein Tipp zeigt Schritt für Schritt, welches Feld als Nächstes passt und warum."),
-            ("Kann ich Zahlenlupe auf dem Tablet oder iPad spielen?", "Ja. Zahlenlupe läuft auf Android-Tablets und dem iPad, hochkant und quer."),
+            ("Gibt es Zahlenlupe für das iPhone?", "Noch nicht. Zahlenlupe gibt es für Android bei Google Play. Die Fassung für iPhone und iPad ist in Vorbereitung."),
+            ("Kann ich Zahlenlupe auf dem Tablet spielen?", "Ja. Zahlenlupe läuft auf Android-Tablets, hochkant und quer."),
+            ("Was ist an Zahlenlupe anders als an anderen Rätsel-Apps?", "Zahlen und Tasten sind von Anfang an groß. Die Hilfe trägt nicht einfach eine Zahl ein, sondern erklärt, warum sie passt. Es gibt kein Zeitlimit und keine Rangliste, und Werbung erscheint nie mitten im Rätsel."),
+            ("Wer steckt hinter Zahlenlupe?", "Zahlenlupe kommt von Caroline Tomanik, Entwicklerin aus Österreich. Unter dem Namen Lupen-Apps macht sie ruhige Apps in großer Schrift."),
             ("Kann ich Zahlenlupe ohne Internet spielen?", "Mit dem Kauf „Ohne Werbung“ spielen Sie ganz ohne Internet. In der Gratis-Version braucht ein neues Rätsel kurz eine Internetverbindung."),
         ],
     ),
@@ -125,10 +135,10 @@ def seite(ordner, a):
 
     daten = [
         {"@context": "https://schema.org", "@type": "MobileApplication", "name": a["name"], "url": url,
-         "description": a["beschreibung"], "image": f"{url}symbol.png", "operatingSystem": "Android, iOS",
+         "description": a["beschreibung"], "image": f"{url}symbol.png", "operatingSystem": "Android",
          "applicationCategory": "GameApplication", "genre": a["genre"], "inLanguage": "de",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
-         "author": {"@type": "Person", "name": "Caroline Tomanik"},
+         "author": AUTORIN,
          "publisher": {"@id": "https://lupenapps.com/#organisation"}, "sameAs": [a["play"]]},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": f, "acceptedAnswer": {"@type": "Answer", "text": t}} for f, t in a["fragen"]]},
@@ -174,7 +184,7 @@ def seite(ordner, a):
 {ld}
 <link rel="icon" href="{app}symbol.png" type="image/png">
 <link rel="apple-touch-icon" href="{app}symbol.png">
-<link rel="stylesheet" href="{tiefe}lupe-seite.css?v=6">
+<link rel="stylesheet" href="{tiefe}lupe-seite.css?v=7">
 </head>
 <body class="{a['thema']}">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -182,7 +192,7 @@ def seite(ordner, a):
 <header class="top">
  <img src="{app}symbol.png" alt="" width="48" height="48">
  <b>{a['name']}</b>
- <nav aria-label="Seiten-Navigation"><a href="#funktionen">Funktionen</a><a href="#ohne-werbung">Ohne Werbung</a><a href="#fragen">Fragen</a><a href="{tiefe}index.html">Alle Apps</a></nav>
+ <nav aria-label="Seiten-Navigation"><a href="#funktionen">Funktionen</a><a href="#ohne-werbung">Ohne Werbung</a><a href="#wissen">Zum Ausdrucken</a><a href="#fragen">Fragen</a><a href="{tiefe}index.html">Alle Apps</a></nav>
 </header>
 <main id="inhalt">
 <section class="hero">
@@ -214,6 +224,11 @@ def seite(ordner, a):
  {handy(pfad(a['kauf'][0]), a['kauf'][1], 540, 1288)}
 </section>
 
+<section class="wissen" id="wissen" aria-labelledby="wissen-titel">
+ <h2 id="wissen-titel">{RATGEBER[ordner]["wissen"]}</h2>
+ {themen_liste(ordner)}
+</section>
+
 <section class="faq" id="fragen" aria-labelledby="fragen-titel">
  <h2 id="fragen-titel">Häufige Fragen</h2>
  {fragen}
@@ -222,7 +237,7 @@ def seite(ordner, a):
 </div>
 
 <footer><div class="wrap">
- <span>© 2026 {a['name']} · Lupen-Apps, gemacht in Österreich</span>
+ <span>© 2027 {a['name']} · Lupen-Apps, gemacht in Österreich</span>
  <nav aria-label="Fußzeile"><a href="{tiefe}index.html">Alle Apps</a><a href="{app}datenschutz.html">Datenschutz</a><a href="{tiefe}impressum.html">Impressum</a><a href="{tiefe}barrierefreiheit.html">Barrierefreiheit</a></nav>
 </div></footer>
 </body>
